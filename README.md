@@ -2,7 +2,7 @@
 
 **Warum reicht die Spitze der kleineren Chephren-Pyramide höher als die von Cheops?** In der Rekonstruktion steht sie auf gut zehn Metern höherem Grund. Das reicht für rund sieben Meter Vorsprung.
 
-[**GIZA-07.blend herunterladen**](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/models/GIZA-07.blend) · [Quellen und Bauanleitung](docs/massstaebe.md)
+[**GIZA-07.blend herunterladen**](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/models/GIZA-07.blend) · [Rundflug ansehen · 15 s](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/docs/GIZA-07.mp4) · [Quellen und Bauanleitung](docs/massstaebe.md)
 
 [![Die drei Hauptpyramiden mit getrennten Basishöhen und ursprünglichen Idealformen](docs/plateau07.jpg)](docs/massstaebe.md)
 

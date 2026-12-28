@@ -57,7 +57,7 @@ jobs:
           blender -t 4 -b --disable-autoexec build/GIZA-07.blend --python-exit-code 1 -P blender/check.py
           blender -t 4 -b --disable-autoexec models/GIZA-07.blend --python-exit-code 1 -P blender/check.py
       - name: Rundflug über die drei Pyramiden
-        if: github.event_name == 'workflow_dispatch' || github.event.pull_request.number == 10
+        if: github.event_name == 'workflow_dispatch'
         run: |
           blender -t 4 -b --disable-autoexec build/GIZA-07.blend --python-exit-code 1 -P blender/ride.py -- --plateau > "$RUNNER_TEMP/plateau.log" 2>&1 || { tail -n 25 "$RUNNER_TEMP/plateau.log"; exit 1; }
           tail -n 8 "$RUNNER_TEMP/plateau.log"
@@ -102,11 +102,3 @@ jobs:
             build/gang.jpg
             build/fuge.jpg
             build/fahrt.jpg
-      - name: Öffentliche Modellansichten zur redaktionellen Prüfung von GIZA 07
-        if: github.event.pull_request.number == 10
-        working-directory: build
-        run: |
-          for f in GIZA-07.mp4; do
-            sha256sum "$f"
-            base64 -w 4096 "$f" | sed "s/^/G07-$f /"
-          done
