@@ -120,6 +120,18 @@
       "prompt": "Sind die beiden schrägen Bodenfugen 20 und 21 heute noch von den benachbarten Rissen zu unterscheiden?",
       "test": "Aufnahme mit Maßstab, Rechten und unabhängigen Passpunkten suchen. F20 und F21 aus der Anpassung ausschließen. Beide Ränder, Bruchstellen und Aufnahmedatum dokumentieren.",
       "reference": "P35-floor", "locator": "Petrie §35 und Smyth II S. 13, 15. Nur Westseite in Petries Tabelle."
+    },
+    {
+      "id": "F11", "role": "registration", "subject": "eg.giza.khufu.upper.control",
+      "prompt": "Lässt sich die Vermessung von 2024 über die Große Galerie an den Königskammerboden anschließen?",
+      "test": "Gemeinsame identifizierte XYZ-Punkte mit Höhenbezug, Unsicherheit und Nutzungsbedingungen suchen. Eigenen Kontrollpunkt zurückhalten. Maßstabsbalken zählen nicht.",
+      "reference": "C25", "locator": "Inside the Great Pyramid (2024), §§ 5–9. Gegen MLC26 Abb. 2, 8 prüfen."
+    },
+    {
+      "id": "F12", "role": "challenge", "subject": "eg.giza.khufu.upper.bevel",
+      "prompt": "Wie ungewöhnlich ist die Ähnlichkeit der Winkel an 1-C2 und 1-C3 gegenüber anderen Abschrägungen?",
+      "test": "Vergleichsgruppe und Bezugskanten vor der Auswertung festlegen. Unsicherheit, nicht parallele Flächen und mögliche Nacharbeit berücksichtigen.",
+      "reference": "MLC26", "locator": "S. 95–99, Abb. 2–4. Messbuch data/upper.v1.json."
     }
   ]
 }

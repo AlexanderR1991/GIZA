@@ -1,7 +1,7 @@
 {
   "schema": "giza.checkpoint/v1",
   "project": "AlexanderR1991/GIZA",
-  "milestone": "05 · Der absteigende Gang, zwei historische Vermessungen und eine Kamerafahrt",
+  "milestone": "06 · Fünf obere Kammern, Steinprofile und offene Ostwandfuge",
   "goal": "Einen Stein der Nordfront mit unabhängig kontrollierter 3D-Lage in das Plateaunetz einpassen.",
   "completed": [
     "Vera-KHUFU-001 · Zwei historische Messlinien, 18 Endbreiten und 13 Stationen.",
@@ -12,15 +12,20 @@
     "Acht offene Dachfelder. Querprofil E an sechs Stellen höher als der Versuch.",
     "18 Szenen. Sieben Anzeigeursprünge im Bauwerk. Erdkarte separat über E1.",
     "21 Szenen mit 82 historischen Marken, sechs Querschnitten mit Lücken und acht Angaben zur Bodentiefe.",
-    "Abzweig §39 und §64 verglichen. 12 zurückgehaltene Westfugen und fünf Maßbandkontrollen geprüft."
+    "Abzweig §39 und §64 verglichen. 12 zurückgehaltene Westfugen und fünf Maßbandkontrollen geprüft.",
+    "24 Szenen. Zehn Stirnschnitte, 14 Stirnwandfelder und zwei Nordwandprofile relativ zum Boden der Königskammer.",
+    "14 historische Setzlinien und Fugen auf vier getrennten Maßreihen. Drehung und zwei Prüfansichten.",
+    "Lokale Passpunktprobe mit zurückgehaltenen Kontrollpunkten und synthetischer 10-mm-Gegenprobe. Kein Vermessungsanschluss."
   ],
-  "model": "models/GIZA-05.blend",
-  "sha256": "27cb6f29ac3782bb4281f4ce6c9f41be5f75fbbfd5edf5f49881455665049509",
+  "model": "models/GIZA-06.blend",
+  "sha256": "683bf187c81037fb9a89f8ca395ffa08e129b3923af4871e3c65abb9f19d8d9c",
   "study_sha256": "8c575153c2bdb1cb17779e221631223b1315b4b7e0ecafa9018fb45a2796d7ca",
   "profiles_sha256": "1c736428ec2fe6b915daa5f946c304e9d87a1c8e9dd661087e1b0b0511197537",
   "authority": "study_only",
   "open": [
     "F07 · Giebelkreuz und Plateaunetz über räumliche Passpunkte verbinden, Kontrollpunkt zurückhalten.",
+    "F11 · Zulässige gemeinsame XYZ-Kontrollen aus der Vermessung 2024 suchen.",
+    "F12 · Messunsicherheit und Häufigkeit der Abschrägungen an einer vorab festgelegten Vergleichsgruppe prüfen.",
     "F08 · Höhenbezug der Dachfelder an unabhängigen Daten prüfen.",
     "F09 · Abweichende Lesarten bei Smyth S. 11–13 und 34 im Druckbild prüfen.",
     "F10 · Schrägfugen 20 und 21 an einem modernen Modell unabhängig überprüfen.",
@@ -36,6 +41,8 @@
   ],
   "reviewed_tasks": [],
   "handoff": [
+    "docs/oben.md",
+    "docs/passpunkte.md",
     "docs/gang.md",
     "docs/westfugen.md",
     "docs/anschluesse.md",
@@ -74,5 +81,10 @@
     "model": "models/GIZA-04.blend",
     "sha256": "425c0459a2b5f87f09472c064f1e24e99a37fae0f9855153adef88411d1f843b"
   },
-  "passage_sha256": "27593399588e01b1953b04ae0031e46d34fb9100807cd36984c76f77782712f2"
+  "passage_sha256": "27593399588e01b1953b04ae0031e46d34fb9100807cd36984c76f77782712f2",
+  "passage_model": {
+    "model": "models/GIZA-05.blend",
+    "sha256": "27cb6f29ac3782bb4281f4ce6c9f41be5f75fbbfd5edf5f49881455665049509"
+  },
+  "upper_sha256": "36c9dd4c1718e6530342f1c446d9214f554902670ab24ae42f88640cdf47a21d"
 }

@@ -14,7 +14,7 @@ meta = verify()
 measure = load(STUDY)
 profile = load(REPORT)
 scenes=sorted(bpy.data.scenes,key=lambda s:s.name)
-assert len(scenes) in (4,8,14,18,21)
+assert len(scenes) in (4,8,14,18,21,24)
 assert not bpy.data.libraries
 assert not [t for t in bpy.data.texts if t.use_module or t.filepath]
 for key, data in [("01 Vermessung.json",measure),("02 Messlinien.json",profile),
@@ -26,7 +26,7 @@ for key, data in [("01 Vermessung.json",measure),("02 Messlinien.json",profile),
         data = {k:v for k,v in data.items() if k in embedded}
     assert embedded == data, key
 assert bpy.data.texts["00 START"].as_string().strip()==(ROOT/"docs/blender.md").read_text(encoding="utf-8").strip()
-assert bpy.context.scene.name.startswith({4:"01",8:"05",14:"09",18:"15",21:"19"}[len(scenes)])
+assert bpy.context.scene.name.startswith({4:"01",8:"05",14:"09",18:"15",21:"19",24:"22"}[len(scenes)])
 for scene in bpy.data.scenes:
     assert scene.unit_settings.scale_length==1 and scene.unit_settings.system=="METRIC"
     assert scene.camera and scene.camera.name in scene.objects
@@ -269,9 +269,9 @@ if len(scenes)>=18:
     print("GIZA 04 validated | 18 scenes | 5 cameras in one frame |",len(copies),
           "instances | 8 open patches | 6 tests | no animation of stones")
 
-if len(scenes)==21:
+if len(scenes)>=21:
     from giza import passage
-    section,detail,walk=scenes[18:]
+    section,detail,walk=scenes[18:21]
     assert bpy.data.texts["21 GANG"].as_string().strip()==(ROOT/"docs/gang.md").read_text(encoding="utf-8").strip()
     assert json.loads(bpy.data.texts["22 Stationen.json"].as_string())==load(passage.BOOK)
     result=passage.report()
@@ -306,3 +306,44 @@ if len(scenes)==21:
         assert (cam.location-target).length<.00003
         assert (cam.matrix_world.to_quaternion()@Vector((0,0,-1))-Vector(result["down"])).length<.00001
     print("GIZA 05 validated | 21 scenes | 82 markers | 25 m camera path | 0 closed blocks")
+
+if len(scenes)==24:
+    from giza import upper
+    tower,angles,wall=scenes[21:]
+    result=upper.report()
+    assert bpy.data.texts["24 OBEN"].as_string().strip()==(ROOT/"docs/oben.md").read_text(encoding="utf-8").strip()
+    assert json.loads(bpy.data.texts["25 Oberbau.json"].as_string())==load(upper.BOOK)
+    assert json.loads(bpy.data.texts["26 Profilprüfung.json"].as_string())==result
+    for target in (tower,angles,wall):
+        assert target["Prüfsumme"]==result["source_sha256"]
+    bpy.context.window.scene=tower
+    tower_graph=bpy.context.evaluated_depsgraph_get()
+    origin=Vector(result["origin_m"])
+    fields=[ob for ob in tower.objects if "ID oben" in ob]
+    assert len(fields)==16 and len([o for o in wall.objects if "ID oben" in o])==10
+    assert len([o for o in tower.objects if "Vorlage 15" in o])>=42
+    assert len([o for o in tower.objects if "Petrie-Umriss" in o])==29
+    for ob in fields:
+        key=ob["ID oben"]
+        assert s.objects[ob.name]==ob and not ob["Lage bestätigt"] and not ob["Befundfreigabe"]
+        assert (ob.location-origin).length<.00002
+        assert not ob.parent and not ob.animation_data and not ob.constraints
+        if key=="1-C3":
+            curve=ob.data.splines[0]
+            assert not curve.use_cyclic_u
+            for point,coord in zip(curve.points,result["open_edge"],strict=True):
+                assert (point.co.xyz-Vector(coord)).length<.00001
+        else:
+            assert len(ob.data.polygons)==1 and not ob["Tiefe bekannt"]
+            assert ob["Quelle"].startswith("MLC26") and not ob.modifiers
+            for point,coord in zip(pts(ob),result["faces"][key],strict=True):
+                assert (point-origin-Vector(coord)).length<.00003, key
+    assert len([o for o in tower.objects if o.name.startswith("P83 · ")])==14
+    assert tower.frame_end==361
+    start=tower.camera.evaluated_get(tower_graph).matrix_world.translation.copy()
+    for frame in (91,181,271,361,1):
+        tower.frame_set(frame)
+        pos=tower.camera.evaluated_get(tower_graph).matrix_world.translation
+        assert ((pos-start).length<.001)==(frame in (361,1))
+        assert all((o.evaluated_get(tower_graph).matrix_world.translation-origin).length<.00002 for o in fields)
+    print("GIZA 06 validated | 24 scenes | 10 east wall patches | 2 profiles | 360 degree orbit")
