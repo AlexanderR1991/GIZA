@@ -1,0 +1,18 @@
+{
+  "schema": "giza.profile/v1",
+  "mode": "synthetic",
+  "basis": "rectified-line",
+  "profile_locator": "SYNTHETIC, row 42, pixel centres, zero-based x",
+  "limit_mm": 0.25,
+  "reference_uncertainty_mm": "unknown",
+  "controls": [
+    {"id": "A", "px": 100, "mm": 0.1},
+    {"id": "B", "px": 300, "mm": 99.8},
+    {"id": "C", "px": 500, "mm": 200.1}
+  ],
+  "checks": [
+    {"id": "D", "px": 200, "mm": 50.15},
+    {"id": "E", "px": 400, "mm": 149.95}
+  ],
+  "edges_px": [160, 472]
+}

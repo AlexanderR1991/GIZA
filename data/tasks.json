@@ -1,0 +1,41 @@
+{
+  "schema": "giza.tasks/v1",
+  "tasks": [
+    {
+      "id": "K01", "role": "transcribe", "subject": "eg.giza.khufu.kc.roof.b02",
+      "prompt": "Lies die Nordbreite des zweiten Balkens im Originalscan. Notiere Zeile, Spalte und Einheit.",
+      "test": "Aus den kumulierten Fugenpositionen separat berechnen. Abweichungen stehen lassen.",
+      "reference": "petrie-1883", "locator": "§53 · p. 81 · Along N. side · Stones · E→W #2"
+    },
+    {
+      "id": "K02", "role": "challenge", "subject": "eg.giza.khufu.kc.roof.j04",
+      "prompt": "Kann eine zweite Ausgabe die Dezimalstelle in der vierten Versatzzeile klären?",
+      "test": "Erst das Druckbild lesen, dann beide kumulierten Maße subtrahieren. Zwei Scans bleiben eine Messkampagne.",
+      "reference": "petrie-1883", "locator": "§53 · p. 81 · Skew · joint 4"
+    },
+    {
+      "id": "K03", "role": "rights", "subject": "eg.giza.khufu.kc.roof",
+      "prompt": "Welche Lizenz und welche Kontrollpunkte hat ein möglicher Ausschnitt der Deckenunterseite?",
+      "test": "Textlizenz, Abbildungen und Rohdaten einzeln prüfen. Fehlende Erlaubnis als offen kennzeichnen.",
+      "reference": "https://doi.org/10.4000/14fx6", "locator": "Ciavatti et al. · Abs. 3–10"
+    },
+    {
+      "id": "K04", "role": "measure", "subject": "eg.giza.khufu.kc.roof.b02",
+      "prompt": "Lässt sich die Nordbreite an zwei unabhängig dokumentierten Fugenpunkten neu messen?",
+      "test": "Aufnahmezeit, Bezugssystem, verdeckte Kanten, unabhängige Kontrollpunkte und Restfehler ausweisen. Keine Skalierung an Petries Vergleichswert.",
+      "reference": "independent-survey-required", "locator": "North wall · soffit · joints 1–2 from east"
+    },
+    {
+      "id": "K05", "role": "identity", "subject": "eg.giza.khufu.kc",
+      "prompt": "Beziehen sich der Harvard-Plan und das Archivfoto auf dieselbe Zeichnung?",
+      "test": "Signatur, Blatt und Querverweise prüfen. Herkunft einer Zeichnung und ihrer Maßangaben getrennt verzeichnen.",
+      "reference": "https://giza.fas.harvard.edu/photos/73439/full/", "locator": "HUMFA_EG021344 · Maps & Plans 53525"
+    },
+    {
+      "id": "D01", "role": "context", "subject": "eg.delta.tanis",
+      "prompt": "Welche Zeitangabe beschreibt einen wiederverwendeten Stein in Tanis und welche seine spätere Mauer?",
+      "test": "Herstellungszeit, Einbauphase und heutige Lage einzeln belegen. Keine Georeferenz aus einem Kartenpin übernehmen.",
+      "reference": "https://pure.manchester.ac.uk/ws/portalfiles/portal/54516105/FULL_TEXT.PDF#page=48", "locator": "Vera · nile-sites.v1.json · tanis"
+    }
+  ]
+}
