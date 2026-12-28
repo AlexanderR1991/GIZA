@@ -11,7 +11,7 @@ from .model import load, require
 PRIORITY = {"B01": 100, "B02": 95, "K03": 90, "K04": 85, "K01": 80,
             "K02": 75, "B03": 70, "B04": 65, "K05": 60, "D01": 50,
             "F01": 79, "F02": 78, "F03": 77, "F04": 76, "F05": 79, "F06": 78,
-            "F07": 79, "F08": 76, "F09": 77, "F10": 78, "F11": 80, "F12": 76}
+            "F07": 79, "F08": 76, "F09": 77, "F10": 78, "F11": 79, "F12": 76}
 NEEDS = {"B02": ("B01",), "K04": ("K03",)}
 BRIEF = {
     "fields": ["outcome", "basis", "locator", "observation", "countercheck", "unknown"],
