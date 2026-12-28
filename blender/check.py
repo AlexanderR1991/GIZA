@@ -13,7 +13,8 @@ from giza.study import STUDY, REPORT, verify, load
 meta = verify()
 measure = load(STUDY)
 profile = load(REPORT)
-assert len(bpy.data.scenes)==4
+scenes=sorted(bpy.data.scenes,key=lambda s:s.name)
+assert len(scenes) in (4,8)
 assert not bpy.data.libraries
 assert not [t for t in bpy.data.texts if t.use_module or t.filepath]
 for key, data in [("01 Vermessung.json",measure),("02 Messlinien.json",profile),
@@ -25,14 +26,16 @@ for key, data in [("01 Vermessung.json",measure),("02 Messlinien.json",profile),
         data = {k:v for k,v in data.items() if k in embedded}
     assert embedded == data, key
 assert bpy.data.texts["00 START"].as_string().strip()==(ROOT/"docs/blender.md").read_text(encoding="utf-8").strip()
-assert bpy.context.scene.name.startswith("01")
+assert bpy.context.scene.name.startswith("01" if len(scenes)==4 else "05")
 for scene in bpy.data.scenes:
     assert scene.unit_settings.scale_length==1 and scene.unit_settings.system=="METRIC"
     assert scene.camera and scene.camera.name in scene.objects
-    assert scene["Messbuch"]==meta["model_source"] and not scene["Freigabe 3D-Befund"]
-    assert scene["Deckenprofil"]==meta["roof_source"]
+    assert not scene["Freigabe 3D-Befund"]
+    if scene in scenes[:4]:
+        assert scene["Messbuch"]==meta["model_source"]
+        assert scene["Deckenprofil"]==meta["roof_source"]
     assert not [o for o in scene.objects if o.type=="MESH" and o.data.validate(verbose=True)]
-a,b,c,d=sorted(bpy.data.scenes,key=lambda s:s.name)
+a,b,c,d=scenes[:4]
 def pts(ob):
     return [ob.matrix_basis@v.co for v in ob.data.vertices]
 def bounds(parts):
@@ -82,3 +85,54 @@ assert len(faces)==4
 for (lo,hi), span in zip(bounds(faces),[meta["base_m"],meta["base_m"],meta["apex_m"]]):
     close(hi-lo,span)
 print("GIZA validated | 4 scenes | 20 floor fields | 18 widths | 13 controls | manifold coffer")
+
+if len(scenes)==8:
+    from giza.stones import BOOK, report, evaluate
+    raw=load(BOOK)
+    fields=evaluate(raw)
+    summary=report()
+    assert json.loads(bpy.data.texts["05 Steinregister.json"].as_string())==raw
+    assert json.loads(bpy.data.texts["06 Kontrollen.json"].as_string())==summary
+    assert bpy.data.texts["04 STEINE"].as_string().strip()==(ROOT/"docs/steine.md").read_text(encoding="utf-8").strip()
+    gable,walls,gpmp,shells=scenes[4:]
+    def verify_vertices(item,expected):
+        assert not item.modifiers and not item.parent and not item.constraints
+        for p,q in zip(pts(item),expected,strict=True):
+            assert (p-Vector(q)).length<.00003, item.name
+        assert item["Quelle"].startswith("https://doi.org/") and not item["Befundfreigabe"]
+    for s,k,total in zip(scenes[4:],("chevron","chamber","base","chamber"),(4,42,17,42)):
+        assert s["Steinregister"]==summary["source_sha256"]
+        assert s["Lokales System"]==raw[k]["frame"]
+        items=[ob for ob in s.objects if "Objekt-ID" in ob]
+        assert len(items)==len({o["Objekt-ID"] for o in items})==total
+        assert all(o["Rahmen"]==s["Lokales System"] for o in items)
+    for k,path in fields["north"]["patches"].items():
+        obj=gable.objects[k+" · Giebel "+k[-1]]
+        verify_vertices(obj,path)
+        assert len(obj.data.polygons)==1 and obj.data.polygons[0].normal.y>.999
+    for k,point in fields["points"].items():
+        obj=gpmp.objects["Punkt "+k]
+        verify_vertices(obj,[point])
+        assert not obj.data.edges and not obj.data.polygons
+    for k,f in fields["blocks"].items():
+        front=walls.objects["Front "+k]
+        skin=shells.objects["Profil "+k]
+        assert skin["Objekt-ID"]==front["Objekt-ID"]
+        expected=f["front"][:]
+        if k=="Monolith":
+            expected.extend([[9.42,0,1.08],[9.42,1.34,1.08],[10.47,1.34,1.08]])
+        verify_vertices(front,expected)
+        assert len(front.data.polygons)==(2 if k=="Monolith" else 1)
+        outward=Vector(dict(N=(0,1,0),W=(-1,0,0),E=(1,0,0),S=(0,-1,0))[f["side"]])
+        assert front.data.polygons[0].normal.dot(outward)<-.999
+        expected=f["front"][:]
+        if f["depth"] and not f["cropped"]:
+            expected.extend(Vector(v)+outward*f["depth"] for v in f["front"])
+            assert skin["Tiefenmodell"]
+            assert len(skin.data.polygons)==(5 if f["layer"]==2 else 4)
+            assert all(min(face.vertices)<4 for face in skin.data.polygons)
+        else:
+            assert not skin["Tiefenmodell"] and len(skin.data.polygons)==1
+        verify_vertices(skin,expected)
+    assert sum(bool(o.get("Tiefenmodell")) for o in shells.objects)==36
+    print("GIZA 02 validated | 4 exterior patches | 42 inside fronts | 36 open studies | 17 GPMP points")

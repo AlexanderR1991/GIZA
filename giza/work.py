@@ -33,6 +33,9 @@ def file_hash(path):
 
 
 def origin(ref, vault):
+    if ref in ("M26", "E23", "S25", "D15"):
+        from .stones import BOOK
+        return load(BOOK)["sources"][ref]["campaign"], file_hash(BOOK)
     if ref in ("petrie-study", "smyth-1867"):
         from .study import STUDY
         return (FAMILY if ref == "petrie-study" else "smyth-1865"), file_hash(STUDY)

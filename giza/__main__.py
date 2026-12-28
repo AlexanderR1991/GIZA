@@ -14,6 +14,9 @@ def execute(args):
     if command == "orchestrate":
         from .orchestrate import start
         return start(args.local, args.workers, args.vera)
+    if command == "stones":
+        from .stones import report
+        return report()
     if command == "study":
         from .study import verify
         return verify()
@@ -44,7 +47,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--local", type=Path, default=Path(".local"))
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("check", "build", "tasks", "status", "study"):
+    for name in ("check", "build", "tasks", "status", "study", "stones"):
         commands.add_parser(name)
     commands.add_parser("beam").add_argument("number", choices=range(1, 10), type=int)
     team = commands.add_parser("orchestrate", help="Plan or lease the next research batch")

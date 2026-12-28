@@ -1,26 +1,39 @@
 {
   "schema": "giza.checkpoint/v1",
   "project": "AlexanderR1991/GIZA",
-  "milestone": "01 · Historische Geometrie der Königskammer",
-  "goal": "Einen zweiten, räumlich definierten Befund mit unabhängiger Kontrolle gewinnen.",
+  "milestone": "02 · Nordgiebel, Granitlagen und die obere Südkante",
+  "goal": "Einen Stein der Nordfront mit unabhängig kontrollierter 3D-Lage in das Plateaunetz einpassen.",
   "completed": [
     "Vera-KHUFU-001 · Zwei historische Messlinien",
-    "Vier editierbare Ansichten. Keine Freigabe als Bauaufnahme."
+    "Vier editierbare Ansichten. Keine Freigabe als Bauaufnahme.",
+    "Vier lokale Giebelausschnitte. Gegenprobe an drei Profilen.",
+    "42 Kammerfronten und getrennte Annäherung an 36 Tiefen.",
+    "13 Kantenpunkte und vier Festpunkte im GPMP-System von 2015."
   ],
-  "model": "models/GIZA-01.blend",
-  "sha256": "68afc84182e9a853a7abb3fe5cf27b2d0409e5fb3b0a49cac5820b3aff9d06e4",
+  "model": "models/GIZA-02.blend",
+  "sha256": "e179dc0fd722641ced67d6a084455e1482fef0238118ec41812eb8c0108d4c07",
   "study_sha256": "8c575153c2bdb1cb17779e221631223b1315b4b7e0ecafa9018fb45a2796d7ca",
   "profiles_sha256": "1c736428ec2fe6b915daa5f946c304e9d87a1c8e9dd661087e1b0b0511197537",
   "authority": "study_only",
   "open": [
+    "Digitale Nordfront mit Kontrollpunkten und Nutzungsbedingungen finden.",
+    "Differenz am Profil V1 am Originalscan prüfen.",
+    "Tiefen von NW9, NW12 und WW9 klären. SW6 offen.",
+    "Südliche Beobachtungen mit dem Scan von 2024 verbinden.",
     "Widersprüche in den Steinlagen nachlesen.",
     "Truhenlage mit allen sechs Distanzen prüfen.",
     "Rechte und Kontrollpunkte eines modernen Vergleichsschnitts klären."
   ],
   "reviewed_tasks": [],
   "handoff": [
+    "docs/steine.md",
     "docs/blender.md",
     "docs/orchestrierung.md",
     "data/tasks.json"
-  ]
+  ],
+  "previous_model": {
+    "model": "models/GIZA-01.blend",
+    "sha256": "68afc84182e9a853a7abb3fe5cf27b2d0409e5fb3b0a49cac5820b3aff9d06e4"
+  },
+  "stone_sha256": "a18e5be5e5d0ef8b685a9f1ec6cac2cb84579643316d438403efe859f4de25e8"
 }

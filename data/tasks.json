@@ -60,6 +60,30 @@
       "prompt": "Wie stark ändert sich die Truhenlage bei einer Einpassung an alle sechs basalen Wandabstände?",
       "test": "Den vereinfachten NW-Anker gegen die drei zurückgehaltenen Abstände prüfen. Historische Neigung gesondert untersuchen.",
       "reference": "petrie-study", "locator": "VII § 58–59 S.84–86"
+    },
+    {
+      "id": "F01", "role": "registration", "subject": "eg.giza.khufu.chevron",
+      "prompt": "Lässt sich ein freigegebener Ausschnitt der Wiener Nordfassade mit den vier Giebelblöcken verbinden?",
+      "test": "Netz, Achsen, Rechte und Passpunkte prüfen. Restfehler an zusätzlichen Kontrollpunkten protokollieren. Kein Ausrichten auf eine Idealpyramide.",
+      "reference": "https://www.researchgate.net/publication/237347170_The_Scanning_of_the_Pyramids_Project", "locator": "S. 11–12, Abb. 8 und E23 Abb. 2d"
+    },
+    {
+      "id": "F02", "role": "challenge", "subject": "eg.giza.khufu.chevron.CH4",
+      "prompt": "Wo schneidet Profil V1 die Fuge 4/2 im ursprünglichen Messrahmen?",
+      "test": "Rohprofil und 3D-Linie prüfen. Vergleich an H1 und H2 zurückhalten. S25 und E23 sind keine unabhängigen Aufnahmen.",
+      "reference": "S25", "locator": "V1, Abb. 1 und E23 Abb. 2d"
+    },
+    {
+      "id": "F03", "role": "acoustics", "subject": "eg.giza.khufu.kc.M26.NW9",
+      "prompt": "Welche Signale in NW9, NW12 und WW9 lassen sich einer Rückwand zuordnen?",
+      "test": "Beschriftungen mit Tabelle 3 und weiteren Profilen abgleichen. Auch Einschlüsse berücksichtigen. Keine Mittelung widersprüchlicher Tiefen.",
+      "reference": "M26", "locator": "Abb. 5, 9 und 11 sowie Tabelle 3"
+    },
+    {
+      "id": "F04", "role": "geodesy", "subject": "eg.giza.khufu.gpmp.2015",
+      "prompt": "Welche der 13 oberen Kantenpunkte sind in der Südaufnahme von 2024 eindeutig wiederzufinden?",
+      "test": "Punktfotos, Datennutzung, Lage- und Höhenbezug prüfen. Erst nach unabhängiger Kontrolle eine Block-ID vorschlagen.",
+      "reference": "D15", "locator": "Supplement Süd, E 499948,264 bis 499986,620 m und AERAgram 25 S. 6–9"
     }
   ]
 }

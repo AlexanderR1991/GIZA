@@ -68,7 +68,7 @@ Die Breitenänderung eines Balkens ergibt sich auch aus $d_i-d_{i-1}$. Die Auswe
 
 ## 03 · Ausbau bis zum Nildelta
 
-Das [Blender-Arbeitsmodell](blender.md) setzt historische Maße versuchsweise in Beziehung. Seine Flächen haben keine Befundfreigabe. Die folgenden Stufen betreffen die unabhängige Vermessung und die spätere wissenschaftliche Freigabe. [Aufgaben B01 bis B04](../data/tasks.json) prüfen Höhen, Positionen, Zugang und Truhe.
+Die [historische Studie](blender.md) und der [Stand der erfassten Steine](steine.md) liegen in getrennten Szenen. F01 bis F04 prüfen den Anschluss der Nordfront, den Profilvergleich, widersprüchliche Tiefen und die Zuordnung der südlichen Messpunkte. Die aktuelle Studie verwendet publizierte Ansichten und Messwerte. Für Stufe 2 fehlt weiterhin eine unabhängig geprüfte Oberfläche. Seine Flächen haben keine Befundfreigabe. Die folgenden Stufen betreffen die unabhängige Vermessung und die spätere wissenschaftliche Freigabe. [Aufgaben B01 bis B04](../data/tasks.json) prüfen Höhen, Positionen, Zugang und Truhe.
 
 | Stufe | Was hinzukommt | Abnahme vor dem Weitergehen |
 | --- | --- | --- |

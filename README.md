@@ -6,6 +6,23 @@ GIZA beginnt an der Decke der Königskammer in der Cheopspyramide. Langfristig s
 
 [Im Vera-Forschungslabor ausprobieren](https://alexanderr1991.github.io/Vera/de/open-source-forschung/archaeologie/#giza) · [English exhibit](https://alexanderr1991.github.io/Vera/en/open-source-forschung/archaeologie/#giza) · [Forschungsplan](docs/architektur.md) · [Quellen](docs/quellen.md)
 
+## GIZA 02 · Welche Steine lassen sich heute verorten?
+
+[**GIZA-02.blend herunterladen**](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/models/GIZA-02.blend) · [Steine und Quellen](docs/steine.md) · [Messdaten](data/stones.v1.json) · [Agenten koordinieren](docs/orchestrierung.md)
+
+[![Tiefenstudie der unteren Steinlagen mit offenem Mauerwerk und türkis markiertem Sturz](docs/steintiefen.jpg)](docs/steine.md)
+
+Die neue Datei enthält alle acht Szenen. Zum Vergleich der Sichtflächen in **06** mit der Ultraschallstudie in **08** in Blender oben rechts die Szene wechseln. Über der Tür liegt der türkis markierte Granitsturz. Für ihn stimmt die abgeleitete Tiefe von etwa 1,34 m mit einer Lasermessung der Forschenden innerhalb von 30 mm überein. Das ist ein lokaler Vergleich. Die übrigen Steine haben diese Kontrolle nicht.
+
+- **05 · Nordgiebel** zeigt vier einzeln auswählbare Ausschnitte der Kalksteinblöcke. Die Prüfung an drei Profilpunkten ergibt Unterschiede von etwa 4 bis 75 mm zur Zeichnung.
+- **06 · Königskammer** enthält 42 Fronten nach veröffentlichten Maßketten. Wer „Front NW9“ auswählt, findet die zwei widersprüchlichen Tiefenangaben in den Objekteigenschaften.
+- **07 · Plateau** beginnt mit 13 Punkten auf der oberen Außenkante der südlichen Verkleidung und vier Festpunkten von 2015.
+- **08 · Tiefenstudie** ergänzt bei 36 Fronten eine rechtwinklige Näherung aus Echos. Die Rückseiten bleiben offen.
+
+[![Die vier Blockausschnitte am Nordgiebel mit drei Fugenpunkten](docs/nordgiebel.jpg)](docs/steine.md)
+
+Für die Lage zählt die jeweilige Vermessungsepoche. Der gemeinsame räumliche Anschluss fehlt noch. Deshalb haben Nordgiebel, Kammer und Plateau getrennte lokale Koordinaten. Fehlende Flächen zeigen Wissenslücken. Das Modell liefert keinen Nachweis für zusätzliche Hohlräume.
+
 ## GIZA 01 · Die erste Blender-Datei
 
 [**GIZA-01.blend herunterladen**](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/models/GIZA-01.blend) · [Ansichten, Maße und Quellen](docs/blender.md) · [Agenten koordinieren](docs/orchestrierung.md)
@@ -40,6 +57,7 @@ Python 3.11 oder neuer genügt. Die folgenden Befehle laufen im Projektordner oh
 python -m giza check
 python -m giza beam 2
 python -m giza study
+python -m giza stones
 python -m giza orchestrate
 python -m giza.profile examples/profile-synthetic.json
 python -m unittest discover -v
@@ -49,13 +67,15 @@ python -m unittest discover -v
 | --- | --- |
 | [Messbuch](data/petrie-1883.json) | 18 Breiten, zwei Positionsreihen, acht berechnete Fugenversätze. Alle Längen im Messbuch sind ganze Zehntelzoll. |
 | [Lokaler Eingang](docs/medien.md) | Textzeilen, PDF-Seitenverweise, Fotos, Videos und Einzelbilder mit Herkunft und Prüfsumme erfassen. |
-| [Agentenaufträge](data/tasks.json) | Zehn Aufgaben, Zuteilung nach Priorität und Abhängigkeiten, Wiederaufnahme und Gegenlesung. |
+| [Agentenaufträge](data/tasks.json) | Vierzehn Aufgaben, Zuteilung nach Priorität und Abhängigkeiten, Wiederaufnahme und Gegenlesung. |
 | [Bildmessung](docs/profil.md) | Manuell markierte Strecke auf einer entzerrten Messlinie prüfen. Die Beispieldaten sind synthetisch. |
 | [Vera](exchange/vera-request.v1.json) | Frage einlesen, den [Messbericht](exchange/roof.v1.json) reproduzieren und in beiden Projekten vergleichen. |
 
 Mit einem benachbarten [Vera](https://github.com/AlexanderR1991/Vera)-Checkout prüft `python -m giza sync ../Vera` den Austausch. Der Befehl liest nur. Das [Arbeitsprotokoll](AGENTS.md) beschreibt Bearbeitung und Freigabe.
 
 ## Was als Nächstes zählt
+
+Für die Außensteine suchen wir einen kalibrierten Ausschnitt der Nordfront mit einem nachprüfbaren Anschluss an das Plateaunetz. [Vier neue Aufträge](docs/steine.md#fortsetzung) verbinden die Suche mit den bereits vermessenen Punkten.
 
 Für die erste unabhängige Gegenmessung brauchen wir einen zur Auswertung freigegebenen, maßhaltigen Ausschnitt der Deckenunterseite an der Nordwand. Er soll die ersten beiden Fugen von Osten zeigen, mit Maßbezug, Kontrollpunkten und Angaben zur Aufnahme. Ein [Vermessungsbericht von 2025](https://doi.org/10.4000/14fx6) beschreibt dafür interessante Aufnahmen. Ob ein geeigneter Ausschnitt zugänglich ist, bleibt zu klären.
 
