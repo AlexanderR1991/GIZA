@@ -18,6 +18,10 @@ jobs:
           python3 -m giza orchestrate
           sha256sum -c models/GIZA-05.sha256
           sha256sum -c models/GIZA-06.sha256
+      - name: Plateau und Vorkammer prüfen
+        run: |
+          python3 -m unittest tests.test_scales -v
+          python3 -m giza.scales
       - name: Blender 4.3.2
         working-directory: ${{ runner.temp }}
         run: |
