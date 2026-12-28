@@ -1,4 +1,18 @@
-# GIZA · Die Cheopspyramide in Blender
+# GIZA · Vom Plateau zur Schwelle der Königskammer
+
+**Warum reicht die Spitze der kleineren Chephren-Pyramide höher als die von Cheops?** In der Rekonstruktion steht sie auf gut zehn Metern höherem Grund. Das reicht für rund sieben Meter Vorsprung.
+
+[**GIZA-07.blend herunterladen**](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/models/GIZA-07.blend) · [Quellen und Bauanleitung](docs/massstaebe.md)
+
+[![Die drei Hauptpyramiden mit getrennten Basishöhen und ursprünglichen Idealformen](docs/plateau07.jpg)](docs/massstaebe.md)
+
+Die Datei öffnet sich in Blender 4.3.2 mit **Szene 25**. Die Leertaste startet den Umlauf. In **26** siehst du die drei Grundrisse von oben. **27** führt zwischen die Große Galerie und die Königskammer. **28** zeigt, an welchen Bodenfugen die Messungen von Smyth und Petrie voneinander abweichen. In **15** steht die Vorkammer zusammen mit den anderen Studien in der Pyramide.
+
+[![Die Granitverkleidung der Vorkammer mit acht Nutflächen und drei Deckenfeldern](docs/vorkammer.jpg)](docs/massstaebe.md)
+
+**Was wir offenlassen.** Die drei Pyramiden zeigen angenäherte ursprüngliche Formen. Das Gelände fehlt. Bei der Vorkammer ist die seitliche Lage angenommen. Ausgebrochene Rippen und verdeckte Rückseiten bleiben offen. Die beiden historischen Messreihen ergeben übereinstimmend eine Stufenhöhe von rund zwei Zentimetern. Das ist keine heutige Bestandsaufnahme.
+
+## Über der Königskammer
 
 **Was liegt über der Königskammer?** Fünf niedrige Räume, ein Giebeldach und eine Fuge, in der ein Laserscanner noch 4,18 Meter hinter der Ostwand Punkte erfasst hat. In GIZA 06 kannst du den Aufbau drehen und die einzelnen Steinflächen auswählen.
 
@@ -6,7 +20,7 @@
 
 [![Die fünf Kammern mit den bisher zugeordneten Steinflächen in der Bauwelt](docs/oben.jpg)](docs/oben.md)
 
-In Blender 4.3.2 öffnet sich **Szene 22**. Die **Leertaste** startet die Drehung. **23** vergleicht die Abschrägungen zweier Granitblöcke. **24** zeigt zehn Felder an der Ostwand der Campbell-Kammer. Die exakten Steinlagen im Gebäude, verborgene Rückseiten und das Ende der Fuge sind offen. Die Körnung und die Farben dienen der Orientierung.
+Die Archivdatei 06 öffnet sich in **Szene 22**. Die **Leertaste** startet die Drehung. **23** vergleicht die Abschrägungen zweier Granitblöcke. **24** zeigt zehn Felder an der Ostwand der Campbell-Kammer. Die exakten Steinlagen im Gebäude, verborgene Rückseiten und das Ende der Fuge sind offen. Die Körnung und die Farben dienen der Orientierung.
 
 [![Die untere Nordecke von Stein 48-C5 an der Ostwand der Campbell-Kammer](docs/campbell.jpg)](docs/oben.md)
 
@@ -55,6 +69,7 @@ Mit Python ab 3.11 im Projektordner ausführen. Für die Berechnungen genügen d
 ```sh
 python -m giza check
 python -m giza.tiecheck --demo
+python -m giza.scales
 python -m giza.upper
 python -m giza.passage
 python -m giza.world

@@ -16,13 +16,13 @@ s.cycles.samples = 4
 if plateau:
     # The last key duplicates frame 1. Exclude it for a seamless 15-second loop.
     s.frame_end = 360
-s.render.resolution_percentage = 60
+s.render.resolution_percentage = 50 if plateau else 60
 s.render.image_settings.file_format = "FFMPEG"
 s.render.ffmpeg.format = "MPEG4"
 s.render.ffmpeg.codec = "H264"
 s.render.ffmpeg.audio_codec = "NONE"
-s.render.ffmpeg.constant_rate_factor = "MEDIUM"
-s.render.ffmpeg.ffmpeg_preset = "GOOD"
+s.render.ffmpeg.constant_rate_factor = "LOW" if plateau else "MEDIUM"
+s.render.ffmpeg.ffmpeg_preset = "BEST" if plateau else "GOOD"
 s.render.use_file_extension = False
 s.render.filepath = str(out/f"GIZA-{version}.mp4")
 bpy.ops.render.render(animation=True,scene=s.name)

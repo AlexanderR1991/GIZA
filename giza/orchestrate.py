@@ -11,7 +11,8 @@ from .model import load, require
 PRIORITY = {"B01": 100, "B02": 95, "K03": 90, "K04": 85, "K01": 80,
             "K02": 75, "B03": 70, "B04": 65, "K05": 60, "D01": 50,
             "F01": 79, "F02": 78, "F03": 77, "F04": 76, "F05": 79, "F06": 78,
-            "F07": 79, "F08": 76, "F09": 77, "F10": 78, "F11": 79, "F12": 76}
+            "F07": 79, "F08": 76, "F09": 77, "F10": 78, "F11": 79, "F12": 76,
+            "F13": 75, "F14": 73}
 NEEDS = {"B02": ("B01",), "K04": ("K03",)}
 BRIEF = {
     "fields": ["outcome", "basis", "locator", "observation", "countercheck", "unknown"],
@@ -138,9 +139,13 @@ def start(local, workers=(), vera=None):
     from .model import ROOT, sync
     from .study import verify
     from .stones import report
-    from . import north, nfc, baselines, corridor, globe, world, passage, upper
+    from . import north, nfc, baselines, corridor, globe, world, passage, upper, scales
     snapshot = load(ROOT / "data/checkpoint.v1.json")
-    model = ROOT / "models/GIZA-06.blend"
+    model = ROOT / "models/GIZA-07.blend"
+    previous_upper = ROOT / "models/GIZA-06.blend"
+    require(snapshot["upper_model"]["model"] == previous_upper.relative_to(ROOT).as_posix()
+            and work.file_hash(previous_upper) == snapshot["upper_model"]["sha256"],
+            "Upper model differs from checkpoint")
     previous_passage = ROOT / "models/GIZA-05.blend"
     require(snapshot["passage_model"]["model"] == previous_passage.relative_to(ROOT).as_posix()
             and work.file_hash(previous_passage) == snapshot["passage_model"]["sha256"],
@@ -169,7 +174,7 @@ def start(local, workers=(), vera=None):
             "North model differs from checkpoint")
     for key,module in (("north",north),("nfc",nfc),("baselines",baselines),
                        ("globe",globe),("corridor",corridor),("world",world),("passage",passage),
-                       ("upper",upper)):
+                       ("upper",upper),("scales",scales)):
         require(module.report()["source_sha256"] == snapshot[key+"_sha256"],
                 "Review the changed register: "+key)
     study = verify()
