@@ -14,7 +14,7 @@ meta = verify()
 measure = load(STUDY)
 profile = load(REPORT)
 scenes=sorted(bpy.data.scenes,key=lambda s:s.name)
-assert len(scenes) in (4,8,14,18,21,24)
+assert len(scenes) in (4,8,14,18,21,24,28)
 assert not bpy.data.libraries
 assert not [t for t in bpy.data.texts if t.use_module or t.filepath]
 for key, data in [("01 Vermessung.json",measure),("02 Messlinien.json",profile),
@@ -26,7 +26,7 @@ for key, data in [("01 Vermessung.json",measure),("02 Messlinien.json",profile),
         data = {k:v for k,v in data.items() if k in embedded}
     assert embedded == data, key
 assert bpy.data.texts["00 START"].as_string().strip()==(ROOT/"docs/blender.md").read_text(encoding="utf-8").strip()
-assert bpy.context.scene.name.startswith({4:"01",8:"05",14:"09",18:"15",21:"19",24:"22"}[len(scenes)])
+assert bpy.context.scene.name.startswith({4:"01",8:"05",14:"09",18:"15",21:"19",24:"22",28:"25"}[len(scenes)])
 for scene in bpy.data.scenes:
     assert scene.unit_settings.scale_length==1 and scene.unit_settings.system=="METRIC"
     assert scene.camera and scene.camera.name in scene.objects
@@ -307,9 +307,9 @@ if len(scenes)>=21:
         assert (cam.matrix_world.to_quaternion()@Vector((0,0,-1))-Vector(result["down"])).length<.00001
     print("GIZA 05 validated | 21 scenes | 82 markers | 25 m camera path | 0 closed blocks")
 
-if len(scenes)==24:
+if len(scenes)>=24:
     from giza import upper
-    tower,angles,wall=scenes[21:]
+    tower,angles,wall=scenes[21:24]
     result=upper.report()
     assert bpy.data.texts["24 OBEN"].as_string().strip()==(ROOT/"docs/oben.md").read_text(encoding="utf-8").strip()
     assert json.loads(bpy.data.texts["25 Oberbau.json"].as_string())==load(upper.BOOK)
@@ -347,3 +347,50 @@ if len(scenes)==24:
         assert ((pos-start).length<.001)==(frame in (361,1))
         assert all((o.evaluated_get(tower_graph).matrix_world.translation-origin).length<.00002 for o in fields)
     print("GIZA 06 validated | 24 scenes | 10 east wall patches | 2 profiles | 360 degree orbit")
+
+if len(scenes)==28:
+    from giza import scales
+    site,plan,ante,step = scenes[24:28]
+    ref = scales.report()
+    assert bpy.data.texts["27 MASSSTÄBE"].as_string().strip()==(ROOT/"docs/massstaebe.md").read_text(encoding="utf-8").strip()
+    assert json.loads(bpy.data.texts["28 Maßbuch.json"].as_string())==load(scales.BOOK)
+    assert json.loads(bpy.data.texts["29 Kontrolle.json"].as_string())==ref
+    for sc in scenes[24:]:
+        assert sc["Prüfsumme"]==ref["source_sha256"]
+    assert len([ob for ob in site.objects if "Idealform" in ob])==12
+    for key,form in ref["plateau"]["forms"].items():
+        for j in range(4):
+            ob=site.objects["Ideal · "+key+" "+str(j)]
+            assert ob==plan.objects[ob.name] and ob["Idealform"]==key
+            assert not ob["Befundfreigabe"] and not ob["Lage bestätigt"]
+            assert not ob.parent and not ob.animation_data and not ob.constraints
+            for v,w in zip(pts(ob),[form["corners_m"][j],form["corners_m"][(j+1)%4],form["apex_m"]],strict=True):
+                assert (v-Vector(w)).length<.00015
+    anchor=Vector(ref["ante"]["origin_m"])
+    for key,points in ref["ante"]["patches_m"].items():
+        ob=ante.objects["VK · "+key]
+        assert ob==s.objects[ob.name] and len(ob.data.polygons)==1
+        assert not ob["Lage bestätigt"] and not ob["Tiefe bekannt"] and not ob["Befundfreigabe"]
+        for v,w in zip(pts(ob),points,strict=True):
+            assert (v-anchor-Vector(w)).length<.00002
+    for key,points in ref["ante"]["profiles_m"].items():
+        ob=ante.objects["Nut · "+key]
+        assert not ob.data.splines[0].use_cyclic_u
+        for v,w in zip(ob.data.splines[0].points,points,strict=True):
+            assert (v.co.xyz-Vector(w)).length<.00002
+    assert len([ob for ob in ante.objects if ob.get("Vorkammer")=="Station"])==12
+    assert abs(step.objects["Schwelle · raised"].location.z-.02032)<.000001
+    assert abs(step.objects["Schwelle · base"].location.z+.08890)<.000001
+    for sc in (site,ante):
+        bpy.context.window.scene=sc
+        graph=bpy.context.evaluated_depsgraph_get()
+        assert sc.frame_end==361
+        start=sc.camera.evaluated_get(graph).matrix_world.translation.copy()
+        for frame in (91,181,271,361,1):
+            sc.frame_set(frame)
+            pos=sc.camera.evaluated_get(graph).matrix_world.translation
+            assert ((pos-start).length<.002)==(frame in (361,1))
+            for ob in sc.objects:
+                if "Vorkammer" in ob or "Idealform" in ob:
+                    assert not ob.parent and not ob.animation_data and not ob.constraints
+    print("GIZA 07 validated | 28 scenes | 3 ideal forms | 8 grooves | 2 historical series")

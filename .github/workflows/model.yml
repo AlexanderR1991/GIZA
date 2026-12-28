@@ -48,6 +48,24 @@ jobs:
         run: |
           blender -t 4 -b --disable-autoexec build/GIZA-06.blend --python-exit-code 1 -P blender/check.py
           blender -t 4 -b --disable-autoexec models/GIZA-06.blend --python-exit-code 1 -P blender/check.py
+      - name: Plateau, Vorkammer und Schwelle bauen und wieder öffnen
+        run: |
+          python3 -m giza.scales > build/massstaebe.json
+          blender -t 4 -b --disable-autoexec build/GIZA-06.blend --python-exit-code 1 -P blender/scales.py -- --preview
+          blender -t 4 -b --disable-autoexec build/GIZA-07.blend --python-exit-code 1 -P blender/check.py
+      - name: GIZA 07 als Blender-Datei mit vier Ansichten
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: GIZA-07
+          retention-days: 30
+          if-no-files-found: error
+          path: |
+            build/GIZA-07.blend
+            build/massstaebe.json
+            build/plateau07.jpg
+            build/mitten.jpg
+            build/vorkammer.jpg
+            build/schwelle.jpg
       - name: Kameradrehung rendern
         if: github.event_name == 'workflow_dispatch'
         run: |
@@ -75,3 +93,11 @@ jobs:
             build/gang.jpg
             build/fuge.jpg
             build/fahrt.jpg
+      - name: Öffentliche Modellansichten zur redaktionellen Prüfung von GIZA 07
+        if: github.event.pull_request.number == 10
+        working-directory: build
+        run: |
+          for f in plateau07.jpg mitten.jpg vorkammer.jpg schwelle.jpg GIZA-07.blend; do
+            sha256sum "$f"
+            base64 -w 4096 "$f" | sed "s/^/G07-$f /"
+          done
