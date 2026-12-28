@@ -196,6 +196,8 @@ if len(scenes)>=18:
     from giza import corridor, globe, world
     s,roof,cross,earth=scenes[14:18]
     bpy.context.window.scene=s
+    s.frame_set(1)
+    s.view_layers[0].update()
     raw=load(world.BOOK)
     batch=world.evaluate(raw)
     trial=corridor.evaluate(load(corridor.BOOK))
@@ -225,7 +227,7 @@ if len(scenes)>=18:
         assert not anchor.parent and not anchor.animation_data and not anchor.constraints
         assert not anchor["Vermessungsanschluss"] and anchor["Einordnung"]==ref["placement"]
         for pos in ((0,0,0),(7,-5,2)):
-            assert (anchor.matrix_world@Vector(pos)-Vector(world.xyz(ref,pos))).length<.00003
+            assert (anchor.matrix_world@Vector(pos)-Vector(world.xyz(ref,pos))).length<.00003,(key,anchor.matrix_world,ref)
     optional=next(col for col in s.collection.children if col.name.startswith("15e "))
     assert optional.hide_viewport and optional.hide_render
     optional.hide_viewport=False
@@ -287,6 +289,7 @@ if len(scenes)==21:
     assert not any(o.name.startswith("Gang · PF09") for o in bpy.data.objects)
     assert walk.frame_end==601 and walk.render.fps==24
     bpy.context.window.scene=walk
+    walk.view_layers[0].update()
     for frame in (1,301,601,1):
         walk.frame_set(frame)
         target=Vector(result["start"])+(3.55+(frame-1)/24)*Vector(result["down"])+.54*Vector(result["normal"])

@@ -30,7 +30,6 @@ jobs:
           blender -t 4 -b --disable-autoexec build/GIZA-04.blend --python-exit-code 1 -P blender/check.py
           python3 -m unittest tests.test_passage
           blender -t 4 -b --disable-autoexec build/GIZA-04.blend --python-exit-code 1 -P blender/passage.py -- --preview
-          blender -t 4 -b --disable-autoexec build/GIZA-05.blend --python-exit-code 1 -P blender/check.py
       - name: Öffentliche Modellvorschau für den Abgleich
         run: |
           python3 - <<'PY'
@@ -47,3 +46,6 @@ jobs:
               for n in range(0,len(data),2400):
                   print(f'GZ{i}_{n:07d}='+base64.b64encode(data[n:n+2400]).decode())
           PY
+      - name: Geometrie erneut öffnen
+        run: |
+          blender -t 4 -b --disable-autoexec build/GIZA-05.blend --python-exit-code 1 -P blender/check.py
