@@ -7,7 +7,7 @@ Lies [Projektstand](README.md), [Forschungsplan](docs/architektur.md) und die ko
 1. Starte im Projektordner mit `python -m giza orchestrate`. Wenn ein lokaler Vera-Checkout bereitliegt, ergänze `--vera ../Vera`. Lies `checkpoint`, `review_first`, `blocked`, `active` und `next_questions`. Bei einem abweichenden Stand zuerst die Differenz untersuchen. Keine Prüfsumme automatisch an die Abweichung anpassen.
 2. Priorisiere Gegenbelege und offene Widersprüche. Weise mit `python -m giza orchestrate leser-a leser-b` nur tatsächlich freien Agenten Aufgaben zu. Nutze das [Protokoll](docs/orchestrierung.md). Für Auto-Zuteilungen nie den manuellen Befehl `claim` verwenden. Wenn die Umgebung Teilagenten unterstützt, übergib jedem nur seinen Auftrag, Quellen und Gegenprobe. Unabhängige Leser sehen die erste Lesung erst nach eigener Abgabe. Ohne verfügbare Agenten seriell arbeiten, keine zweite Person simulieren.
 3. Erfasse die Quellen, reiche die Ergebnisse privat ein und rufe den Planer erneut auf. Führe zulässige Folgeaufträge aus, solange sie die aktuelle Frage weiterbringen. Halte an, wenn nur fehlende Rechte, Material, externe Entscheidungen oder fachliche Prüfung verbleiben. Nenne die konkrete Lücke. Kein verdeckter Dauerbetrieb, kein Upload lokaler Unterlagen.
-4. Zum Abschluss die Tests ausführen. Für Änderungen am Modell [historische Studie](docs/blender.md) und [Steinregister](docs/steine.md) getrennt prüfen. Beginne für die aktuelle Datei mit [Oberbau und Neubau](docs/oben.md), [Gangstudie und Bauanleitung](docs/gang.md), [Kurzstand 04](docs/stand.md), [Bauwerk](docs/bauwerk.md) und den Skripten `blender/world.py`, `blender/passage.py` und `blender/upper.py`. Lokale Messbücher bleiben unabhängig von Anzeigeursprüngen. Nutze in der Gesamtansicht keine Annäherung als Passpunkt. Halte unbekannte Tiefen, unsichere Anschlüsse und verschiedene Aufnahmeepochen getrennt. Überprüfte Änderungen am öffentlichen Projektstand in `data/checkpoint.v1.json` dokumentieren. Private Vorgänge bleiben unter `.local`. Veröffentliche nur im vereinbarten Umfang.
+4. Zum Abschluss die Tests ausführen. Für Änderungen am Modell [historische Studie](docs/blender.md) und [Steinregister](docs/steine.md) getrennt prüfen. Beginne für die aktuelle Datei mit [Plateau und Vorkammer](docs/massstaebe.md), [Oberbau und Neubau](docs/oben.md), [Gangstudie und Bauanleitung](docs/gang.md), [Kurzstand 04](docs/stand.md), [Bauwerk](docs/bauwerk.md) und den Skripten `blender/world.py`, `blender/passage.py` sowie `blender/upper.py` und `blender/scales.py`. Lokale Messbücher bleiben unabhängig von Anzeigeursprüngen. Nutze in der Gesamtansicht keine Annäherung als Passpunkt. Halte unbekannte Tiefen, unsichere Anschlüsse und verschiedene Aufnahmeepochen getrennt. Überprüfte Änderungen am öffentlichen Projektstand in `data/checkpoint.v1.json` dokumentieren. Private Vorgänge bleiben unter `.local`. Veröffentliche nur im vereinbarten Umfang.
 
 ## Lokal arbeiten
 
@@ -31,7 +31,7 @@ Erzeuge eine eigene UTF-8-JSON-Datei unter `.local/` nach dem [Beispiel](example
 | Feld | Inhalt |
 | --- | --- |
 | `outcome` | `observation`, `conflict` oder `unknown` |
-| `basis` | Liste privater Beleg-IDs oder die öffentlichen Schlüssel `petrie-1883` (Decke), `petrie-study` (Lage und Truhe) und `smyth-1867` (historische Vergleichswerte). Bei den oberen Kammern teilen `C25` und `MLC26` die Vermessung von 2024. `P63-upper` gehört zur früheren Petrie-Kampagne, `V40` zu Vyse. Für den Gang gelten `S65-floor` und `P35-floor`. Sie gehören zu denselben zwei historischen Kampagnen. Für die Steinstudie gelten [M26, E23, S25 und D15](docs/steine.md). E23 und S25 teilen eine Kampagne. [P23 und K26](docs/nordfront.md) sowie [K26-BDE](docs/dach.md) zählen im Planer als eine Quellenfamilie, weil K26 auch Ergebnisse von P23 zitiert. Leer nur für `unknown`. |
+| `basis` | Liste privater Beleg-IDs oder die öffentlichen Schlüssel `petrie-1883` (Decke), `petrie-study` (Lage und Truhe) und `smyth-1867` (historische Vergleichswerte). Bei den oberen Kammern teilen `C25` und `MLC26` die Vermessung von 2024. `P63-upper` gehört zur früheren Petrie-Kampagne, `V40` zu Vyse. Für die Vorkammer und das Plateau gehören `S65-ante` zu Smyth und `P92-plateau` zu Petrie. Für den Gang gelten `S65-floor` und `P35-floor`. Sie gehören zu denselben zwei historischen Kampagnen. Für die Steinstudie gelten [M26, E23, S25 und D15](docs/steine.md). E23 und S25 teilen eine Kampagne. [P23 und K26](docs/nordfront.md) sowie [K26-BDE](docs/dach.md) zählen im Planer als eine Quellenfamilie, weil K26 auch Ergebnisse von P23 zitiert. Leer nur für `unknown`. |
 | `locator` | Seite, Tabellenfeld, Zeilen, tatsächlicher Videopunkt oder exakt beschriebener Bildausschnitt |
 | `observation` | Einzelne Beobachtung mit Endpunkten, Einheit und Verfahren, gegebenenfalls ausdrücklicher Widerspruch |
 | `countercheck` | Gegenprobe und Bedingung, unter der das Ergebnis fällt |
@@ -55,6 +55,7 @@ python -m giza.baselines
 python -m giza.world
 python -m giza.corridor
 python -m giza.globe
+python -m giza.scales
 python -m giza orchestrate
 python -m unittest discover -v
 git diff --check

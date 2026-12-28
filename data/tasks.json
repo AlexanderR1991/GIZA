@@ -132,6 +132,18 @@
       "prompt": "Wie ungewöhnlich ist die Ähnlichkeit der Winkel an 1-C2 und 1-C3 gegenüber anderen Abschrägungen?",
       "test": "Vergleichsgruppe und Bezugskanten vor der Auswertung festlegen. Unsicherheit, nicht parallele Flächen und mögliche Nacharbeit berücksichtigen.",
       "reference": "MLC26", "locator": "S. 95–99, Abb. 2–4. Messbuch data/upper.v1.json."
+    },
+    {
+      "id": "F13", "role": "challenge", "subject": "eg.giza.plateau.G1-G3",
+      "prompt": "Lässt sich die Differenz von 27,63 mm in der langen Horizontalstrecke in §92 weiter eingrenzen?",
+      "test": "Petries ursprüngliche Triangulation heranziehen. Druck, Übertragung und Rechengang getrennt prüfen. Die Zentren nicht an den gedruckten Direktabstand anpassen.",
+      "reference": "P92-plateau", "locator": "Petrie S. 125 §92, zweite Zeile. data/scales.v1.json."
+    },
+    {
+      "id": "F14", "role": "transcribe", "subject": "eg.giza.khufu.ante.leaf",
+      "prompt": "Stimmen die Dicken des Granitblatts mit den Stationsdifferenzen im oberen Plan überein?",
+      "test": "Smyth II S. 96 und 99 im Faksimile prüfen. Ost und West, Höhe und Bezug auf den Vorsprung markieren. Gegen Petrie §50 halten.",
+      "reference": "S65-ante", "locator": "Smyth II S. 96 und 99, Petrie S. 78–79. data/scales.v1.json."
     }
   ]
 }
