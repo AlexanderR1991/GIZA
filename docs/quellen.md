@@ -1,5 +1,7 @@
 # Woher kennen wir eine Fuge?
 
+Die [Quellen zu den erhaltenen Steinflächen und Festpunkten](steine.md) dokumentieren die Aufnahmen 2015 und 2020–2022, die widersprüchlichen Ultraschallwerte und die Anschlussmöglichkeiten an spätere Scans.
+
 Recherche-Einstiege für die Cheopspyramide und das Nildelta. Zuletzt geprüft am 28. Dezember 2026. Die verlinkten Kataloge, Aufsätze und Methodenpapiere dienen der Nachprüfung. Für diese Liste wurden keine fremden Bilder, Punktwolken oder Ortsregister übernommen.
 
 **Erste Aufgabe für zwei Teams.** Team A zeichnet auf einem freigegebenen Wandbild nur die sichtbaren Fugenabschnitte ein. Team B erhält die Aufnahme ohne diese Markierungen und wiederholt den Versuch. Beide markieren verdeckte und unscharfe Stellen. Danach vergleichen wir Lage und Länge der übereinstimmenden Abschnitte. Einig sind sich im besten Fall zwei Auswerter derselben Aufnahme. Für eine unabhängige Kontrolle am Bauwerk brauchen wir eine weitere Messung.

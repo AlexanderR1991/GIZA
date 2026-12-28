@@ -595,16 +595,17 @@ for screen in bpy.data.screens:
         if area.type == 'TEXT_EDITOR':
             area.spaces.active.text = bpy.data.texts["00 START"]
 bpy.context.preferences.filepaths.save_version = 0
-bpy.ops.wm.save_as_mainfile(filepath=str(out/"GIZA-01.blend"),compress=True)
-if "--" in sys.argv:
-    for which in sys.argv[sys.argv.index("--")+1:]:
-        idx = int(which[0])-1
-        scene = (main,inside,site,outer)[idx]
-        if "test" in which:
-            scene.render.resolution_percentage = 48
-            scene.cycles.samples = 10
-        elif "view" in which:
-            scene.render.resolution_percentage = 90
-            scene.cycles.samples = 96 if idx == 0 else 36
-        scene.render.filepath = str(out/("GIZA-"+which+".png"))
-        bpy.ops.render.render(write_still=True,scene=scene.name)
+if __name__ == '__main__':
+    bpy.ops.wm.save_as_mainfile(filepath=str(out/"GIZA-01.blend"),compress=True)
+    if "--" in sys.argv:
+        for which in sys.argv[sys.argv.index("--")+1:]:
+            idx = int(which[0])-1
+            scene = (main,inside,site,outer)[idx]
+            if "test" in which:
+                scene.render.resolution_percentage = 48
+                scene.cycles.samples = 10
+            elif "view" in which:
+                scene.render.resolution_percentage = 90
+                scene.cycles.samples = 96 if idx == 0 else 36
+            scene.render.filepath = str(out/("GIZA-"+which+".png"))
+            bpy.ops.render.render(write_still=True,scene=scene.name)

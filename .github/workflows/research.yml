@@ -45,4 +45,5 @@ jobs:
         run: |
           python3 -m giza sync .local/vera
           python3 -m giza study
+          python3 -m giza stones
           python3 -m giza --local .local/ci orchestrate --vera .local/vera
