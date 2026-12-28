@@ -64,3 +64,11 @@ class PassageTests(unittest.TestCase):
         self.assertTrue(all(r["authority"] == "study_only" for r in rows))
         self.assertEqual(rows[0]["raw_in"],"54.1")
         self.assertIsNone(p.report()["surveyed_transform"])
+
+    def test_depths_are_vertical(self):
+        depths = self.r["vertical_depth_guides"]
+        self.assertEqual(len(depths),8)
+        row = depths[6]
+        self.assertEqual(row["top"][:2],row["bottom"][:2])
+        self.assertAlmostEqual(row["top"][2]-row["bottom"][2],.7874)
+        self.assertEqual(depths[-1]["top"],depths[-1]["bottom"])

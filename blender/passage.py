@@ -207,6 +207,14 @@ for n in range(1,22):
         for sign,st,en in [(1,c,a),(-1,d,b)]:
             patch(trace,"Randprojektion",[st,en,en+sign*E*.072,st+sign*E*.072],fill)
 
+for row in r["vertical_depth_guides"]:
+    name = "Tiefe bei %.0f Zoll" % row["at_in"]
+    if row["top"] != row["bottom"]:
+        line(outline,name,[row["top"],row["bottom"]],red,.014)
+    ob = dot(outline,name+" · Marke",row["bottom"],red,.029)
+    ob["Querposition bekannt"] = False
+    ob["Beleg"] = "Smyth II S. 14–15 · ungefähre vertikale Tiefe"
+
 j,k = Vector(r["j39"]),Vector(r["j64"])
 a,b,c = (Vector(r["asc"][key]) for key in ("actual_floor","plug_foot","plug_upper_1883"))
 for name,pt,mat in (("§39",j,blue),("§64",k,red),("Sohlenanfang",a,salt),
@@ -234,6 +242,24 @@ label(cam,"1883     Petrie",-.449,-.175,.018,blue)
 label(cam,"20 Bodenfugen und 20 Wandfugen im Westen",-.449,-.201,.015,grey)
 label(cam,"20    /    Fuge 21 im Detail",-.452,-.268,.016)
 label(cam,"21    /    Kamerafahrt mit Leertaste starten",.452,-.268,.016,sand,"RIGHT")
+
+def leader(pos, text, delta, mat):
+    rel = Vector(pos)-cam.location
+    x,y = rel.dot(X)/36.8,rel.dot(Y)/36.8
+    sign = 1 if delta>0 else -1
+    bar = line(section.collection,"Hinweis · "+text,
+               [(x,y+.01*sign,0),(x,y+delta-.014*sign,0)],edge,.00048)
+    bar.parent = cam
+    bar.scale = (36.8,)*3
+    bar.location.z = -7.5
+    label(cam,text,x,y+delta,.014,mat,"CENTER")
+
+
+for idx in (4,7,11,15):
+    row = data[f"SW{idx:02}"]
+    leader(at(row["s_m"],.52,1.2),f"F{idx:02}",.024,grey)
+leader(r["vertical_depth_guides"][6]["bottom"],"Bodenvertiefung   /   ca. 79 cm",-.065,red)
+leader(j,"Abzweig   /   17,8 cm Differenz",.084,salt)
 
 # True-scale plan normal to the sloping plane. X increases towards the south.
 centre = (data["SW19"]["s_m"]+data["SW21"]["s_m"])/2
@@ -276,7 +302,7 @@ label(cam,"Verlauf dazwischen offen",-.198,-.045,.016,salt,"CENTER")
 label(cam,"Rechenfläche    /    mittlere Breite 1,055 m",-.452,-.268,.016,grey)
 label(cam,"Raster    10 cm",.452,-.268,.016,grey,"RIGHT")
 
-# Only the camera moves. Traverse along the measured incline at one metre per second.
+# Only the camera and its scale cursor move. Traverse along the measured incline at one metre per second.
 cam = camera(walk,at(3.55,0,.54),-E,U,1)
 cam.data.type = "PERSP"
 cam.data.lens = 21
@@ -300,8 +326,28 @@ walk.frame_set(1)
 cam.data.ortho_scale = .343
 label(cam,"G I Z A    /    05      +      MESSFAHRT",-.45,.26,.014,sand)
 label(cam,"1 m/s     /     Richtung Süden",.45,.26,.014,salt,"RIGHT")
-label(cam,"Hilfslinien    ·    Historische Maße 1865 und 1883",-.45,-.26,.014,grey)
-label(cam,"21    /    21",.45,-.26,.014,grey,"RIGHT")
+label(cam,"Historische Maße    /    1865 und 1883",-.45,.228,.014,grey)
+# A camera-local distance scale. No handler or driver is needed for playback.
+def hud(name, points, mat, diameter):
+    item = line(walk.collection,name,points,mat,diameter)
+    item.parent = cam
+    item.scale = (.343,)*3
+    item.location.z = -.2
+    return item
+
+
+hud("Strecke",[(-.2,.172,0),(.2,.172,0)],edge,.0007)
+for i in range(6):
+    x = -.2+.08*i
+    hud("Teilung",[(x,.168,0),(x,.176,0)],grey,.0006)
+    label(cam,str(i*5)+" m",x,.19,.012,grey,"CENTER")
+cursor = hud("Position",[(0,.164,0),(0,.18,0)],sand,.0019)
+for frame,x in [(1,-.2),(601,.2)]:
+    cursor.location.x = .343*x
+    cursor.keyframe_insert(data_path="location",index=0,frame=frame)
+for pt in cursor.animation_data.action.fcurves[0].keyframe_points:
+    pt.interpolation = 'LINEAR'
+walk.frame_set(1)
 
 for code,filename in (("21 GANG","docs/gang.md"),("22 Stationen.json","data/passage.v1.json")):
     bpy.data.texts.new(code).write((ROOT/filename).read_text(encoding="utf-8"))

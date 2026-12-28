@@ -76,10 +76,17 @@ def evaluate(book):
     for m in marks.values():
         m["display_m"] = [a*.0254+d*m["s_m"]+e*m["lateral_m"]
                           for a, d, e in zip(start, down, lateral)]
+    depths = []
+    require([d[0] for d in s["approx_vertical_depths"]] ==
+            [20000,30000,40000,45000,60000,70000,80000,100000], "Depth stations changed")
+    for value, depth in s["approx_vertical_depths"]:
+        require(type(depth) is int and 0 <= depth < 4000, "Invalid vertical depth")
+        top = [a*.0254+d*(value+shift)*M for a,d in zip(start,down)]
+        depths.append(dict(at_in=value/100, top=top, bottom=[*top[:2],top[2]-depth*M]))
     up = unit(junction, end)
     asc = {key: [a*.0254+u*p[key]*M for a,u in zip(junction,up)]
            for key in ("actual_floor","plug_foot","plug_upper_1883")}
-    return dict(marks=marks, down=down, east=lateral, normal=normal, start=metric(start),
+    return dict(marks=marks, vertical_depth_guides=depths, down=down, east=lateral, normal=normal, start=metric(start),
                 asc=asc, j39=metric(junction), j64=metric(alt), offset=shift,
                 withheld_mm=check, F09_candidates_in=[(floor[i]+west[8]-west[i])/100
                                                       for i in (7,9)],

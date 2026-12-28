@@ -197,7 +197,9 @@ if len(scenes)>=18:
     s,roof,cross,earth=scenes[14:18]
     bpy.context.window.scene=s
     s.frame_set(1)
-    s.view_layers[0].update()
+    graph=bpy.context.evaluated_depsgraph_get()
+    assert graph.scene.original==s
+    graph.update()
     raw=load(world.BOOK)
     batch=world.evaluate(raw)
     trial=corridor.evaluate(load(corridor.BOOK))
@@ -227,11 +229,12 @@ if len(scenes)>=18:
         assert not anchor.parent and not anchor.animation_data and not anchor.constraints
         assert not anchor["Vermessungsanschluss"] and anchor["Einordnung"]==ref["placement"]
         for pos in ((0,0,0),(7,-5,2)):
-            assert (anchor.matrix_world@Vector(pos)-Vector(world.xyz(ref,pos))).length<.00003,(key,anchor.matrix_world,ref)
+            assert (anchor.evaluated_get(graph).matrix_world@Vector(pos)-Vector(world.xyz(ref,pos))).length<.00003,(key,anchor.matrix_world,ref)
     optional=next(col for col in s.collection.children if col.name.startswith("15e "))
     assert optional.hide_viewport and optional.hide_render
     optional.hide_viewport=False
     bpy.context.view_layer.update()
+    graph=bpy.context.evaluated_depsgraph_get()
     copies=[ob for ob in s.objects if "Lokale Vorlage" in ob]
     for ob in copies:
         orig=bpy.data.objects[ob["Lokale Vorlage"]]
@@ -241,7 +244,7 @@ if len(scenes)>=18:
         if ob.type=="MESH":
             frame=batch["frames"][ob.parent["Lokaler Schlüssel"]]
             for v,local in zip(ob.data.vertices,pts(orig),strict=True):
-                assert (ob.matrix_world@v.co-Vector(world.xyz(frame,local))).length<.00004, ob.name
+                assert (ob.evaluated_get(graph).matrix_world@v.co-Vector(world.xyz(frame,local))).length<.00004, ob.name
     for part,count in [("Boden ",20),("Decke ",9),("Front ",42),("Profil ",36),("Spur ",84),
                        ("Dachfeld ",8),("H1 · ",10),("Station · ",13),("Punkt ",17),("NFC · ",2)]:
         assert sum(o["Lokale Vorlage"].startswith(part) for o in copies)==count,part
@@ -251,7 +254,7 @@ if len(scenes)>=18:
     for name in fields["patches"]:
         assert s.objects["W · Nord · "+name].parent["Lokaler Schlüssel"]=="CH"
     assert (Vector(batch["points"]["GI.5"])-pts(s.objects["W · Punkt GI.5"])[0]).length<.00001
-    stable={ob.name:ob.matrix_world.copy() for ob in copies}
+    stable={ob.name:ob.evaluated_get(graph).matrix_world.copy() for ob in copies}
     for view in (1,2,3,4,5,4,2,1):
         s.frame_set(view)
         assert s.camera.name.startswith("Blick "+str(view))
@@ -259,7 +262,7 @@ if len(scenes)>=18:
             if col.name.startswith("15 · Blick "):
                 hidden=not col.name.startswith("15 · Blick "+str(view))
                 assert all(ob.hide_render==ob.hide_viewport==hidden for ob in col.objects)
-        assert all(ob.matrix_world==stable[ob.name] for ob in copies)
+        assert all(ob.evaluated_get(graph).matrix_world==stable[ob.name] for ob in copies)
     dot=earth.objects["Gizeh · Basismitte"]
     for field,key in (("Breite N","latitude"),("Länge O","longitude")):
         close(dot[field],summaries[2]["card"][key])
@@ -289,10 +292,11 @@ if len(scenes)==21:
     assert not any(o.name.startswith("Gang · PF09") for o in bpy.data.objects)
     assert walk.frame_end==601 and walk.render.fps==24
     bpy.context.window.scene=walk
-    walk.view_layers[0].update()
+    walk_graph=bpy.context.evaluated_depsgraph_get()
     for frame in (1,301,601,1):
         walk.frame_set(frame)
+        cam=walk.camera.evaluated_get(walk_graph)
         target=Vector(result["start"])+(3.55+(frame-1)/24)*Vector(result["down"])+.54*Vector(result["normal"])
-        assert (walk.camera.location-target).length<.00003
-        assert (walk.camera.matrix_world.to_quaternion()@Vector((0,0,-1))-Vector(result["down"])).length<.00001
+        assert (cam.location-target).length<.00003
+        assert (cam.matrix_world.to_quaternion()@Vector((0,0,-1))-Vector(result["down"])).length<.00001
     print("GIZA 05 validated | 21 scenes | 82 markers | 25 m camera path | 0 closed blocks")
