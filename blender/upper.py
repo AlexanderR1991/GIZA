@@ -168,7 +168,7 @@ for key,row in r["rulers"].items():
     # The ruler is below the section for legibility. The actual Z of each line is unknown.
     origin=O+Vector((0,sum(v[1] for v in pair)/2,sum(v[2] for v in pair)/2-.56))
     path(marks,"Stationierung "+key,[origin+x*X for x in row["extent"]],slate,.012)
-    for field,tone,code in (("lines_x_m",gold,"M"),("joints_x_m",rose,"F")):
+    for field,tone,code in (("lines_x_m",ivory,"M"),("joints_x_m",rose,"F")):
         for i,x in enumerate(row[field],1):
             pt=origin+x*X
             tick=path(marks,"P83 · "+key+code+str(i),[pt-.19*Z,pt+.19*Z],tone,.026)
@@ -188,6 +188,15 @@ for i,o in enumerate(walls):
         piece=face(basework,"Bezug · "+o.name,pts,base[i%4])
         piece["Vorlage 15"]=o.name
         path(basework,"Steinkante",pts,dark,.013,True)
+
+# The historic roof edges and floor grid supply vertical context. No wall infill.
+for o in assembly.objects:
+    if o.type=="MESH" and o.name.startswith(("W · Decke ","W · Boden ")):
+        matrix=o.evaluated_get(graph).matrix_world
+        pts=[matrix@v.co for v in o.data.vertices]
+        beam=o.name.startswith("W · Decke ")
+        ref=path(basework,"Umriss · "+o.name,pts,slate if beam else dim,.016,True)
+        ref["Petrie-Umriss"]=o.name
 
 # A complete orbit. The five chambers, section lines and the room below stay fixed.
 right=Vector((.85,.527,0)).normalized()
@@ -211,7 +220,7 @@ card(cam,"Über der Königskammer",-.451,.083,.019,mute)
 card(cam,"21 m",-.453,.007,.046,gold)
 card(cam,"Vom Boden bis zum First",-.451,-.034,.0165)
 card(cam,"Höhen aus dem Schnitt angenähert",-.451,-.061,.014,mute)
-for y,mat,title in ((-.122,cyan,"Schnitt und Profil"),(-.151,gold,"Möglicher Verschluss"),(-.18,rose,"Fuge nach Petrie")):
+for y,mat,title in ((-.106,cyan,"Schnitt und Profil"),(-.134,gold,"Möglicher Verschluss"),(-.162,rose,"Fuge nach Petrie"),(-.19,ivory,"Setzlinie nach Petrie")):
     stroke(cam,[(-.451,y),(-.432,y)],mat,.0018)
     card(cam,title,-.418,y,.015,ivory)
 for i,(key,h) in enumerate(zip(d["names"],r["levels_m"]["east"][2:]),1):
@@ -221,7 +230,7 @@ for i,(key,h) in enumerate(zip(d["names"],r["levels_m"]["east"][2:]),1):
     card(cam,key,.307,y,.0165)
 card(cam,"Königskammer",.27,-.147,.017)
 card(cam,"Höhenbezug    ± 0 m",.27,-.173,.014,mute)
-card(cam,"Drehung    /    Leertaste",-.453,-.216,.014,gold)
+card(cam,"Drehung    /    Leertaste",-.453,-.227,.012,gold)
 
 # Compare profiles in their own planes with a common scale. This is a separate sheet.
 cam=camera(angles,Vector((0,-15,0)),X,Z,10.8)

@@ -322,6 +322,7 @@ if len(scenes)==24:
     fields=[ob for ob in tower.objects if "ID oben" in ob]
     assert len(fields)==16 and len([o for o in wall.objects if "ID oben" in o])==10
     assert len([o for o in tower.objects if "Vorlage 15" in o])>=42
+    assert len([o for o in tower.objects if "Petrie-Umriss" in o])==29
     for ob in fields:
         key=ob["ID oben"]
         assert s.objects[ob.name]==ob and not ob["Lage bestätigt"] and not ob["Befundfreigabe"]
@@ -334,7 +335,9 @@ if len(scenes)==24:
                 assert (point.co.xyz-Vector(coord)).length<.00001
         else:
             assert len(ob.data.polygons)==1 and not ob["Tiefe bekannt"]
-            verify_vertices(ob,result["faces"][key])
+            assert ob["Quelle"].startswith("MLC26") and not ob.modifiers
+            for point,coord in zip(pts(ob),result["faces"][key],strict=True):
+                assert (point-origin-Vector(coord)).length<.00003, key
     assert len([o for o in tower.objects if o.name.startswith("P83 · ")])==14
     assert tower.frame_end==361
     start=tower.camera.evaluated_get(tower_graph).matrix_world.translation.copy()
