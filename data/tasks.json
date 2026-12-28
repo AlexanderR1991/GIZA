@@ -108,6 +108,18 @@
       "prompt": "Liegt die gesamte Differenz an Schnitt E an den angenommenen Randhöhen oder an der Form der Dachunterseite?",
       "test": "Höhenbezug und Schnittrichtung an einem unabhängig kalibrierten Profil prüfen. E nicht zur Anpassung nutzen. D und B auf demselben Blatt zählen nur einmal.",
       "reference": "K26-BDE", "locator": "K26 eingebettete Grafik, Schnitte B, D und E. Sechs Kontrollstellen in data/corridor.v1.json."
+    },
+    {
+      "id": "F09", "role": "transcribe", "subject": "eg.giza.khufu.entrance.west",
+      "prompt": "Lassen sich die Lesarten an Smyths westlichen Bodenfugen 13 und 19 mit dem Druckbild seiner Einzelmessungen und der Übersicht vereinbaren?",
+      "test": "Blatt und Spalte getrennt erfassen. Die Summe der Teilstrecken und die Nachbarabstände zu Petrie prüfen. Die Lücke in dessen Reihe nicht mit einem Fremdwert schließen.",
+      "reference": "S65-floor", "locator": "Smyth II S. 11–15, 34, 36. Petrie §35 S. 55–57. data/passage.v1.json."
+    },
+    {
+      "id": "F10", "role": "registration", "subject": "eg.giza.khufu.entrance.diagonal",
+      "prompt": "Sind die beiden schrägen Bodenfugen 20 und 21 heute noch von den benachbarten Rissen zu unterscheiden?",
+      "test": "Aufnahme mit Maßstab, Rechten und unabhängigen Passpunkten suchen. F20 und F21 aus der Anpassung ausschließen. Beide Ränder, Bruchstellen und Aufnahmedatum dokumentieren.",
+      "reference": "P35-floor", "locator": "Petrie §35 und Smyth II S. 13, 15. Nur Westseite in Petries Tabelle."
     }
   ]
 }
