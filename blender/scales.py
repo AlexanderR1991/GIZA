@@ -221,7 +221,7 @@ bronze = pigment("Granitblatt",(.96,.44,.118),35)
 
 
 def tag(ob,source,kind):
-    ob.location = O
+    ob.location = O + ob.location
     ob["Vorkammer"] = kind
     ob["Quelle"] = source
     ob["Rahmen"] = "Smyth II · X nur zur Anzeige, N-Boden nach P §64"
@@ -253,7 +253,7 @@ for idx,v in enumerate((va,vb)):
     lo = v+lift
     hi = lo+s["leaf_upper_ew"][idx]*.0254*Z
     tag(line(cuts,"Höhenmarke Blatt",[lo,hi],gold,.006),"S II S. 99","Höhenmarke")
-    tag(dot(cuts,"Blatt oben",hi,gold,.021),"S II S. 99","Höhenmarke")
+    tag(dot(cuts,"Blatt oben "+("O" if idx==0 else "W"),hi,gold,.021),"S II S. 99","Höhenmarke")
 
 # Five floor intervals. Width and constant elevation only as a legend for chainage.
 for i,side in enumerate(("e","w")):

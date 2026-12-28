@@ -20,7 +20,7 @@
     ]
   },
   "ante": {
-    "basis": "Inches, P §§47–48 and 64. Passage axis X for display only. Positive S is south. Each row gives east station from gallery south wall, S from pyramid centre, Z above pavement (null if absent).",
+    "basis": "Inches, P §§47–48 and 64. Passage axis X for display only. Positive S is south. Each row gives east station from gallery south wall, S from pyramid centre, Z above pavement (null if no single level used).",
     "axis_x_in": null,
     "display_x_in": 284.4,
     "p": {

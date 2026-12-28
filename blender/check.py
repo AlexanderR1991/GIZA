@@ -378,6 +378,11 @@ if len(scenes)==28:
         assert not ob.data.splines[0].use_cyclic_u
         for v,w in zip(ob.data.splines[0].points,points,strict=True):
             assert (v.co.xyz-Vector(w)).length<.00002
+    for side,corner,height in (("O",0,18.0),("W",3,23.5)):
+        peak=Vector(ref["ante"]["patches_m"]["leaf"][corner])
+        peak.z+=(27.5+height)*.0254
+        marker=ante.objects["Blatt oben "+side]
+        assert (marker.location-anchor-peak).length<.00002
     assert len([ob for ob in ante.objects if ob.get("Vorkammer")=="Station"])==12
     assert abs(step.objects["Schwelle · raised"].location.z-.02032)<.000001
     assert abs(step.objects["Schwelle · base"].location.z+.08890)<.000001
