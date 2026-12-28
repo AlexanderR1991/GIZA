@@ -33,6 +33,10 @@ def file_hash(path):
 
 
 def origin(ref, vault):
+    if ref in ("P23","K26"):
+        from . import north, nfc
+        # The 2026 presentation repeats some 2023 results. Group conservatively.
+        return "ScanPyramids-NFC", file_hash(north.BOOK if ref=="P23" else nfc.BOOK)
     if ref in ("M26", "E23", "S25", "D15"):
         from .stones import BOOK
         return load(BOOK)["sources"][ref]["campaign"], file_hash(BOOK)

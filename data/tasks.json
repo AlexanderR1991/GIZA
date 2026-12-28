@@ -84,6 +84,18 @@
       "prompt": "Welche der 13 oberen Kantenpunkte sind in der Südaufnahme von 2024 eindeutig wiederzufinden?",
       "test": "Punktfotos, Datennutzung, Lage- und Höhenbezug prüfen. Erst nach unabhängiger Kontrolle eine Block-ID vorschlagen.",
       "reference": "D15", "locator": "Supplement Süd, E 499948,264 bis 499986,620 m und AERAgram 25 S. 6–9"
+    },
+    {
+      "id": "F05", "role": "acoustics", "subject": "eg.giza.khufu.chevron.H1",
+      "prompt": "Sind die Blocknummern der Simulation in E23 gegenüber dem Haupttext vertauscht?",
+      "test": "Über die Richtung von H1 und die Positionen von UST-3 und UST-4 prüfen. Eine spätere Publikation derselben Kampagne ist keine unabhängige Messung.",
+      "reference": "E23", "locator": "S. 6 Abb. 7 und 9, S. 9 Anhang A. S25 Abb. 5."
+    },
+    {
+      "id": "F06", "role": "registration", "subject": "eg.giza.khufu.nfc.k26",
+      "prompt": "Gehört der zweite Einschnitt der Ostseite in Schnitt A zur zweiten Fuge der unteren Reihe in Schnitt C?",
+      "test": "Höher aufgelöste Aufnahme und Lage der Schnitte kontrollieren. Fuge 2 bei der Einpassung zurückhalten. Maßstabs- und Nullpunktfehler getrennt prüfen.",
+      "reference": "K26", "locator": "S. 18, Schnitte A, C und F. Messbuch data/nfc.v1.json."
     }
   ]
 }

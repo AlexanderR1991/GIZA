@@ -10,7 +10,7 @@ from .model import load, require
 # Keep scheduling separate from task text so existing task signatures stay valid.
 PRIORITY = {"B01": 100, "B02": 95, "K03": 90, "K04": 85, "K01": 80,
             "K02": 75, "B03": 70, "B04": 65, "K05": 60, "D01": 50,
-            "F01": 79, "F02": 78, "F03": 77, "F04": 76}
+            "F01": 79, "F02": 78, "F03": 77, "F04": 76, "F05": 79, "F06": 78}
 NEEDS = {"B02": ("B01",), "K04": ("K03",)}
 BRIEF = {
     "fields": ["outcome", "basis", "locator", "observation", "countercheck", "unknown"],
@@ -137,8 +137,10 @@ def start(local, workers=(), vera=None):
     from .model import ROOT, sync
     from .study import verify
     from .stones import report
+    from . import north, nfc, baselines
     snapshot = load(ROOT / "data/checkpoint.v1.json")
-    model = ROOT / "models/GIZA-02.blend"
+    model = ROOT / "models/GIZA-03.blend"
+    field = ROOT / "models/GIZA-02.blend"
     previous = ROOT / "models/GIZA-01.blend"
     require(snapshot.get("schema") == "giza.checkpoint/v1"
             and snapshot["authority"] == "study_only"
@@ -149,6 +151,12 @@ def start(local, workers=(), vera=None):
             "Previous study differs from checkpoint")
     require(report()["source_sha256"] == snapshot["stone_sha256"],
             "Check the field study before dispatch")
+    require(snapshot["field_model"]["model"] == field.relative_to(ROOT).as_posix()
+            and work.file_hash(field) == snapshot["field_model"]["sha256"],
+            "Field model differs from checkpoint")
+    for key,module in (("north",north),("nfc",nfc),("baselines",baselines)):
+        require(module.report()["source_sha256"] == snapshot[key+"_sha256"],
+                "Review the changed register: "+key)
     study = verify()
     require(study["model_source"] == snapshot["study_sha256"]
             and study["roof_source"] == snapshot["profiles_sha256"], "Review the changed inputs")

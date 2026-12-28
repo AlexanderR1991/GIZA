@@ -1,21 +1,27 @@
 {
   "schema": "giza.checkpoint/v1",
   "project": "AlexanderR1991/GIZA",
-  "milestone": "02 · Nordgiebel, Granitlagen und die obere Südkante",
+  "milestone": "03 · Nordfront, Fußlinien und drei Schnitte des Nordkorridors",
   "goal": "Einen Stein der Nordfront mit unabhängig kontrollierter 3D-Lage in das Plateaunetz einpassen.",
   "completed": [
     "Vera-KHUFU-001 · Zwei historische Messlinien",
     "Vier editierbare Ansichten. Keine Freigabe als Bauaufnahme.",
     "Vier lokale Giebelausschnitte. Gegenprobe an drei Profilen.",
     "42 Kammerfronten und getrennte Annäherung an 36 Tiefen.",
-    "13 Kantenpunkte und vier Festpunkte im GPMP-System von 2015."
+    "13 Kantenpunkte und vier Festpunkte im GPMP-System von 2015.",
+    "Erweiterter Aufriss mit vier Blocknummern und drei angrenzenden Feldern. H1 mit zwei Lesarten.",
+    "84 Positionen aus vier Fußlinien, davon 13 abgeleitete Südwerte.",
+    "Zwei getrennte Myonenmodelle und 87 Ablesungen aus drei Schnitten.",
+    "Neun Ausschnitte der Ostwand. Fünf mögliche Fugen im internen Vergleich."
   ],
-  "model": "models/GIZA-02.blend",
-  "sha256": "e179dc0fd722641ced67d6a084455e1482fef0238118ec41812eb8c0108d4c07",
+  "model": "models/GIZA-03.blend",
+  "sha256": "51c95a40b102f1d919135110609e32ceeec600933f183b0ea002c0a9b1beeb91",
   "study_sha256": "8c575153c2bdb1cb17779e221631223b1315b4b7e0ecafa9018fb45a2796d7ca",
   "profiles_sha256": "1c736428ec2fe6b915daa5f946c304e9d87a1c8e9dd661087e1b0b0511197537",
   "authority": "study_only",
   "open": [
+    "Zuordnung der Echos CH3 und CH4 gegen den Anhang A von E23 klären.",
+    "Fuge 2 der Ostwand anhand einer höher aufgelösten Vorlage und gemeinsamer Passpunkte prüfen.",
     "Digitale Nordfront mit Kontrollpunkten und Nutzungsbedingungen finden.",
     "Differenz am Profil V1 am Originalscan prüfen.",
     "Tiefen von NW9, NW12 und WW9 klären. SW6 offen.",
@@ -26,6 +32,8 @@
   ],
   "reviewed_tasks": [],
   "handoff": [
+    "docs/nordfront.md",
+    "docs/baselines.md",
     "docs/steine.md",
     "docs/blender.md",
     "docs/orchestrierung.md",
@@ -35,5 +43,12 @@
     "model": "models/GIZA-01.blend",
     "sha256": "68afc84182e9a853a7abb3fe5cf27b2d0409e5fb3b0a49cac5820b3aff9d06e4"
   },
-  "stone_sha256": "a18e5be5e5d0ef8b685a9f1ec6cac2cb84579643316d438403efe859f4de25e8"
+  "stone_sha256": "a18e5be5e5d0ef8b685a9f1ec6cac2cb84579643316d438403efe859f4de25e8",
+  "field_model": {
+    "model": "models/GIZA-02.blend",
+    "sha256": "e179dc0fd722641ced67d6a084455e1482fef0238118ec41812eb8c0108d4c07"
+  },
+  "north_sha256": "4e100b87730bca02c7804b719092c843ab5818c8cb67101996be57cdb13f81ca",
+  "nfc_sha256": "93b0dd603b8d4f4f9f1c980a6d406899e8e08b8ba3320af6a17330f33893d4f4",
+  "baselines_sha256": "9601e2a5824e1fc05c93cf5d49da137545848c5424ceecb9f472a766c7c8cccd"
 }

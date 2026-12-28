@@ -6,13 +6,31 @@ GIZA beginnt an der Decke der Königskammer in der Cheopspyramide. Langfristig s
 
 [Im Vera-Forschungslabor ausprobieren](https://alexanderr1991.github.io/Vera/de/open-source-forschung/archaeologie/#giza) · [English exhibit](https://alexanderr1991.github.io/Vera/en/open-source-forschung/archaeologie/#giza) · [Forschungsplan](docs/architektur.md) · [Quellen](docs/quellen.md)
 
+## GIZA 03 · Kann man dieselbe Fuge zweimal finden?
+
+[**GIZA-03.blend herunterladen**](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/models/GIZA-03.blend) · [Die sechs neuen Szenen und ihre Quellen](docs/nordfront.md) · [Messbuch der Schnitte](data/nfc.v1.json) · [Agenten koordinieren](docs/orchestrierung.md)
+
+[![Vier Kalksteinblöcke am Nordgiebel, drei angrenzende Felder und die Messlinie H1](docs/nordfront.jpg)](docs/nordfront.md)
+
+Die Datei öffnet mit **Szene 09**. Die türkisfarbene Linie liegt auf den beiden unteren Steinen. Drehe die Ansicht, um die Tiefenmarken dahinter zu sehen. In **10** fällt eine Unstimmigkeit auf. Die Studie ordnet die Echos von etwa 87 und 80 cm im Anhang den jeweils anderen Blöcken zu. Beide Varianten bleiben sichtbar. Die Rückseiten bleiben offen.
+
+**Szene 11** zeigt [84 Positionen rund um die Basis](docs/baselines.md). **12** vergleicht zwei Schätzungen des Nordkorridors aus Myonenmessungen. Die unterschiedlichen Bezugssysteme sind getrennt. Es gibt noch keine geprüfte Verbindung vom Giebel zur Basis.
+
+[![Grundriss, Längs- und Querschnitt des Nordkorridors mit fünf markierten Stellen](docs/nordkorridor.jpg)](docs/nordfront.md)
+
+In **13** liegen 87 abgelesene Punkte aus drei Ansichten im Raum. Die Quelle ist eine [Forschungspräsentation aus Nagoya, S. 18](https://indico.wigner.hu/event/1727/contributions/4704/attachments/3294/6801/Muographers2026_morishima.pdf#page=18). Die Zahlen 1 bis 5 markieren mögliche Fugen der Ostwand. **14** zeigt neun einzeln anwählbare Ausschnitte der Wand im Aufriss.
+
+[![Neun Ausschnitte der Ostwand. Die zweite Markierung zeigt die größte Abweichung zwischen zwei Ansichten.](docs/ostwand.jpg)](docs/nordfront.md)
+
+**Fuge 2 liegt in den beiden Ablesungen rund 7 cm auseinander.** Ein Bildpixel entspricht bereits rund 1,5 cm. Der Unterschied ist ein Anlass, die Zeichnung und die Zuordnung zu prüfen. Ob die Steine selbst versetzt sind, bleibt offen.
+
 ## GIZA 02 · Welche Steine lassen sich heute verorten?
 
 [**GIZA-02.blend herunterladen**](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/models/GIZA-02.blend) · [Steine und Quellen](docs/steine.md) · [Messdaten](data/stones.v1.json) · [Agenten koordinieren](docs/orchestrierung.md)
 
 [![Tiefenstudie der unteren Steinlagen mit offenem Mauerwerk und türkis markiertem Sturz](docs/steintiefen.jpg)](docs/steine.md)
 
-Die neue Datei enthält alle acht Szenen. Zum Vergleich der Sichtflächen in **06** mit der Ultraschallstudie in **08** in Blender oben rechts die Szene wechseln. Über der Tür liegt der türkis markierte Granitsturz. Für ihn stimmt die abgeleitete Tiefe von etwa 1,34 m mit einer Lasermessung der Forschenden innerhalb von 30 mm überein. Das ist ein lokaler Vergleich. Die übrigen Steine haben diese Kontrolle nicht.
+Diese Fassung enthält die Szenen 01 bis 08. Zum Vergleich der Sichtflächen in **06** mit der Ultraschallstudie in **08** in Blender oben rechts die Szene wechseln. Über der Tür liegt der türkis markierte Granitsturz. Für ihn stimmt die abgeleitete Tiefe von etwa 1,34 m mit einer Lasermessung der Forschenden innerhalb von 30 mm überein. Das ist ein lokaler Vergleich. Die übrigen Steine haben diese Kontrolle nicht.
 
 - **05 · Nordgiebel** zeigt vier einzeln auswählbare Ausschnitte der Kalksteinblöcke. Die Prüfung an drei Profilpunkten ergibt Unterschiede von etwa 4 bis 75 mm zur Zeichnung.
 - **06 · Königskammer** enthält 42 Fronten nach veröffentlichten Maßketten. Wer „Front NW9“ auswählt, findet die zwei widersprüchlichen Tiefenangaben in den Objekteigenschaften.
@@ -58,6 +76,9 @@ python -m giza check
 python -m giza beam 2
 python -m giza study
 python -m giza stones
+python -m giza.north
+python -m giza.nfc
+python -m giza.baselines
 python -m giza orchestrate
 python -m giza.profile examples/profile-synthetic.json
 python -m unittest discover -v
@@ -67,7 +88,7 @@ python -m unittest discover -v
 | --- | --- |
 | [Messbuch](data/petrie-1883.json) | 18 Breiten, zwei Positionsreihen, acht berechnete Fugenversätze. Alle Längen im Messbuch sind ganze Zehntelzoll. |
 | [Lokaler Eingang](docs/medien.md) | Textzeilen, PDF-Seitenverweise, Fotos, Videos und Einzelbilder mit Herkunft und Prüfsumme erfassen. |
-| [Agentenaufträge](data/tasks.json) | Vierzehn Aufgaben, Zuteilung nach Priorität und Abhängigkeiten, Wiederaufnahme und Gegenlesung. |
+| [Agentenaufträge](data/tasks.json) | Sechzehn Aufgaben, Zuteilung nach Priorität und Abhängigkeiten, Wiederaufnahme und Gegenlesung. |
 | [Bildmessung](docs/profil.md) | Manuell markierte Strecke auf einer entzerrten Messlinie prüfen. Die Beispieldaten sind synthetisch. |
 | [Vera](exchange/vera-request.v1.json) | Frage einlesen, den [Messbericht](exchange/roof.v1.json) reproduzieren und in beiden Projekten vergleichen. |
 
@@ -75,7 +96,7 @@ Mit einem benachbarten [Vera](https://github.com/AlexanderR1991/Vera)-Checkout p
 
 ## Was als Nächstes zählt
 
-Für die Außensteine suchen wir einen kalibrierten Ausschnitt der Nordfront mit einem nachprüfbaren Anschluss an das Plateaunetz. [Vier neue Aufträge](docs/steine.md#fortsetzung) verbinden die Suche mit den bereits vermessenen Punkten.
+Für die Außensteine suchen wir einen kalibrierten Ausschnitt der Nordfront mit einem nachprüfbaren Anschluss an das Plateaunetz. Die [Aufträge F01 bis F06](data/tasks.json) verbinden die Suche mit den Messpunkten, dem Widerspruch bei H1 und der zweiten Fuge im Korridor.
 
 Für die erste unabhängige Gegenmessung brauchen wir einen zur Auswertung freigegebenen, maßhaltigen Ausschnitt der Deckenunterseite an der Nordwand. Er soll die ersten beiden Fugen von Osten zeigen, mit Maßbezug, Kontrollpunkten und Angaben zur Aufnahme. Ein [Vermessungsbericht von 2025](https://doi.org/10.4000/14fx6) beschreibt dafür interessante Aufnahmen. Ob ein geeigneter Ausschnitt zugänglich ist, bleibt zu klären.
 
