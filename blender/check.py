@@ -14,7 +14,7 @@ meta = verify()
 measure = load(STUDY)
 profile = load(REPORT)
 scenes=sorted(bpy.data.scenes,key=lambda s:s.name)
-assert len(scenes) in (4,8,14,18)
+assert len(scenes) in (4,8,14,18,21)
 assert not bpy.data.libraries
 assert not [t for t in bpy.data.texts if t.use_module or t.filepath]
 for key, data in [("01 Vermessung.json",measure),("02 Messlinien.json",profile),
@@ -26,7 +26,7 @@ for key, data in [("01 Vermessung.json",measure),("02 Messlinien.json",profile),
         data = {k:v for k,v in data.items() if k in embedded}
     assert embedded == data, key
 assert bpy.data.texts["00 START"].as_string().strip()==(ROOT/"docs/blender.md").read_text(encoding="utf-8").strip()
-assert bpy.context.scene.name.startswith({4:"01",8:"05",14:"09",18:"15"}[len(scenes)])
+assert bpy.context.scene.name.startswith({4:"01",8:"05",14:"09",18:"15",21:"19"}[len(scenes)])
 for scene in bpy.data.scenes:
     assert scene.unit_settings.scale_length==1 and scene.unit_settings.system=="METRIC"
     assert scene.camera and scene.camera.name in scene.objects
@@ -192,9 +192,10 @@ if len(scenes)>=14:
         assert ob.data.polygons[0].normal.x<-.999
     print("GIZA 03 validated | 14 scenes | 7 front fields | H1 conflict | 84 XY | 2 fits | 87 samples | 9 crops")
 
-if len(scenes)==18:
+if len(scenes)>=18:
     from giza import corridor, globe, world
-    s,roof,cross,earth=scenes[14:]
+    s,roof,cross,earth=scenes[14:18]
+    bpy.context.window.scene=s
     raw=load(world.BOOK)
     batch=world.evaluate(raw)
     trial=corridor.evaluate(load(corridor.BOOK))
@@ -262,3 +263,33 @@ if len(scenes)==18:
         close(dot[field],summaries[2]["card"][key])
     print("GIZA 04 validated | 18 scenes | 5 cameras in one frame |",len(copies),
           "instances | 8 open patches | 6 tests | no animation of stones")
+
+if len(scenes)==21:
+    from giza import passage
+    section,detail,walk=scenes[18:]
+    assert bpy.data.texts["21 GANG"].as_string().strip()==(ROOT/"docs/gang.md").read_text(encoding="utf-8").strip()
+    assert json.loads(bpy.data.texts["22 Stationen.json"].as_string())==load(passage.BOOK)
+    result=passage.report()
+    assert json.loads(bpy.data.texts["23 Gegenprobe.json"].as_string())==json.loads(json.dumps(result))
+    for study_scene in (section,detail,walk):
+        assert study_scene["Prüfsumme"]==result["source_sha256"]
+    marks=[o for o in section.objects if "ID Gang" in o]
+    assert len(marks)==82 and len([o for o in detail.objects if "ID Gang" in o])==6
+    for ob in marks:
+        entry=result["marks"][ob["ID Gang"]]
+        assert s.objects[ob.name]==walk.objects[ob.name]==ob
+        assert (Vector(entry["display_m"])-ob.location).length<.00002
+        assert not ob.parent and not ob.animation_data and not ob.constraints
+        assert not ob["Lage bestätigt"] and not ob["Befundfreigabe"]
+    for key in ("39","64"):
+        assert (section.objects["Abzweig · §"+key].location-Vector(result["j"+key])).length<.00002
+    assert len(section.objects["Schnitt F08"].data.splines[0].points)==2
+    assert not any(o.name.startswith("Gang · PF09") for o in bpy.data.objects)
+    assert walk.frame_end==601 and walk.render.fps==24
+    bpy.context.window.scene=walk
+    for frame in (1,301,601,1):
+        walk.frame_set(frame)
+        target=Vector(result["start"])+(3.55+(frame-1)/24)*Vector(result["down"])+.54*Vector(result["normal"])
+        assert (walk.camera.location-target).length<.00003
+        assert (walk.camera.matrix_world.to_quaternion()@Vector((0,0,-1))-Vector(result["down"])).length<.00001
+    print("GIZA 05 validated | 21 scenes | 82 markers | 25 m camera path | 0 closed blocks")
