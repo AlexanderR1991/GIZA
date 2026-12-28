@@ -64,3 +64,21 @@ class UpperTests(unittest.TestCase):
                 upper.evaluate(d)
         with self.assertRaises(ValueError):
             upper.evaluate({**self.book,"surveyed_transform":"assumed"})
+
+    def test_registration_tasks_and_families(self):
+        from giza import work
+        from giza.orchestrate import PRIORITY
+        t=work.tasks()
+        for key in ("F11","F12"):
+            self.assertIn(key,PRIORITY)
+            self.assertEqual(work.origin(t[key]["reference"],None)[1],work.file_hash(upper.BOOK))
+        self.assertEqual(work.origin("C25",None),work.origin("MLC26",None))
+        self.assertEqual(work.origin("P63-upper",None)[0],work.origin("petrie-1883",None)[0])
+        self.assertNotEqual(work.origin("P63-upper",None)[0],work.origin("V40",None)[0])
+
+    def test_scale_and_labels_are_checked(self):
+        for key,value in (("scale5",[617,450]), ("west_ids",["10-C1"])):
+            d=load(upper.BOOK)
+            d["mlc"]["f8"][key]=value
+            with self.assertRaises(ValueError):
+                upper.evaluate(d)

@@ -17,6 +17,7 @@ jobs:
         run: |
           python3 -m giza orchestrate
           sha256sum -c models/GIZA-05.sha256
+          sha256sum -c models/GIZA-06.sha256
       - name: Blender 4.3.2
         working-directory: ${{ runner.temp }}
         run: |
@@ -42,38 +43,31 @@ jobs:
       - name: Oberbau wieder öffnen
         run: |
           blender -t 4 -b --disable-autoexec build/GIZA-06.blend --python-exit-code 1 -P blender/check.py
-  archive:
-    name: GIZA 06 · ${{ matrix.part }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      actions: read
-    strategy:
-      matrix:
-        part: [model, film]
-    steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          github-token: ${{ github.token }}
-          run-id: 52356325154
-          name: GIZA-06
-          path: build
-      - name: Veröffentlichungsdateien aus dem geprüften Paket
+          blender -t 4 -b --disable-autoexec models/GIZA-06.blend --python-exit-code 1 -P blender/check.py
+      - name: Kameradrehung rendern
+        if: github.event_name == 'workflow_dispatch'
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import base64, json, hashlib
-          report=json.loads(Path("build/oberbau.json").read_text())
-          assert report["source_sha256"]=="36c9dd4c1718e6530342f1c446d9214f554902670ab24ae42f88640cdf47a21d"
-          print("BOOK="+report["source_sha256"])
-          for i,name in enumerate(("oben.jpg","profile.jpg","campbell.jpg","GIZA-06.blend","GIZA-06.mp4")):
-              if (i==4)!=("${{ matrix.part }}"=="film"):
-                  continue
-              path=Path("build")/name
-              assert not path.is_symlink() and path.is_file()
-              data=path.read_bytes()
-              assert 1000<len(data)<6000000
-              print(f"GIZA{i}_SIZE={len(data)} SHA="+hashlib.sha256(data).hexdigest())
-              for n in range(0,len(data),2400):
-                  print(f'GZ{i}_{n:07d}='+base64.b64encode(data[n:n+2400]).decode())
-          PY
+          blender -t 4 -b --disable-autoexec build/GIZA-06.blend --python-exit-code 1 -P blender/ride.py -- --orbit > "$RUNNER_TEMP/ride.log" 2>&1 || { tail -n 25 "$RUNNER_TEMP/ride.log"; exit 1; }
+          tail -n 8 "$RUNNER_TEMP/ride.log"
+          cp docs/GIZA-05.mp4 build/GIZA-05.mp4
+      - name: Modell, Messbericht und Ansichten bereitstellen
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: GIZA-06
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            build/GIZA-06.blend
+            build/GIZA-06.mp4
+            build/oberbau.json
+            build/oben.jpg
+            build/profile.jpg
+            build/campbell.jpg
+            build/GIZA-05.blend
+            build/GIZA-05.mp4
+            build/stationen.csv
+            build/stationen.json
+            build/gang.jpg
+            build/fuge.jpg
+            build/fahrt.jpg

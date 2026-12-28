@@ -33,6 +33,10 @@ def file_hash(path):
 
 
 def origin(ref, vault):
+    if ref in ("MLC26", "C25", "P63-upper", "V40"):
+        from .upper import BOOK
+        family = {"P63-upper": FAMILY, "V40": "vyse-1837"}.get(ref,"inside-great-pyramid-2024")
+        return family, file_hash(BOOK)
     if ref in ("P35-floor", "S65-floor"):
         from .passage import BOOK
         family = FAMILY if ref == "P35-floor" else "smyth-1865"

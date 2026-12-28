@@ -1,8 +1,20 @@
 # GIZA · Die Cheopspyramide in Blender
 
+**Was liegt über der Königskammer?** Fünf niedrige Räume, ein Giebeldach und eine Fuge, in der ein Laserscanner noch 4,18 Meter hinter der Ostwand Punkte erfasst hat. In GIZA 06 kannst du den Aufbau drehen und die einzelnen Steinflächen auswählen.
+
+[**GIZA-06.blend herunterladen**](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/models/GIZA-06.blend) · [Drehung ansehen · 15 s](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/docs/GIZA-06.mp4) · [Messbuch und Bauanleitung](docs/oben.md) · [Gesamtes Bauwerk](docs/bauwerk.md)
+
+[![Die fünf Kammern mit den bisher zugeordneten Steinflächen in der Bauwelt](docs/oben.jpg)](docs/oben.md)
+
+In Blender 4.3.2 öffnet sich **Szene 22**. Die **Leertaste** startet die Drehung. **23** vergleicht die Abschrägungen zweier Granitblöcke. **24** zeigt zehn Felder an der Ostwand der Campbell-Kammer. Die exakten Steinlagen im Gebäude, verborgene Rückseiten und das Ende der Fuge sind offen. Die Körnung und die Farben dienen der Orientierung.
+
+[![Die untere Nordecke von Stein 48-C5 an der Ostwand der Campbell-Kammer](docs/campbell.jpg)](docs/oben.md)
+
+## Hinunter zum Eingang
+
 **Warum liegen zwei Fugen mitten im Gang so schräg?** In GIZA 05 kannst du vom Nordeingang aus 25 Meter in die Pyramide fahren. Unterwegs begegnen dir 82 historische Messmarken aus zwei Vermessungen. An der letzten Bodenfuge liegt das östliche Ende fast 40 Zentimeter näher am Eingang als das westliche.
 
-[**Kamerafahrt ansehen · 25 s**](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/docs/GIZA-05.mp4) · [**GIZA-05.blend herunterladen**](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/models/GIZA-05.blend) · [Maße und Quellen](docs/gang.md) · [Gesamtes Bauwerk](docs/bauwerk.md) · [Vera](https://alexanderr1991.github.io/Vera/de/open-source-forschung/archaeologie/#giza) · [English exhibit](https://alexanderr1991.github.io/Vera/en/open-source-forschung/archaeologie/#giza)
+[**Kamerafahrt ansehen · 25 s**](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/docs/GIZA-05.mp4) · [GIZA-05.blend · Archiv](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/models/GIZA-05.blend) · [Maße und Quellen](docs/gang.md) · [Gesamtes Bauwerk](docs/bauwerk.md) · [Vera](https://alexanderr1991.github.io/Vera/de/open-source-forschung/archaeologie/#giza) · [English exhibit](https://alexanderr1991.github.io/Vera/en/open-source-forschung/archaeologie/#giza)
 
 [![Messmarken am absteigenden Gang und Anschluss des aufsteigenden Gangs](docs/gang.jpg)](docs/gang.md)
 
@@ -34,7 +46,7 @@ In **Szene 15** mit **← und →** zwischen den fünf Bildern wechseln. Ziffern
 
 Die Szenen 01–14 enthalten die [früheren Einzelstudien](docs/fruehe-studien.md). 16 und 17 vertiefen den Dachversuch. Der [Globus in 18](docs/globus.md) dient separat der Orientierung. Langfristig soll GIZA vom Nildelta bis zur einzelnen Fuge führen.
 
-[Nächste Messstellen über der Königskammer und am Plateau](docs/anschluesse.md) · [Ausgangsstand 04](docs/stand.md)
+[Eigene Vermessung an Prüfpunkten testen](docs/passpunkte.md) · [Vorstudie zu den Profilen und dem Plateau](docs/anschluesse.md) · [Ausgangsstand 04](docs/stand.md)
 
 ## Selbst prüfen und weiterforschen
 
@@ -42,6 +54,8 @@ Mit Python ab 3.11 im Projektordner ausführen. Für die Berechnungen genügen d
 
 ```sh
 python -m giza check
+python -m giza.tiecheck --demo
+python -m giza.upper
 python -m giza.passage
 python -m giza.world
 python -m giza.corridor
