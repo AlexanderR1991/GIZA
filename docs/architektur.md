@@ -87,3 +87,9 @@ Die nächsten Stufen sind geplant. Die gegenwärtige Software erzeugt ausschlie�
 **Beweiskette.** Dateibeleg → konkreter Ausschnitt → einzelne Beobachtung → Berechnung mit Programmversion → Entscheidung → versionierte Fläche. Vor einer Veröffentlichung prüfen, welche Ergebnisse sich ändern, wenn eine vollständige Messkampagne entfällt. Bei abhängigen Messungen keine künstliche Verkleinerung der Unsicherheit durch Mittelung. Widersprüche als eigene Befunde mit Begründung erhalten.
 
 **Darstellung.** Eine spätere Exportdatei enthält pro Fläche stabile ID, Epoche, Bezugssystem, Maßstab, Herkunft des Materials, Status und Verweis auf die öffentliche Herleitung. Eine fotorealistische Textur ist eine eigene Ableitung. Generierte Pixel dürfen nie als Quelle in die Vermessung zurückfließen. Die wissenschaftliche Ansicht startet mit sichtbaren Lücken. Ein Rückexport aus der Engine wird gegen bekannte Kontrollstrecken geprüft. Änderungen an Beleuchtung und Darstellung dürfen das Messbuch nicht ändern.
+
+## 04 · Wiederholbarkeit auf GitHub
+
+Bei Pull Requests und Änderungen auf dem Hauptzweig vergleicht der [Prüflauf](../.github/workflows/research.yml) GIZA mit einem festen [Stand von Vera](https://github.com/AlexanderR1991/Vera/commit/3236633bd29a95c035642e2f88a439dd1e363e10). Ein manueller Lauf über „Run workflow“ vergleicht mit Veras aktuellem Hauptzweig. Das erlaubt eine gezielte Prüfung auf Änderungen, ohne frühere Tests vom heutigen Datenbestand abhängig zu machen.
+
+Der zweite Checkout liest nur die öffentliche Frage, den Bericht und den Nilatlas. Kein Code aus Vera wird ausgeführt. Vor einem Wechsel der Referenz beide Versionen vergleichen, Abweichungen erklären und die feste Commit-ID im Prüflauf gemeinsam mit dem Datenstand aktualisieren. Der Videotest wird übersprungen, wenn FFmpeg auf dem Läufer fehlt.
