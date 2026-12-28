@@ -138,9 +138,13 @@ def start(local, workers=(), vera=None):
     from .model import ROOT, sync
     from .study import verify
     from .stones import report
-    from . import north, nfc, baselines, corridor, globe, world
+    from . import north, nfc, baselines, corridor, globe, world, passage
     snapshot = load(ROOT / "data/checkpoint.v1.json")
-    model = ROOT / "models/GIZA-04.blend"
+    model = ROOT / "models/GIZA-05.blend"
+    previous_world = ROOT / "models/GIZA-04.blend"
+    require(snapshot["world_model"]["model"] == previous_world.relative_to(ROOT).as_posix()
+            and work.file_hash(previous_world) == snapshot["world_model"]["sha256"],
+            "World model differs from checkpoint")
     previous_north = ROOT / "models/GIZA-03.blend"
     field = ROOT / "models/GIZA-02.blend"
     previous = ROOT / "models/GIZA-01.blend"
@@ -160,7 +164,7 @@ def start(local, workers=(), vera=None):
             and work.file_hash(previous_north) == snapshot["north_model"]["sha256"],
             "North model differs from checkpoint")
     for key,module in (("north",north),("nfc",nfc),("baselines",baselines),
-                       ("globe",globe),("corridor",corridor),("world",world)):
+                       ("globe",globe),("corridor",corridor),("world",world),("passage",passage)):
         require(module.report()["source_sha256"] == snapshot[key+"_sha256"],
                 "Review the changed register: "+key)
     study = verify()

@@ -1,8 +1,20 @@
 # GIZA · Die Cheopspyramide in Blender
 
-**Wo liegt ein einzelner Stein im ganzen Bauwerk?** In GIZA 04 stehen die Königskammer, der Nordgiebel, Teile des Nordkorridors und die Spuren am Fuß der Pyramide erstmals in einer gemeinsamen 3D-Szene. Jeder Meter im Modell entspricht einem Meter am Bauwerk. Die Genauigkeit der Lage ist je nach Quelle unterschiedlich.
+**Warum liegen zwei Fugen mitten im Gang so schräg?** In GIZA 05 kannst du vom Nordeingang aus 25 Meter in die Pyramide fahren. Unterwegs begegnen dir 82 historische Messmarken aus zwei Vermessungen. An der letzten Bodenfuge liegt das östliche Ende fast 40 Zentimeter näher am Eingang als das westliche.
 
-[**GIZA-04.blend herunterladen**](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/models/GIZA-04.blend) · [Forschungsstand auf einer Seite](docs/stand.md) · [Bauanleitung und Koordinaten](docs/bauwerk.md) · [Vera](https://alexanderr1991.github.io/Vera/de/open-source-forschung/archaeologie/#giza) · [English exhibit](https://alexanderr1991.github.io/Vera/en/open-source-forschung/archaeologie/#giza)
+[**Kamerafahrt ansehen · 25 s**](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/docs/GIZA-05.mp4) · [**GIZA-05.blend herunterladen**](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/models/GIZA-05.blend) · [Maße und Quellen](docs/gang.md) · [Gesamtes Bauwerk](docs/bauwerk.md) · [Vera](https://alexanderr1991.github.io/Vera/de/open-source-forschung/archaeologie/#giza) · [English exhibit](https://alexanderr1991.github.io/Vera/en/open-source-forschung/archaeologie/#giza)
+
+[![Messmarken am absteigenden Gang und Anschluss des aufsteigenden Gangs](docs/gang.jpg)](docs/gang.md)
+
+In Blender 4.3.2 oben rechts die Szene wählen. **19** zeigt den Gang, **20** die schrägen Fugen. In **21** mit der **Leertaste** die Fahrt starten. **15** führt zurück zur ganzen Pyramide. Die Lage der Marken im Bauwerk ist angenähert. Alle Quellen und Rechenschritte liegen auch in der Datei.
+
+[![Die beiden Enden von Fuge 21 sind entlang der Schräge um 39,9 Zentimeter versetzt](docs/fuge.jpg)](docs/gang.md)
+
+**Wie genau passen die Messungen zusammen?** Nach dem Abgleich an den ersten acht Westfugen liegen alle zwölf übrigen Vergleichspunkte bei Petrie weiter südlich. Der Abstand zweier benachbarter Fugen kann trotzdem fast identisch sein. [Die Gegenprobe in einer Grafik](docs/westfugen.md)
+
+## Die gemeinsame Bauwelt
+
+In der Gesamtansicht stehen die Königskammer, der Nordgiebel, Teile des Nordkorridors, die Gangstudie und die Spuren am Fuß der Pyramide. Jeder Meter im Modell entspricht einem Meter am Bauwerk. Die Genauigkeit der Lage ist je nach Quelle unterschiedlich.
 
 [![Das Bauwerk mit beschrifteter Königskammer, Südseite, Nordkorridor und absteigendem Gang](docs/bauwerk.jpg)](docs/bauwerk.md)
 
@@ -18,9 +30,11 @@ In **Szene 15** mit **← und →** zwischen den fünf Bildern wechseln. Ziffern
 | 4 · Korridor | [Acht offene Dachfelder und sechs Gegenproben](docs/dach.md) | Modellversuch. Die Zeichnung liegt im Querschnitt 2,0 bis 6,1 cm höher. |
 | 5 · Südseite | [13 obere Kantenpunkte und ihre abgeleiteten Fußpunkte](docs/baselines.md) | Lage im Plateaunetz. Keine gemessene Höhe der Fußpunkte. |
 
-**Die Leerstellen sind bewusst gesetzt.** Die Idealform zeigt, wie groß die Pyramide ursprünglich war. Freier Raum in der Darstellung belegt keinen Hohlraum. Noch ist kein einzelner Stein vollständig von allen Seiten vermessen. Die nächsten [Aufträge](data/tasks.json) suchen gemeinsame Vermessungspunkte zwischen Nordgiebel und Plateau und prüfen den Höhenbezug der Dachfelder.
+**Die Leerstellen sind bewusst gesetzt.** Die Idealform zeigt, wie groß die Pyramide ursprünglich war. Freier Raum in der Darstellung belegt keinen Hohlraum. Noch ist kein einzelner Stein vollständig von allen Seiten vermessen. Die nächsten [Aufträge](data/tasks.json) prüfen die Fugen im Druckbild und in heutigen Aufnahmen. Gemeinsame Vermessungspunkte zwischen Nordgiebel und Plateau und die Höhenlage der Dachfelder sind weiterhin offen.
 
 Die Szenen 01–14 enthalten die [früheren Einzelstudien](docs/fruehe-studien.md). 16 und 17 vertiefen den Dachversuch. Der [Globus in 18](docs/globus.md) dient separat der Orientierung. Langfristig soll GIZA vom Nildelta bis zur einzelnen Fuge führen.
+
+[Nächste Messstellen über der Königskammer und am Plateau](docs/anschluesse.md) · [Ausgangsstand 04](docs/stand.md)
 
 ## Selbst prüfen und weiterforschen
 
@@ -28,12 +42,13 @@ Mit Python ab 3.11 im Projektordner ausführen. Für die Berechnungen genügen d
 
 ```sh
 python -m giza check
+python -m giza.passage
 python -m giza.world
 python -m giza.corridor
 python -m giza orchestrate
 python -m unittest discover
 ```
 
-[Arbeitsprotokoll](AGENTS.md) · [Forschungsplan](docs/architektur.md) · [Quellen](docs/quellen.md) · [Agenten koordinieren](docs/orchestrierung.md) · [Medien erfassen](docs/medien.md) · [Bildmessung](docs/profil.md) · [Vera-Messbericht](exchange/roof.v1.json)
+[Neubau in GitHub starten](https://github.com/AlexanderR1991/GIZA/actions/workflows/model.yml) · [Arbeitsprotokoll](AGENTS.md) · [Forschungsplan](docs/architektur.md) · [Quellen](docs/quellen.md) · [Agenten koordinieren](docs/orchestrierung.md) · [Medien erfassen](docs/medien.md) · [Bildmessung](docs/profil.md) · [Vera-Messbericht](exchange/roof.v1.json)
 
 Ein benachbarter Vera-Checkout lässt sich mit `python -m giza sync ../Vera` lesend prüfen. Rohaufnahmen bleiben lokal. Eine Projektlizenz wurde noch nicht festgelegt. Für Fremdmaterial gelten die jeweiligen Bedingungen.

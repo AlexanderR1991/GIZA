@@ -83,3 +83,23 @@ class PassageTests(unittest.TestCase):
             family, stamp = work.origin(new,None)
             self.assertEqual(family,work.origin(old,None)[0])
             self.assertEqual(stamp,work.file_hash(p.BOOK))
+
+    def test_petrie_steel_tape(self):
+        # Plate-independent check against the printed test distances, §35 p.57.
+        # All values in hundredths of an inch. Rod readings are a repeat by
+        # the same party, not an independent campaign or a tolerance.
+        observed = [("PF05","PF06",5942,5945), ("PW07","PF08",2272,2272),
+                    ("PW14","PF15",1160,1158), ("PW14","PF16",3692,3693),
+                    ("PW15","PF16",353,347)]
+        marks = self.r["marks"]
+        for a,b,tape,rod in observed:
+            with self.subTest(a=a,b=b):
+                self.assertEqual(abs(marks[a]["raw"]-marks[b]["raw"]),tape)
+        self.assertEqual([rod-tape for a,b,tape,rod in observed],[3,0,-2,1,-6])
+
+    def test_published_comparison(self):
+        from giza.station_plot import chart
+        from xml.etree import ElementTree
+        svg = chart()
+        ElementTree.fromstring(svg)
+        self.assertEqual((p.ROOT/"docs/westfugen.svg").read_text(encoding="utf-8"),svg)

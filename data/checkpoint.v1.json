@@ -1,7 +1,7 @@
 {
   "schema": "giza.checkpoint/v1",
   "project": "AlexanderR1991/GIZA",
-  "milestone": "04 · Eine Bauwelt mit fünf Ansichten, Dachversuch und getrennter Erdkarte",
+  "milestone": "05 · Der absteigende Gang, zwei historische Vermessungen und eine Kamerafahrt",
   "goal": "Einen Stein der Nordfront mit unabhängig kontrollierter 3D-Lage in das Plateaunetz einpassen.",
   "completed": [
     "Vera-KHUFU-001 · Zwei historische Messlinien, 18 Endbreiten und 13 Stationen.",
@@ -10,16 +10,20 @@
     "84 Fußpositionen. 13 Kantenpunkte und fünf getrennt datierte Festpunkte.",
     "Zwei Myonenmodelle, 87 Schnittpunkte, neun Ostprojektionen und zweite Fugenlesung.",
     "Acht offene Dachfelder. Querprofil E an sechs Stellen höher als der Versuch.",
-    "18 Szenen. Sieben Anzeigeursprünge im Bauwerk. Erdkarte separat über E1."
+    "18 Szenen. Sieben Anzeigeursprünge im Bauwerk. Erdkarte separat über E1.",
+    "21 Szenen mit 82 historischen Marken, sechs Querschnitten mit Lücken und acht Angaben zur Bodentiefe.",
+    "Abzweig §39 und §64 verglichen. 12 zurückgehaltene Westfugen und fünf Maßbandkontrollen geprüft."
   ],
-  "model": "models/GIZA-04.blend",
-  "sha256": "425c0459a2b5f87f09472c064f1e24e99a37fae0f9855153adef88411d1f843b",
+  "model": "models/GIZA-05.blend",
+  "sha256": "27cb6f29ac3782bb4281f4ce6c9f41be5f75fbbfd5edf5f49881455665049509",
   "study_sha256": "8c575153c2bdb1cb17779e221631223b1315b4b7e0ecafa9018fb45a2796d7ca",
   "profiles_sha256": "1c736428ec2fe6b915daa5f946c304e9d87a1c8e9dd661087e1b0b0511197537",
   "authority": "study_only",
   "open": [
     "F07 · Giebelkreuz und Plateaunetz über räumliche Passpunkte verbinden, Kontrollpunkt zurückhalten.",
     "F08 · Höhenbezug der Dachfelder an unabhängigen Daten prüfen.",
+    "F09 · Abweichende Lesarten bei Smyth S. 11–13 und 34 im Druckbild prüfen.",
+    "F10 · Schrägfugen 20 und 21 an einem modernen Modell unabhängig überprüfen.",
     "F05 · CH3 und CH4 im tatsächlichen Simulationsmodell prüfen. Beide Textfassungen erhalten.",
     "F06 · Fuge 2 mit höher aufgelöstem Original und gesicherter Schnitthöhe prüfen.",
     "Digitale Nordfront mit Kontrollpunkten und Nutzungsbedingungen finden.",
@@ -32,6 +36,9 @@
   ],
   "reviewed_tasks": [],
   "handoff": [
+    "docs/gang.md",
+    "docs/westfugen.md",
+    "docs/anschluesse.md",
     "docs/stand.md",
     "docs/bauwerk.md",
     "docs/dach.md",
@@ -62,5 +69,10 @@
   },
   "world_sha256": "1f42358f7c410a889992140e024b3e0b56013932ee499b1ed1870b8bc99c923e",
   "corridor_sha256": "43db546fc874e43824ace1d6f5451b8fc39ea57f1a32ec6d98bffb3ff69695d8",
-  "globe_sha256": "20fd731a0df5d6cac17f6339aeea3c49669fe234438472a62cf7e370ff18e682"
+  "globe_sha256": "20fd731a0df5d6cac17f6339aeea3c49669fe234438472a62cf7e370ff18e682",
+  "world_model": {
+    "model": "models/GIZA-04.blend",
+    "sha256": "425c0459a2b5f87f09472c064f1e24e99a37fae0f9855153adef88411d1f843b"
+  },
+  "passage_sha256": "27593399588e01b1953b04ae0031e46d34fb9100807cd36984c76f77782712f2"
 }
