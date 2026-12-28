@@ -33,6 +33,10 @@ def file_hash(path):
 
 
 def origin(ref, vault):
+    if ref in ("P35-floor", "S65-floor"):
+        from .passage import BOOK
+        family = FAMILY if ref == "P35-floor" else "smyth-1865"
+        return family, file_hash(BOOK)
     if ref == "K26-BDE":
         from . import corridor
         return "ScanPyramids-NFC", file_hash(corridor.BOOK)

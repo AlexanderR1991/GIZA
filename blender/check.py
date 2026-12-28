@@ -290,6 +290,10 @@ if len(scenes)==21:
         assert (section.objects["Abzweig · §"+key].location-Vector(result["j"+key])).length<.00002
     assert len(section.objects["Schnitt F08"].data.splines[0].points)==2
     assert not any(o.name.startswith("Gang · PF09") for o in bpy.data.objects)
+    for n,row in enumerate(result["vertical_depth_guides"]):
+        name="Tiefe bei %.0f Zoll · Marke" % row["at_in"]
+        assert (section.objects[name].location-Vector(row["bottom"])).length<.00002
+        assert not section.objects[name]["Querposition bekannt"]
     assert walk.frame_end==601 and walk.render.fps==24
     bpy.context.window.scene=walk
     walk_graph=bpy.context.evaluated_depsgraph_get()
@@ -297,6 +301,8 @@ if len(scenes)==21:
         walk.frame_set(frame)
         cam=walk.camera.evaluated_get(walk_graph)
         target=Vector(result["start"])+(3.55+(frame-1)/24)*Vector(result["down"])+.54*Vector(result["normal"])
+        cursor=next(o for o in walk.objects if o.name.startswith("Position") and o.parent==walk.camera)
+        assert abs(cursor.evaluated_get(walk_graph).location.x-.343*((frame-1)/1500-.2))<.00001
         assert (cam.location-target).length<.00003
         assert (cam.matrix_world.to_quaternion()@Vector((0,0,-1))-Vector(result["down"])).length<.00001
     print("GIZA 05 validated | 21 scenes | 82 markers | 25 m camera path | 0 closed blocks")

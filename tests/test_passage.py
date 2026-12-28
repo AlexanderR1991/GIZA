@@ -72,3 +72,14 @@ class PassageTests(unittest.TestCase):
         self.assertEqual(row["top"][:2],row["bottom"][:2])
         self.assertAlmostEqual(row["top"][2]-row["bottom"][2],.7874)
         self.assertEqual(depths[-1]["top"],depths[-1]["bottom"])
+
+    def test_campaign_identity_and_open_tasks(self):
+        from giza import work
+        from giza.orchestrate import PRIORITY
+        catalogue = work.tasks()
+        for key, old in [("F09","smyth-1867"),("F10","petrie-study")]:
+            self.assertIn(key,PRIORITY)
+            new = catalogue[key]["reference"]
+            family, stamp = work.origin(new,None)
+            self.assertEqual(family,work.origin(old,None)[0])
+            self.assertEqual(stamp,work.file_hash(p.BOOK))
