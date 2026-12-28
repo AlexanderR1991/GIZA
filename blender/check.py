@@ -14,7 +14,7 @@ meta = verify()
 measure = load(STUDY)
 profile = load(REPORT)
 scenes=sorted(bpy.data.scenes,key=lambda s:s.name)
-assert len(scenes) in (4,8,14)
+assert len(scenes) in (4,8,14,18)
 assert not bpy.data.libraries
 assert not [t for t in bpy.data.texts if t.use_module or t.filepath]
 for key, data in [("01 Vermessung.json",measure),("02 Messlinien.json",profile),
@@ -26,7 +26,7 @@ for key, data in [("01 Vermessung.json",measure),("02 Messlinien.json",profile),
         data = {k:v for k,v in data.items() if k in embedded}
     assert embedded == data, key
 assert bpy.data.texts["00 START"].as_string().strip()==(ROOT/"docs/blender.md").read_text(encoding="utf-8").strip()
-assert bpy.context.scene.name.startswith({4:"01",8:"05",14:"09"}[len(scenes)])
+assert bpy.context.scene.name.startswith({4:"01",8:"05",14:"09",18:"15"}[len(scenes)])
 for scene in bpy.data.scenes:
     assert scene.unit_settings.scale_length==1 and scene.unit_settings.system=="METRIC"
     assert scene.camera and scene.camera.name in scene.objects
@@ -137,7 +137,7 @@ if len(scenes)>=8:
     assert sum(bool(o.get("Tiefenmodell")) for o in shells.objects)==36
     print("GIZA 02 validated | 4 exterior patches | 42 inside fronts | 36 open studies | 17 GPMP points")
 
-if len(scenes)==14:
+if len(scenes)>=14:
     from giza import north, baselines, nfc
     for name,file in (("07 NORDFRONT","nordfront.md"),("09 FUSSLINIEN","baselines.md")):
         assert bpy.data.texts[name].as_string().strip()==(ROOT/"docs"/file).read_text(encoding="utf-8").strip()
@@ -145,10 +145,10 @@ if len(scenes)==14:
         assert json.loads(bpy.data.texts[name].as_string())==load(module.BOOK)
     reports=[mod.report() for mod in (north,baselines,nfc)]
     assert json.loads(bpy.data.texts["11 Auswertung.json"].as_string())==reports
-    face,echoes,foot,muon,sections,elevation=scenes[8:]
+    face,echoes,foot,muon,sections,elevation=scenes[8:14]
     fields=north.evaluate(load(north.BOOK))
     cuts=nfc.evaluate(load(nfc.BOOK))
-    for s,idx,n in zip(scenes[8:],(0,0,1,0,2,2),(43,10,84,2,8,9),strict=True):
+    for s,idx,n in zip(scenes[8:14],(0,0,1,0,2,2),(43,10,84,2,8,9),strict=True):
         assert s["Prüfsumme"]==reports[idx]["source_sha256"]
         objs=[ob for ob in s.objects if "Objekt-ID" in ob]
         assert len(objs)==len({o["Objekt-ID"] for o in objs})==n
@@ -191,3 +191,74 @@ if len(scenes)==14:
         assert not ob["Tiefe bekannt"] and len(ob.data.polygons)==1
         assert ob.data.polygons[0].normal.x<-.999
     print("GIZA 03 validated | 14 scenes | 7 front fields | H1 conflict | 84 XY | 2 fits | 87 samples | 9 crops")
+
+if len(scenes)==18:
+    from giza import corridor, globe, world
+    s,roof,cross,earth=scenes[14:]
+    raw=load(world.BOOK)
+    batch=world.evaluate(raw)
+    trial=corridor.evaluate(load(corridor.BOOK))
+    for code,path in [("13 START","docs/stand.md"),("14 BAUWERK","docs/bauwerk.md"),
+                      ("15 DACH","docs/dach.md"),("16 GEGENPROBE","docs/gegenprobe.md"),
+                      ("17 GLOBUS","docs/globus.md"),("18 Welt.json","data/world.v1.json"),
+                      ("19 Dach.json","data/corridor.v1.json")]:
+        assert bpy.data.texts[code].as_string().strip()==(ROOT/path).read_text(encoding="utf-8").strip()
+    summaries=[m.report() for m in (world,corridor,globe)]
+    assert json.loads(bpy.data.texts["20 Ortsprüfung.json"].as_string())==summaries
+    for scene,idx in zip((s,roof,cross,earth),(0,1,1,2)):
+        assert scene["Prüfsumme"]==summaries[idx]["source_sha256"]
+    assert s.frame_current==s.frame_start==1 and s.frame_end==len(s.timeline_markers)==5
+    assert not bpy.data.libraries and all(not t.use_module for t in bpy.data.texts)
+    for tag,verts in trial["fields"].items():
+        ob=roof.objects["Dachfeld "+tag]
+        verify_vertices(ob,verts)
+        assert not ob["Tiefe bekannt"] and ob["Rahmen"]=="K26-B-F"
+        assert tuple(tuple(p.vertices) for p in ob.data.polygons)==corridor.TRIANGLES
+        assert all(p.normal.z<0 for p in ob.data.polygons)
+    for tag,verts in trial["curves"].items():
+        ob=roof.objects["Probe E · "+tag]
+        verify_vertices(ob,verts)
+        assert not ob.data.edges and not ob.data.polygons
+    for key,ref in batch["frames"].items():
+        anchor=s.objects["Ursprung · "+key]
+        assert not anchor.parent and not anchor.animation_data and not anchor.constraints
+        assert not anchor["Vermessungsanschluss"] and anchor["Einordnung"]==ref["placement"]
+        for pos in ((0,0,0),(7,-5,2)):
+            assert (anchor.matrix_world@Vector(pos)-Vector(world.xyz(ref,pos))).length<.00003
+    optional=next(col for col in s.collection.children if col.name.startswith("15e "))
+    assert optional.hide_viewport and optional.hide_render
+    optional.hide_viewport=False
+    bpy.context.view_layer.update()
+    copies=[ob for ob in s.objects if "Lokale Vorlage" in ob]
+    for ob in copies:
+        orig=bpy.data.objects[ob["Lokale Vorlage"]]
+        assert ob.data!=orig.data and ob["Objekt-ID"]==orig["Objekt-ID"]
+        assert not ob["Lage bestätigt"] and not ob["Befundfreigabe"] and not ob.constraints
+        assert ob.parent["Einordnung"]==ob["Einordnung"]
+        if ob.type=="MESH":
+            frame=batch["frames"][ob.parent["Lokaler Schlüssel"]]
+            for v,local in zip(ob.data.vertices,pts(orig),strict=True):
+                assert (ob.matrix_world@v.co-Vector(world.xyz(frame,local))).length<.00004, ob.name
+    for part,count in [("Boden ",20),("Decke ",9),("Front ",42),("Profil ",36),("Spur ",84),
+                       ("Dachfeld ",8),("H1 · ",10),("Station · ",13),("Punkt ",17),("NFC · ",2)]:
+        assert sum(o["Lokale Vorlage"].startswith(part) for o in copies)==count,part
+    assert all(not ob.data.polygons for ob in copies if ob["Lokale Vorlage"].startswith("Profil "))
+    assert all(not ob["Höhe bekannt"] for ob in copies if ob["Lokale Vorlage"].startswith("Spur "))
+    assert all("Dach " not in o["Lokale Vorlage"] for o in copies)
+    for name in fields["patches"]:
+        assert s.objects["W · Nord · "+name].parent["Lokaler Schlüssel"]=="CH"
+    assert (Vector(batch["points"]["GI.5"])-pts(s.objects["W · Punkt GI.5"])[0]).length<.00001
+    stable={ob.name:ob.matrix_world.copy() for ob in copies}
+    for view in (1,2,3,4,5,4,2,1):
+        s.frame_set(view)
+        assert s.camera.name.startswith("Blick "+str(view))
+        for col in s.collection.children:
+            if col.name.startswith("15 · Blick "):
+                hidden=not col.name.startswith("15 · Blick "+str(view))
+                assert all(ob.hide_render==ob.hide_viewport==hidden for ob in col.objects)
+        assert all(ob.matrix_world==stable[ob.name] for ob in copies)
+    dot=earth.objects["Gizeh · Basismitte"]
+    for field,key in (("Breite N","latitude"),("Länge O","longitude")):
+        close(dot[field],summaries[2]["card"][key])
+    print("GIZA 04 validated | 18 scenes | 5 cameras in one frame |",len(copies),
+          "instances | 8 open patches | 6 tests | no animation of stones")
