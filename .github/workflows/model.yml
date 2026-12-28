@@ -1,0 +1,58 @@
+name: GIZA · Blender
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  geometry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Projektstand
+        run: |
+          python3 -m giza orchestrate
+          sha256sum -c models/GIZA-05.sha256
+      - name: Blender 4.3.2
+        working-directory: ${{ runner.temp }}
+        run: |
+          url=https://download.blender.org/release/Blender4.3
+          name=blender-4.3.2-linux-x64
+          curl -fsSL --retry 3 "$url/$name.tar.xz" -o "$name.tar.xz"
+          echo "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  $name.tar.xz" | sha256sum -c -
+          tar -xf "$name.tar.xz"
+          echo "$RUNNER_TEMP/$name" >> "$GITHUB_PATH"
+      - name: Bauwelt regenerieren und prüfen
+        run: |
+          blender -t 4 -b --factory-startup --python-exit-code 1 -P blender/world.py
+          blender -t 4 -b --disable-autoexec build/GIZA-04.blend --python-exit-code 1 -P blender/check.py
+          python3 -m unittest tests.test_passage
+          blender -t 4 -b --disable-autoexec build/GIZA-04.blend --python-exit-code 1 -P blender/passage.py -- --preview
+          blender -t 4 -b --disable-autoexec build/GIZA-05.blend --python-exit-code 1 -P blender/check.py
+          blender -t 4 -b --disable-autoexec models/GIZA-05.blend --python-exit-code 1 -P blender/check.py
+          python3 -m giza.passage --csv > build/stationen.csv
+          python3 -m giza.passage > build/stationen.json
+      - name: Kamerafahrt rendern
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          blender -t 4 -b --disable-autoexec build/GIZA-05.blend --python-exit-code 1 -P blender/ride.py > "$RUNNER_TEMP/ride.log" 2>&1 || { tail -n 25 "$RUNNER_TEMP/ride.log"; exit 1; }
+          tail -n 8 "$RUNNER_TEMP/ride.log"
+      - name: Modell, Messmarken und Ansichten bereitstellen
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: GIZA-05
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            build/GIZA-05.blend
+            build/GIZA-05.mp4
+            build/stationen.csv
+            build/stationen.json
+            build/gang.jpg
+            build/fuge.jpg
+            build/fahrt.jpg

@@ -1,0 +1,24 @@
+"""Render the existing 25 m camera path to a silent H.264 preview in build/."""
+from pathlib import Path
+import bpy
+
+out = Path(__file__).resolve().parents[1]/"build"
+out.mkdir(exist_ok=True)
+s = bpy.data.scenes["21 · Kamerafahrt im Gang"]
+assert s.frame_start == 1 and s.frame_end == 601 and s.render.fps == 24
+assert not s["Freigabe 3D-Befund"] and not s.sequence_editor
+s.cycles.samples = 4
+s.render.resolution_percentage = 60
+s.render.image_settings.file_format = "FFMPEG"
+s.render.ffmpeg.format = "MPEG4"
+s.render.ffmpeg.codec = "H264"
+s.render.ffmpeg.audio_codec = "NONE"
+s.render.ffmpeg.constant_rate_factor = "MEDIUM"
+s.render.ffmpeg.ffmpeg_preset = "GOOD"
+s.render.use_file_extension = False
+s.render.filepath = str(out/"GIZA-05.mp4")
+bpy.ops.render.render(animation=True,scene=s.name)
+movie = out/"GIZA-05.mp4"
+with movie.open("rb") as f:
+    assert f.read(12)[4:8] == b"ftyp" and movie.stat().st_size>10000
+print("GIZA 05", movie.name, movie.stat().st_size, "bytes")

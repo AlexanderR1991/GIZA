@@ -1,0 +1,46 @@
+{
+  "schema": "giza.passage/v1",
+  "authority": "study_only",
+  "surveyed_transform": null,
+  "unit": "0.01 British inch",
+  "frame": "Khufu-P25",
+  "smyth": {
+    "source": "https://watchtowerdocuments.org/wp-content/documents/1867_Life_and_Work_at_the_Great_Pyramid_02_Smyth_bw.pdf#page=35",
+    "locator": "II, pp. 11–15, 36 · 1865 · use cumulative columns on p. 13. Zero at north end of surviving pavement.",
+    "W": [5410, 10210, 16100, 21640, 28210, 34130, 40750, 45990, 52240, 57550, 61160, 65110, 70250, 75410, 79060, 83910, 87910, 90390, 93910, 100270, 104930],
+    "E": [5460, 10220, 16020, 21520, 28360, 34250, 40870, 46050, 51970, 57270, 61150, 65190, 70280, 75560, 79200, 84060, 88060, 90520, 94040, 99740, 103360],
+    "east_minus_west": [50, 10, -80, -120, 150, 120, 120, 60, -270, -280, -10, 80, 30, 150, 140, 150, 150, 130, 130, -530, -1570],
+    "section_order": "near W floor joint, low breadth, high breadth, height W, height E",
+    "sections": [
+      [4, 4161, 4163, 4724, 4727],
+      [7, 4151, 4141, 4723, 4730],
+      [8, 4159, 4141, null, null],
+      [11, 4159, 4151, 4730, 4732],
+      [15, 4159, 4146, 4716, 4718],
+      [21, 4146, null, 4728, 4714]
+    ],
+    "mean_breadth": 4153,
+    "approx_vertical_depths": [[20000, 400], [30000, 800], [40000, 1000], [45000, 1400],
+                               [60000, 1600], [70000, 1800], [80000, 3100], [100000, 0]]
+  },
+  "petrie": {
+    "source": "https://pdfs.petrieproject.com/cu31924012038927.pdf#page=94",
+    "locator": "1883 §§35,38–39,64 · floor & wall base WEST. Zero at reconstructed entrance. Intersection with extended ascending floor.",
+    "floor": [17875, 22646, 28529, 34056, 40604, 46546, 53167, 58415, null, 70028, 73628, 77639, 82716, 87858, 91509, 96361, 100369, 102859, 106382, 112771, 117422],
+    "wall": [27663, 33179, 41421, 47402, 51626, 55166, 60687, 65191, 68698, 76370, 80614, 86532, 89179, 92669, 96714, 99627, 105678, 110613, 113605, 117714],
+    "scored": 48159,
+    "intersection": 111064,
+    "start_z_39": 17290,
+    "rise_39": 67970,
+    "ascending_length": 154680,
+    "actual_floor": 5980,
+    "plug_foot": 7420,
+    "plug_upper_1883": 25270
+  },
+  "display": {
+    "tie": [1, 2, 3, 4, 5, 6, 7, 8],
+    "junction": "§39",
+    "breadth": "Smyth mean",
+    "verified_whole_blocks": 0
+  }
+}
