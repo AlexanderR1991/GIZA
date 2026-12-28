@@ -11,6 +11,12 @@ from .work import run, tasks
 
 def execute(args):
     command = args.command
+    if command == "orchestrate":
+        from .orchestrate import start
+        return start(args.local, args.workers, args.vera)
+    if command == "study":
+        from .study import verify
+        return verify()
     if command == "sync":
         return sync(args.vera, args.write)
     if command in ("claim", "submit", "read", "status"):
@@ -38,9 +44,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--local", type=Path, default=Path(".local"))
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("check", "build", "tasks", "status"):
+    for name in ("check", "build", "tasks", "status", "study"):
         commands.add_parser(name)
     commands.add_parser("beam").add_argument("number", choices=range(1, 10), type=int)
+    team = commands.add_parser("orchestrate", help="Plan or lease the next research batch")
+    team.add_argument("--vera", type=Path, help="Check a local Vera peer before dispatch")
+    team.add_argument("workers", nargs="*", help="Unique available local worker IDs")
     bridge = commands.add_parser("sync", help="Compare with a local Vera checkout")
     bridge.add_argument("vera", type=Path)
     bridge.add_argument("--write", action="store_true", help="Update the single reviewed snapshot")

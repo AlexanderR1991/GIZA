@@ -42,4 +42,7 @@ jobs:
             /public/research/giza/request.v1.json
             /public/research/giza/roof.v1.json
       - name: Verify the question, site and answer
-        run: python3 -m giza sync .local/vera
+        run: |
+          python3 -m giza sync .local/vera
+          python3 -m giza study
+          python3 -m giza --local .local/ci orchestrate --vera .local/vera
