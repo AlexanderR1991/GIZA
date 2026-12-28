@@ -1,5 +1,5 @@
 """A local SQLite queue. Workers get leases and can only append drafts."""
-from contextlib import contextmanager, closing
+from contextlib import contextmanager, closing, nullcontext
 import hashlib
 from pathlib import Path
 import re
@@ -33,6 +33,9 @@ def file_hash(path):
 
 
 def origin(ref, vault):
+    if ref in ("petrie-study", "smyth-1867"):
+        from .study import STUDY
+        return (FAMILY if ref == "petrie-study" else "smyth-1865"), file_hash(STUDY)
     if ref == "petrie-1883":
         return FAMILY, file_hash(LEDGER)
     require(isinstance(ref, str) and HEX.fullmatch(ref), "Expected intake receipt ID")
@@ -92,11 +95,12 @@ def queue(local):
         yield db
 
 
-def run(local, command, key=None, agent=None, token=None, payload=None, now=None):
+def run(local, command, key=None, agent=None, token=None, payload=None, now=None, *, _db=None):
     catalogue = tasks()
     if command != "status":
         require(key in catalogue, "Unknown task")
-    with queue(local) as db:
+    # A dispatch batch holds one BEGIN IMMEDIATE across status, read and claim.
+    with (queue(local) if _db is None else nullcontext(_db)) as db:
         clock = int(time.time()) if now is None else now
         for task, description in catalogue.items():
             stamp = digest(encode(description))

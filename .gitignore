@@ -24,3 +24,6 @@ build/
 *.usdc
 *.uasset
 .DS_Store
+
+!models/GIZA-01.blend
+!docs/koenigskammer.jpg

@@ -36,6 +36,30 @@
       "prompt": "Welche Zeitangabe beschreibt einen wiederverwendeten Stein in Tanis und welche seine spätere Mauer?",
       "test": "Herstellungszeit, Einbauphase und heutige Lage einzeln belegen. Keine Georeferenz aus einem Kartenpin übernehmen.",
       "reference": "https://pure.manchester.ac.uk/ws/portalfiles/portal/54516105/FULL_TEXT.PDF#page=48", "locator": "Vera · nile-sites.v1.json · tanis"
+    },
+    {
+      "id": "B01", "role": "control", "subject": "eg.giza.khufu.kc.datum",
+      "prompt": "Lies Lage und Höhenbereiche der Königskammer erneut an den gedruckten Seiten ab.",
+      "test": "Vergleiche die NE-Basis in §64 mit §55. Trenne Platzierung, Mauerbasis, Fußboden und Decke.",
+      "reference": "petrie-study", "locator": "VII §55 S.83 und §64 S.95"
+    },
+    {
+      "id": "B02", "role": "control", "subject": "eg.giza.khufu.kc.ceiling",
+      "prompt": "Prüfe die ebene Ersatzdecke anhand der vier Ecken und einer zweiten Höhenmessung.",
+      "test": "Tafel XIII unabhängig lesen. Mittellage gegen lokale Höhen prüfen. Neigung nur bei sicherer Zuordnung der Ecken modellieren.",
+      "reference": "petrie-study", "locator": "VII § 51,54,55 und Tafel XIII"
+    },
+    {
+      "id": "B03", "role": "opening", "subject": "eg.giza.khufu.kc.door",
+      "prompt": "Welcher Querschnitt gehört zur Schwelle und welcher zum davor liegenden Gang?",
+      "test": "Fußbodensprung getrennt erfassen. Mit einer unabhängigen Aufnahme kontrollieren.",
+      "reference": "smyth-1867", "locator": "II S.94, 105–110 und Petrie VII S.76"
+    },
+    {
+      "id": "B04", "role": "pose", "subject": "eg.giza.khufu.kc.coffer",
+      "prompt": "Wie stark ändert sich die Truhenlage bei einer Einpassung an alle sechs basalen Wandabstände?",
+      "test": "Den vereinfachten NW-Anker gegen die drei zurückgehaltenen Abstände prüfen. Historische Neigung gesondert untersuchen.",
+      "reference": "petrie-study", "locator": "VII § 58–59 S.84–86"
     }
   ]
 }

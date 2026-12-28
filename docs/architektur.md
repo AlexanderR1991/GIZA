@@ -68,7 +68,7 @@ Die Breitenänderung eines Balkens ergibt sich auch aus $d_i-d_{i-1}$. Die Auswe
 
 ## 03 · Ausbau bis zum Nildelta
 
-Die nächsten Stufen sind geplant. Die gegenwärtige Software erzeugt ausschließlich historische Messlinien und lokale Prüfberichte.
+Das [Blender-Arbeitsmodell](blender.md) setzt historische Maße versuchsweise in Beziehung. Seine Flächen haben keine Befundfreigabe. Die folgenden Stufen betreffen die unabhängige Vermessung und die spätere wissenschaftliche Freigabe. [Aufgaben B01 bis B04](../data/tasks.json) prüfen Höhen, Positionen, Zugang und Truhe.
 
 | Stufe | Was hinzukommt | Abnahme vor dem Weitergehen |
 | --- | --- | --- |

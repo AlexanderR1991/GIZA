@@ -2,6 +2,13 @@
 
 Lies [Projektstand](README.md), [Forschungsplan](docs/architektur.md) und die konkrete Aufgabe in [data/tasks.json](data/tasks.json). Ausgangspunkt ist eine überprüfbare Frage. Auch ein sauber begründetes „unbekannt“ ist ein Ergebnis.
 
+## So beginnst du jeden Lauf
+
+1. Starte im Projektordner mit `python -m giza orchestrate`. Wenn ein lokaler Vera-Checkout bereitliegt, ergänze `--vera ../Vera`. Lies `checkpoint`, `review_first`, `blocked`, `active` und `next_questions`. Bei einem abweichenden Stand zuerst die Differenz untersuchen. Keine Prüfsumme automatisch an die Abweichung anpassen.
+2. Priorisiere Gegenbelege und offene Widersprüche. Weise mit `python -m giza orchestrate leser-a leser-b` nur tatsächlich freien Agenten Aufgaben zu. Nutze das [Protokoll](docs/orchestrierung.md). Für Auto-Zuteilungen nie den manuellen Befehl `claim` verwenden. Wenn die Umgebung Teilagenten unterstützt, übergib jedem nur seinen Auftrag, Quellen und Gegenprobe. Unabhängige Leser sehen die erste Lesung erst nach eigener Abgabe. Ohne verfügbare Agenten seriell arbeiten, keine zweite Person simulieren.
+3. Erfasse die Quellen, reiche die Ergebnisse privat ein und rufe den Planer erneut auf. Führe zulässige Folgeaufträge aus, solange sie die aktuelle Frage weiterbringen. Halte an, wenn nur fehlende Rechte, Material, externe Entscheidungen oder fachliche Prüfung verbleiben. Nenne die konkrete Lücke. Kein verdeckter Dauerbetrieb, kein Upload lokaler Unterlagen.
+4. Zum Abschluss die Tests ausführen. Für Änderungen am Modell [Neubau und Datei-Prüfung](docs/blender.md) durchführen. Überprüfte Änderungen am öffentlichen Projektstand in `data/checkpoint.v1.json` dokumentieren. Private Vorgänge bleiben unter `.local`. Veröffentliche nur im vereinbarten Umfang.
+
 ## Lokal arbeiten
 
 - Ein Arbeitsverzeichnis pro Forschungsgruppe, nur auf einem vertrauenswürdigen Rechner. Alle Beteiligten verwenden dieselbe lokale SQLite-Datei für die Aufgabenvergabe. Für getrennte Rechner gibt es noch keinen gemeinsamen Dienst. Die Kennung benennt eine Rolle und ist kein Identitätsnachweis.
@@ -24,7 +31,7 @@ Erzeuge eine eigene UTF-8-JSON-Datei unter `.local/` nach dem [Beispiel](example
 | Feld | Inhalt |
 | --- | --- |
 | `outcome` | `observation`, `conflict` oder `unknown` |
-| `basis` | Liste privater Beleg-IDs oder der öffentliche Schlüssel `petrie-1883`. Leer nur für `unknown`. |
+| `basis` | Liste privater Beleg-IDs oder die öffentlichen Schlüssel `petrie-1883` (Decke), `petrie-study` (Lage und Truhe) und `smyth-1867` (historische Vergleichswerte). Leer nur für `unknown`. |
 | `locator` | Seite, Tabellenfeld, Zeilen, tatsächlicher Videopunkt oder exakt beschriebener Bildausschnitt |
 | `observation` | Einzelne Beobachtung mit Endpunkten, Einheit und Verfahren, gegebenenfalls ausdrücklicher Widerspruch |
 | `countercheck` | Gegenprobe und Bedingung, unter der das Ergebnis fällt |
@@ -40,6 +47,8 @@ Entwürfe sind kein Eingang für `build`. Ein Mensch prüft Quelle, Rechte, Gege
 python -m giza build
 python -m giza.figure
 python -m giza check
+python -m giza study
+python -m giza orchestrate
 python -m unittest discover -v
 git diff --check
 ```

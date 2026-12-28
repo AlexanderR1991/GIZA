@@ -1,0 +1,26 @@
+{
+  "schema": "giza.checkpoint/v1",
+  "project": "AlexanderR1991/GIZA",
+  "milestone": "01 · Historische Geometrie der Königskammer",
+  "goal": "Einen zweiten, räumlich definierten Befund mit unabhängiger Kontrolle gewinnen.",
+  "completed": [
+    "Vera-KHUFU-001 · Zwei historische Messlinien",
+    "Vier editierbare Ansichten. Keine Freigabe als Bauaufnahme."
+  ],
+  "model": "models/GIZA-01.blend",
+  "sha256": "68afc84182e9a853a7abb3fe5cf27b2d0409e5fb3b0a49cac5820b3aff9d06e4",
+  "study_sha256": "8c575153c2bdb1cb17779e221631223b1315b4b7e0ecafa9018fb45a2796d7ca",
+  "profiles_sha256": "1c736428ec2fe6b915daa5f946c304e9d87a1c8e9dd661087e1b0b0511197537",
+  "authority": "study_only",
+  "open": [
+    "Widersprüche in den Steinlagen nachlesen.",
+    "Truhenlage mit allen sechs Distanzen prüfen.",
+    "Rechte und Kontrollpunkte eines modernen Vergleichsschnitts klären."
+  ],
+  "reviewed_tasks": [],
+  "handoff": [
+    "docs/blender.md",
+    "docs/orchestrierung.md",
+    "data/tasks.json"
+  ]
+}

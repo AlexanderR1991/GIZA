@@ -1,0 +1,72 @@
+{
+  "schema":"giza.khufu-study/v1","unit":"British inch","metres_per_inch":0.0254,
+  "reference":"pavement centre, east north up, building axes","authority":"study_only",
+  "sources":{
+    "P":{"work":"W. M. Flinders Petrie, The Pyramids and Temples of Gizeh, 1883",
+         "url":"https://pdfs.petrieproject.com/cu31924012038927.pdf",
+         "basis":"printed tables and text, inspected facsimile",
+         "pages":{"25":43,"52":81,"53":81,"54":82,"55":83,"57":84,"58":85,"59":86,"64":95},
+         "pdf_offset":39},
+    "S":{"work":"C. Piazzi Smyth, Life and Work at the Great Pyramid, II, 1867, survey of 1865",
+         "url":"https://watchtowerdocuments.org/wp-content/documents/1867_Life_and_Work_at_the_Great_Pyramid_02_Smyth_bw.pdf",
+         "basis":"provisional reading of indexed text, check against facsimile",
+         "pages":{"floor":[103,104],"lintel":[105,106],"walls":[107,108,109],"vents":[110,111]}}
+  },
+  "casing":{"source":"P25","side":9068.8,"side_pm":0.5,"slope_deg_min":[51,52],"slope_pm_min":2,"height":5776,"height_pm":7,"form":"ideal square with centred apex"},
+  "chamber":{
+    "source":"P55","x":[-107.7,305.1],"x_pm":3,"y":[-537.0,-330.6],"y_pm":0.8,
+    "wall_base":[1686.3,1688.5],"floor":[1691.4,1693.7],"ceiling":[1921.6,1923.7],"levels_pm":0.6,
+    "course":{"source":"P52","mean":47.040,"pm":0.013,"count":5,"lowest_visible_range":[40.65,42.94],"range_source":"P54"},
+    "top_splits_from_east":{"source":"P52","north":[62.1,248.8],"south":[189.2],"east":[],"west":[]}
+  },
+  "floor":{
+    "source":"S103-104",
+    "north_from_east":[0,63.2,131.2,219.2,287.0,353.9,412.5],
+    "south_from_east":[0,63.2,131.1,219.4,287.0,354.0,412.6],
+    "east_edges_lengths_ns":[[107.4,78.8,20.1],[20.1,93.2,93.1],[55.0,46.9,83.9,20.6],[21.1,136.2,49.1],[34.3,152.0,20.1],[21.0,185.3]],
+    "south_partial_from_east":[29.5,177.7],"disturbed_north_strips":[4,5,6]
+  },
+  "wall_samples":{
+    "source":"S105-111","north_door_width":41.2,"north_lintel_width":122.7,
+    "north_vent_from_east":[98.3,106.6],"north_vent_floor":[36.4,36.2],"north_vent_top":42.0,
+    "south_vent_bbox":[91.4,17.5,36.4,59.5],
+    "from_corner_by_course":{
+      "north_from_west":[[54.5,99.9,149.4,212.4,269.9,310.1],[38.7,104.5,181.9,235.4],[36,99.6,161.1,205.3],[46,107.9,186.9,237.9,321.9,375.9]],
+      "south_from_east":[[37.1,100.1,137.6,183.6,231,270.5,310.8,351.4,393.7],[79.8,114.8,153.8,192.6,248.8,296.3,337.3,376],[43,98.5,169.1,288.9,352.6],[51,118,163,205,277,320,362]],
+      "west_from_south":[[36,97.7,139.7,172],[14.7,52.3,87.2,156.2],[47.8,115.2,173.5],[65,106,147]],
+      "east_from_north":[[16.8,47.3,91.3,156.7],[71.6,128.4],null,[43,80.9,128.9,163.9]]
+    },
+    "basis":"Working hypotheses only. Selected cumulative distances reconstructed from section lengths. East 3 left undivided."
+  },
+  "coffer":{
+    "source":"P57-59","outer_lwh":[89.62,38.50,41.31],"inner_lwd":[78.06,26.81,34.42],
+    "walls_nesw":[5.67,5.87,5.89,5.82],"base":6.89,"west_rebate":1.70,
+    "nw_from_w":53.32,"nw_from_n":50.06,"sw_from_w":56.54,
+    "check_only":{"ne_from_n":48.35,"sw_from_s":67.62,"se_from_s":68.06},
+    "basis":"Historical footprint before lifting. Tilt, skew of corners, grooves and damage not reproduced."
+  },
+  "controls":{
+    "source":"P64","order":"X east, Y north, Z above pavement. Null coordinate unresolved.",
+    "points":{
+      "entrance":[287.0,4010.0,668.2],"descending_end":[286.4,306,-1181],
+      "lower_north_end":[286.3,-40,-1178],"subterranean_roof":[25.9,-203,-1056],
+      "lower_south_start":[284.9,-366,-1219],"lower_south_end":[277,-1012,-1213],
+      "ascending_start":[286.6,3016.3,179.9],"ascending_end":[287,1626.8,852.6],
+      "queen_ne":[308,102,834.4],"queen_west_roof":[72,0.3,1078.7],
+      "gallery_virtual_end":[284.4,-61.7,1689],"step_top":[284.4,-0.4,1694.1],
+      "ante_floor":[null,-113.7,1692.6],"ante_roof":[null,-229.8,1841.5],
+      "king_floor":[null,-330.9,1692.8],"king_ne_base":[305,-330.6,1688.5]
+    },
+    "reported_pm_xyz_in":{
+      "entrance":[0.8,0.3,0.1],"descending_end":[1,2,1],
+      "lower_north_end":[1,2,1],"subterranean_roof":[2,2,2],
+      "lower_south_start":[1,2,1.5],"lower_south_end":[null,3,2],
+      "ascending_start":[0.8,0.3,0.2],"ascending_end":[1.5,0.8,0.3],
+      "queen_ne":[3,0.8,0.4],"queen_west_roof":[3,0.8,0.6],
+      "gallery_virtual_end":[3,0.9,0.5],"step_top":[3,0.9,0.7],
+      "ante_floor":[null,0.9,0.6],"ante_roof":[null,0.9,0.6],
+      "king_floor":[null,0.9,0.6],"king_ne_base":[3,0.9,0.6]
+    },
+    "segments":[["entrance","descending_end"],["descending_end","lower_north_end"],["lower_south_start","lower_south_end"],["ascending_start","ascending_end"],["ascending_end","gallery_virtual_end"]]
+  }
+}

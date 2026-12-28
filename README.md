@@ -6,6 +6,14 @@ GIZA beginnt an der Decke der Königskammer in der Cheopspyramide. Langfristig s
 
 [Im Vera-Forschungslabor ausprobieren](https://alexanderr1991.github.io/Vera/de/open-source-forschung/archaeologie/#giza) · [English exhibit](https://alexanderr1991.github.io/Vera/en/open-source-forschung/archaeologie/#giza) · [Forschungsplan](docs/architektur.md) · [Quellen](docs/quellen.md)
 
+## GIZA 01 · Die erste Blender-Datei
+
+[**GIZA-01.blend herunterladen**](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/models/GIZA-01.blend) · [Ansichten, Maße und Quellen](docs/blender.md) · [Agenten koordinieren](docs/orchestrierung.md)
+
+[![Schnitt durch die Königskammer mit angehobener Decke und markiertem zweiten Balken](docs/koenigskammer.jpg)](models/GIZA-01.blend)
+
+Wähle oben rechts in Blender zwischen Schnitt, Innenraum, Baukörper und idealisierter Verkleidung. Für den Rundgang in Szene 02 liegt die Kamera auf Augenhöhe. Das Modell verbindet Messungen aus dem 19. Jahrhundert mit ausdrücklich gekennzeichneten Annahmen. Die Geometrie kann man unabhängig von der Darstellung prüfen.
+
 ![Sichtbare Breiten der neun Balken an der Nord- und Südwand in britischen Zoll, von Ost nach West. Balken 2 ist hervorgehoben.](docs/profil.svg)
 
 *Jede Zeile hat ihren eigenen Nullpunkt an der Ostwand. Die Schraffur kennzeichnet die beiden Randbalken. Wie weit sie hinter die Seitenwände reichen, ist aus den sichtbaren Breiten nicht abzulesen.*
@@ -31,7 +39,8 @@ Python 3.11 oder neuer genügt. Die folgenden Befehle laufen im Projektordner oh
 ```sh
 python -m giza check
 python -m giza beam 2
-python -m giza tasks
+python -m giza study
+python -m giza orchestrate
 python -m giza.profile examples/profile-synthetic.json
 python -m unittest discover -v
 ```
@@ -40,7 +49,7 @@ python -m unittest discover -v
 | --- | --- |
 | [Messbuch](data/petrie-1883.json) | 18 Breiten, zwei Positionsreihen, acht berechnete Fugenversätze. Alle Längen im Messbuch sind ganze Zehntelzoll. |
 | [Lokaler Eingang](docs/medien.md) | Textzeilen, PDF-Seitenverweise, Fotos, Videos und Einzelbilder mit Herkunft und Prüfsumme erfassen. |
-| [Agentenaufträge](data/tasks.json) | Sechs Aufgaben, exklusive Bearbeitungszeit pro Aufgabe, Gegenprobe, unveränderlicher Entwurf über die Kommandozeile. |
+| [Agentenaufträge](data/tasks.json) | Zehn Aufgaben, Zuteilung nach Priorität und Abhängigkeiten, Wiederaufnahme und Gegenlesung. |
 | [Bildmessung](docs/profil.md) | Manuell markierte Strecke auf einer entzerrten Messlinie prüfen. Die Beispieldaten sind synthetisch. |
 | [Vera](exchange/vera-request.v1.json) | Frage einlesen, den [Messbericht](exchange/roof.v1.json) reproduzieren und in beiden Projekten vergleichen. |
 
@@ -50,6 +59,8 @@ Mit einem benachbarten [Vera](https://github.com/AlexanderR1991/Vera)-Checkout p
 
 Für die erste unabhängige Gegenmessung brauchen wir einen zur Auswertung freigegebenen, maßhaltigen Ausschnitt der Deckenunterseite an der Nordwand. Er soll die ersten beiden Fugen von Osten zeigen, mit Maßbezug, Kontrollpunkten und Angaben zur Aufnahme. Ein [Vermessungsbericht von 2025](https://doi.org/10.4000/14fx6) beschreibt dafür interessante Aufnahmen. Ob ein geeigneter Ausschnitt zugänglich ist, bleibt zu klären.
 
-Heute gibt es zwei historische Messlinien, eine Quellenfamilie und **keinen vollständig vermessenen 3D-Stein**. GIZA startet keine Hintergrundagenten. Die Modellierung und die begehbare Ansicht in Unreal folgen schrittweise, sobald weitere Daten sie tragen.
+Die beiden Deckenprofile stammen aus einer einzigen Vermessung. Das Blender-Modell bezieht zusätzlich Smyths Aufzeichnungen ein. Es enthält **keinen vollständig vermessenen 3D-Stein**. Die begehbare Ansicht in Unreal bleibt ein späterer Arbeitsschritt.
+
+Für einen neuen Arbeitslauf liest [der Planer](giza/orchestrate.py) den [Projektstand](data/checkpoint.v1.json) und überprüft das Messbuch, die Blender-Datei und die lokalen Entwürfe. Er verteilt Aufträge an verfügbare Bearbeiter. Die [Startanleitung](AGENTS.md) gilt auch nach einem Wechsel der Agenten.
 
 Die Rohaufnahmen und Arbeitsbelege bleiben lokal. Das Projekt enthält keine fremden Scans oder Fotografien. Eine Projektlizenz wurde noch nicht festgelegt. Für verlinktes Material gelten die jeweiligen Bedingungen.
