@@ -14,7 +14,7 @@ meta = verify()
 measure = load(STUDY)
 profile = load(REPORT)
 scenes=sorted(bpy.data.scenes,key=lambda s:s.name)
-assert len(scenes) in (4,8)
+assert len(scenes) in (4,8,14)
 assert not bpy.data.libraries
 assert not [t for t in bpy.data.texts if t.use_module or t.filepath]
 for key, data in [("01 Vermessung.json",measure),("02 Messlinien.json",profile),
@@ -26,7 +26,7 @@ for key, data in [("01 Vermessung.json",measure),("02 Messlinien.json",profile),
         data = {k:v for k,v in data.items() if k in embedded}
     assert embedded == data, key
 assert bpy.data.texts["00 START"].as_string().strip()==(ROOT/"docs/blender.md").read_text(encoding="utf-8").strip()
-assert bpy.context.scene.name.startswith("01" if len(scenes)==4 else "05")
+assert bpy.context.scene.name.startswith({4:"01",8:"05",14:"09"}[len(scenes)])
 for scene in bpy.data.scenes:
     assert scene.unit_settings.scale_length==1 and scene.unit_settings.system=="METRIC"
     assert scene.camera and scene.camera.name in scene.objects
@@ -86,7 +86,7 @@ for (lo,hi), span in zip(bounds(faces),[meta["base_m"],meta["base_m"],meta["apex
     close(hi-lo,span)
 print("GIZA validated | 4 scenes | 20 floor fields | 18 widths | 13 controls | manifold coffer")
 
-if len(scenes)==8:
+if len(scenes)>=8:
     from giza.stones import BOOK, report, evaluate
     raw=load(BOOK)
     fields=evaluate(raw)
@@ -94,13 +94,13 @@ if len(scenes)==8:
     assert json.loads(bpy.data.texts["05 Steinregister.json"].as_string())==raw
     assert json.loads(bpy.data.texts["06 Kontrollen.json"].as_string())==summary
     assert bpy.data.texts["04 STEINE"].as_string().strip()==(ROOT/"docs/steine.md").read_text(encoding="utf-8").strip()
-    gable,walls,gpmp,shells=scenes[4:]
+    gable,walls,gpmp,shells=scenes[4:8]
     def verify_vertices(item,expected):
         assert not item.modifiers and not item.parent and not item.constraints
         for p,q in zip(pts(item),expected,strict=True):
             assert (p-Vector(q)).length<.00003, item.name
-        assert item["Quelle"].startswith("https://doi.org/") and not item["Befundfreigabe"]
-    for s,k,total in zip(scenes[4:],("chevron","chamber","base","chamber"),(4,42,17,42)):
+        assert item["Quelle"].startswith(("https://doi.org/","https://indico.wigner.hu/")) and not item["Befundfreigabe"]
+    for s,k,total in zip(scenes[4:8],("chevron","chamber","base","chamber"),(4,42,17,42)):
         assert s["Steinregister"]==summary["source_sha256"]
         assert s["Lokales System"]==raw[k]["frame"]
         items=[ob for ob in s.objects if "Objekt-ID" in ob]
@@ -136,3 +136,58 @@ if len(scenes)==8:
         verify_vertices(skin,expected)
     assert sum(bool(o.get("Tiefenmodell")) for o in shells.objects)==36
     print("GIZA 02 validated | 4 exterior patches | 42 inside fronts | 36 open studies | 17 GPMP points")
+
+if len(scenes)==14:
+    from giza import north, baselines, nfc
+    for name,file in (("07 NORDFRONT","nordfront.md"),("09 FUSSLINIEN","baselines.md")):
+        assert bpy.data.texts[name].as_string().strip()==(ROOT/"docs"/file).read_text(encoding="utf-8").strip()
+    for name,module in (("08 Nordfront.json",north),("10 Spuren.json",baselines),("12 Schnittpunkte.json",nfc)):
+        assert json.loads(bpy.data.texts[name].as_string())==load(module.BOOK)
+    reports=[mod.report() for mod in (north,baselines,nfc)]
+    assert json.loads(bpy.data.texts["11 Auswertung.json"].as_string())==reports
+    face,echoes,foot,muon,sections,elevation=scenes[8:]
+    fields=north.evaluate(load(north.BOOK))
+    cuts=nfc.evaluate(load(nfc.BOOK))
+    for s,idx,n in zip(scenes[8:],(0,0,1,0,2,2),(43,10,84,2,8,9),strict=True):
+        assert s["Prüfsumme"]==reports[idx]["source_sha256"]
+        objs=[ob for ob in s.objects if "Objekt-ID" in ob]
+        assert len(objs)==len({o["Objekt-ID"] for o in objs})==n
+        assert all(o["Rahmen"]==s["Lokales System"] for o in objs)
+    for tag,verts in fields["patches"].items():
+        ob=face.objects["Nord · "+tag]
+        verify_vertices(ob,verts)
+        assert len(ob.data.polygons)==1 and ob.data.polygons[0].normal.y>.999
+        assert bool(ob["Blockzuordnung"])==(tag in north.FRONT)
+        if tag in north.FRONT:
+            assert ob["Objekt-ID"]==gable.objects[tag+" · Giebel "+tag[-1]]["Objekt-ID"]
+    for tag,verts in fields["segments"].items():
+        ob=face.objects["Linie "+tag]
+        verify_vertices(ob,verts)
+        assert len(ob.data.edges)==1 and not ob.data.polygons
+    for tag,entries in fields["echoes"].items():
+        for key,p in entries.items():
+            ob=echoes.objects["H1 · "+tag+" · "+key]
+            assert face.objects[ob.name]==ob and not ob.data.polygons
+            verify_vertices(ob,[p] if len(p)==3 else p)
+    for side,group in baselines.evaluate(load(baselines.BOOK)).items():
+        for i,(x,y) in enumerate(group["points"],1):
+            ob=foot.objects[f"Spur {side}{i:02}"]
+            verify_vertices(ob,[[x,y,0]])
+            assert not ob["Höhe bekannt"] and bool(ob["Rückrechnung"])==(side=="S")
+            assert not ob.data.polygons and not ob.data.edges
+    for tag,verts in fields["fits"].items():
+        ob=muon.objects["NFC · "+tag]
+        verify_vertices(ob,verts)
+        assert not ob.data.polygons and len(ob.data.edges)==12
+        assert {frozenset(e.vertices) for e in ob.data.edges}==set(map(frozenset,north.EDGES))
+        assert json.loads(ob["Parameter"])==load(north.BOOK)["muon"][tag]
+    for tag,pts3d in cuts["lines"].items():
+        ob=sections.objects["Schnitt · "+tag]
+        verify_vertices(ob,pts3d)
+        assert not ob.data.polygons and not ob.data.edges
+    for tag,verts in cuts["fields"].items():
+        ob=elevation.objects["Wandfeld "+tag]
+        verify_vertices(ob,verts)
+        assert not ob["Tiefe bekannt"] and len(ob.data.polygons)==1
+        assert ob.data.polygons[0].normal.x<-.999
+    print("GIZA 03 validated | 14 scenes | 7 front fields | H1 conflict | 84 XY | 2 fits | 87 samples | 9 crops")
