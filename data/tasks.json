@@ -96,6 +96,18 @@
       "prompt": "Gehört der zweite Einschnitt der Ostseite in Schnitt A zur zweiten Fuge der unteren Reihe in Schnitt C?",
       "test": "Höher aufgelöste Aufnahme und Lage der Schnitte kontrollieren. Fuge 2 bei der Einpassung zurückhalten. Maßstabs- und Nullpunktfehler getrennt prüfen.",
       "reference": "K26", "locator": "S. 18, Schnitte A, C und F. Messbuch data/nfc.v1.json."
+    },
+    {
+      "id": "F07", "role": "geodesy", "subject": "eg.giza.khufu.world.north",
+      "prompt": "Lassen sich mindestens drei gemeinsame, gut verteilte Passpunkte zwischen Giebelscan und Plateaunetz samt separatem Kontrollpunkt finden?",
+      "test": "Datum, Epoche, Maßstab, Höhenbezug und Rechte dokumentieren. Unbenutzten Kontrollpunkt vor der Anpassung festlegen. Schätzwerte aus der Anzeige nicht als Messpunkte benutzen.",
+      "reference": "P23", "locator": "Abb. 3a, 7g und Methods. Gegen D15, Goodman Tab. 3.1 und E23 prüfen."
+    },
+    {
+      "id": "F08", "role": "registration", "subject": "eg.giza.khufu.nfc.roof",
+      "prompt": "Liegt die gesamte Differenz an Schnitt E an den angenommenen Randhöhen oder an der Form der Dachunterseite?",
+      "test": "Höhenbezug und Schnittrichtung an einem unabhängig kalibrierten Profil prüfen. E nicht zur Anpassung nutzen. D und B auf demselben Blatt zählen nur einmal.",
+      "reference": "K26-BDE", "locator": "K26 eingebettete Grafik, Schnitte B, D und E. Sechs Kontrollstellen in data/corridor.v1.json."
     }
   ]
 }

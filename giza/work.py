@@ -33,6 +33,9 @@ def file_hash(path):
 
 
 def origin(ref, vault):
+    if ref == "K26-BDE":
+        from . import corridor
+        return "ScanPyramids-NFC", file_hash(corridor.BOOK)
     if ref in ("P23","K26"):
         from . import north, nfc
         # The 2026 presentation repeats some 2023 results. Group conservatively.

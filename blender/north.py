@@ -400,12 +400,13 @@ for screen in bpy.data.screens:
             sp.region_3d.view_perspective="CAMERA"
         elif area.type=="TEXT_EDITOR":
             area.spaces.active.text=bpy.data.texts["07 NORDFRONT"]
-bpy.ops.wm.save_as_mainfile(filepath=str(f.b.out/"GIZA-03.blend"),compress=True)
-if "--" in sys.argv:
-    for which in sys.argv[sys.argv.index("--")+1:]:
-        s=scenes[int(which.removesuffix("test"))-9]
-        if which.endswith("test"):
-            s.render.resolution_percentage=52
-            s.cycles.samples=6
-        s.render.filepath=str(f.b.out/("GIZA-"+which+".png"))
-        bpy.ops.render.render(write_still=True,scene=s.name)
+if __name__=="__main__":
+    bpy.ops.wm.save_as_mainfile(filepath=str(f.b.out/"GIZA-03.blend"),compress=True)
+    if "--" in sys.argv:
+        for which in sys.argv[sys.argv.index("--")+1:]:
+            s=scenes[int(which.removesuffix("test"))-9]
+            if which.endswith("test"):
+                s.render.resolution_percentage=52
+                s.cycles.samples=6
+            s.render.filepath=str(f.b.out/("GIZA-"+which+".png"))
+            bpy.ops.render.render(write_still=True,scene=s.name)
