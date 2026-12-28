@@ -79,3 +79,11 @@ class ScaleTests(unittest.TestCase):
         self.raw["ante"]["s"]["grooves_e"][1][0] = 35
         with self.assertRaises(ValueError):
             scales.evaluate(self.raw)
+
+    def test_survey_families(self):
+        from giza.work import origin
+        for key,prior in (("P92-plateau","petrie-1883"),("S65-ante","smyth-1867")):
+            family,stamp = origin(key,None)
+            other,old_stamp = origin(prior,None)
+            self.assertEqual(family,other)
+            self.assertNotEqual(stamp,old_stamp)

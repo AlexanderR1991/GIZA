@@ -35,6 +35,8 @@ Die Achsen in §92 weichen um 5 Bogenminuten nach Westen von Nord ab. Ab Cheops 
 
 Die beiden Achsenketten schließen. Für die lange Strecke liefert die Wurzel aus 29 102² + 22 616² aber 36 856,612 Zoll. Wären beide Komponenten und die direkte Strecke auf den nächsten Zehntelzoll gerundet, könnten höchstens (√2 + 1) × 0,05 × 25,4 = 3,07 mm allein aus dieser Rundung folgen. Der Unterschied ist größer. Die Ursache bleibt offen. Der Test betrifft die gedruckten Zahlen einer Kampagne, nicht die absolute Messgenauigkeit. Das Modell folgt den Achsen.
 
+![Die drei Mittelpunkte in der Horizontalprojektion](mitten.jpg)
+
 ## Was an der Vorkammer zusammenpasst
 
 Als örtliche Skizze dient [Smyth, Band II, S. 92–99](https://watchtowerdocuments.org/wp-content/documents/1867_Life_and_Work_at_the_Great_Pyramid_02_Smyth_bw.pdf#page=149), Messungen von 1865. Die Werte stammen aus dem indexierten Text. Eine Prüfung am Druckbild bleibt offen. Die Vergleichsreihe folgt [Petrie, S. 75–79](https://pdfs.petrieproject.com/cu31924012038927.pdf#page=114) und der Zusammenfassung auf [S. 95](https://pdfs.petrieproject.com/cu31924012038927.pdf#page=134).
@@ -44,6 +46,8 @@ Als örtliche Skizze dient [Smyth, Band II, S. 92–99](https://watchtowerdocume
 - Das untere Feld des Granitblatts endet nach 27,5 Zoll. Smyth nennt 27,5 bis 28 Zoll. Die oberen Marken zeigen die anschließenden Randhöhen auf dieser Annahme. Die Bruchfläche bleibt offen. Die Dicke aus dem oberen Plan auf S. 96 ist im Osten um 0,3 und im Westen um 0,2 Zoll größer als der Textwert auf S. 99. Die Unterseite folgt dem Plan. Die verdeckten Enden fehlen.
 - Die drei Deckenfelder haben die Längen 41,5, 38,5 und etwa 36,5 Zoll. Ihre Summe von 116,5 Zoll bleibt erhalten. Petrie nennt 116,30 Zoll mittlere Länge und 116,08 Zoll zwischen den östlichen Bodenstationen. Sein mittleres Deckenniveau 1841,8 Zoll und die 1841,5 Zoll am Südende sind verschiedene Angaben.
 - Die schmalen Bänder stellen Laufmaße ab der Vorderkante der Großen Stufe dar. Lage quer zur Achse, Breite, Ebene und die Position der beiden eingezeichneten Gangquerschnitte sind schematisch. Der südliche Querschnitt verwendet die Untergrenze der berichteten Ganghöhe. Der Türdurchgang selbst bleibt offen.
+
+![Nuten und Granitblatt, vom Norden gesehen](vorkammer.jpg)
 
 ### B03 · Boden und Mauerbasis trennen
 
@@ -61,6 +65,8 @@ Petries östliche Laufmaße beginnen an der Galeriesüdwand. Für den Vergleich 
 
 Die Zuordnung der zweiten Marke zur Galeriewand ist eine Vergleichshypothese. Beschädigte Stufenkanten, seitlich verschiedene Messlinien und Rundung können die Differenzen beeinflussen. Die enge Übereinstimmung am Gangende belegt keine millimetergenaue Registrierung. B03 bleibt bis zur räumlichen Gegenprobe offen.
 
+![Drei Höhen und der Messvergleich](schwelle.jpg)
+
 ## Reproduzieren
 
 Im Projektordner mit Python ab 3.11 und Blender 4.3.2 ausführen. Die vorhandene Datei 06 kann als Ausgangspunkt dienen. Der GitHub-Lauf baut auch die älteren Szenen neu auf.
@@ -71,6 +77,7 @@ python -m giza.scales
 python -m unittest discover
 blender -b --disable-autoexec models/GIZA-06.blend --python-exit-code 1 -P blender/scales.py -- --preview
 blender -b --disable-autoexec build/GIZA-07.blend --python-exit-code 1 -P blender/check.py
+blender -b --disable-autoexec build/GIZA-07.blend --python-exit-code 1 -P blender/ride.py -- --plateau
 ```
 
 Offen bleiben insbesondere ein neues gemeinsames Nivellement, die Kontrolle der langen Distanz anhand der ursprünglichen Triangulation und Passpunkte mit individueller Unsicherheit in der Vorkammer. Freie Flächen stehen für fehlende Daten.

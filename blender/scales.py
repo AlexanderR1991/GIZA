@@ -1,6 +1,6 @@
 """GIZA 07. Append plateau, plan, antechamber and step to 06. No autorun."""
 from pathlib import Path
-from math import tau, cos, sin
+from math import tau
 import sys
 import bpy
 from mathutils import Vector
@@ -52,10 +52,8 @@ white = pigment("Kalk",(.94,.89,.76))
 soft = pigment("Schrift",(.39,.55,.59))
 gold = pigment("Lot",(1,.57,.21))
 aqua = pigment("Fuge",(.13,.84,.77))
-rose = pigment("Versatz",(1,.30,.15))
 grey = pigment("Silber",(.16,.29,.315))
 meshink = pigment("Raster",(.035,.076,.083))
-dark = pigment("Schatten",(.012,.030,.039))
 
 
 def surface(col,name,vertices,mat):
@@ -136,11 +134,11 @@ for x in range(-800,301,100):
             line(grid,"Kreuz O",[(x-4,y,-.6),(x+4,y,-.6)],grey,.43)
             line(grid,"Kreuz N",[(x,y-4,-.6),(x,y+4,-.6)],grey,.43)
 
-centre = Vector((-258,-338,46))
-cam = orbit(site,centre,(.82,.572,0),.37,1530)
+centre = Vector((-258,-338,52))
+cam = orbit(site,centre,(.82,.572,0),.285,1530)
 header(cam,"Die drei Pyramiden","25     /     GIZEH      +      IDEALFORMEN",
        "PETRIE    /    1883        +        HÖHENBEZUG NACH VYSE","26    /    GRUNDRISS")
-card(cam,"Die Spitze von Chephren liegt im Modell rund 7 m höher.",-.452,.156,.016,soft)
+card(cam,"Die Spitze von Chephren liegt im Modell rund 7 m höher als die von Cheops.",-.452,.163,.016,soft)
 card(cam,"100 m",.453,.202,.019,white,"RIGHT")
 card(cam,"RASTER",.453,.175,.012,gold,"RIGHT")
 palette = []
@@ -173,7 +171,7 @@ for i, row in enumerate(raw["plateau"]["forms"]):
     card(cam,row["name"],x+.033,-.166,.021,tone)
     vals = ("%.1f m   +   %.1f m   =   %.1f m"%(form["height_m"],c.z,peak.z)).replace(".",",")
     card(cam,vals,x,-.206,.015,white)
-card(cam,"Bauhöhe   +   Basis über Cheops   =   Spitzenlage",.453,.14,.0127,soft,"RIGHT")
+card(cam,"Bauhöhe   +   Basis über Cheops   =   Spitzenlage",.453,.157,.0127,soft,"RIGHT")
 
 # True north plan with actual centres, heights suppressed by projection only.
 pc = Vector((-255,-352,0))
@@ -182,7 +180,7 @@ cam = camera(plan,pc+1700*Z-340*X,X,Y,span)
 cam.data.clip_end = 3500
 header(cam,"Drei Mittelpunkte","26     /     DRAUFSICHT      +      NORDEN OBEN",
        "PETRIE    /    § 92      +      HORIZONTALSTRECKEN","27    /    VORKAMMER")
-card(cam,"Die dritte Strecke",-.453,.133,.021,gold)
+card(cam,"Die längste Strecke",-.453,.133,.021,gold)
 card(cam,"Zwischen Cheops und Mykerinos weicht",-.453,.098,.015)
 card(cam,"die gedruckte Distanz um 2,8 cm von",-.453,.075,.015)
 card(cam,"der Rechnung aus den Achsen ab.",-.453,.052,.015)
@@ -205,7 +203,7 @@ for i, v in enumerate(pos):
     start = x0+(.062,.059,.038)[i]
     pen(cam,[(start,y0),(start+.018,y0)],soft)
     card(cam,raw["plateau"]["forms"][i]["name"],start+.025,y0,.017)
-pen(cam,[(.432,.141),(.432,.188),(.428,.178)],gold,.0008)
+pen(cam,[(.432,.141),(.432,.188),(.428,.178),(.436,.178),(.432,.188)],gold,.0008)
 card(cam,"N",.432,.203,.016,gold,"CENTER")
 pen(cam,[(.32,-.191),(.32+200/span,-.191)],white,.0011)
 for n in (0,100,200):
@@ -284,7 +282,7 @@ for name,at,w,h in (("Nord",.60,*s["passage_n_wh"]),
     ob["Längsposition bekannt"] = False
 
 pivot = O-1.47*Y+1.79*Z
-cam = orbit(ante,pivot,(-.84,.54,0),.32,12.3,.102)
+cam = orbit(ante,pivot,(-.84,.54,0),.246,13.7,.135)
 header(cam,"Die Vorkammer","27     /     CHEOPS      +      BLICK ZUM GRANITBLATT",
        "SMYTH    /    1865        +        LAGE NACH PETRIE, X OFFEN","28    /    SCHWELLE")
 card(cam,"Acht Nuten",-.452,.115,.024)
@@ -295,8 +293,8 @@ for j,(title,mat) in enumerate((("Ostwand",aqua),("Westwand",white),("Granitblat
     y = -.041-.034*j
     pen(cam,[(-.452,y),(-.425,y)],mat,.0017)
     card(cam,title,-.412,y,.016)
-card(cam,"Die oberen Bruchkanten bleiben offen.",-.452,-.194,.013,soft)
-card(cam,"15 s    /    UMLAUF",.45,-.207,.013,soft,"RIGHT")
+card(cam,"Die oberen Bruchkanten bleiben offen.",-.452,-.186,.013,soft)
+card(cam,"15 s    /    UMLAUF",-.452,-.222,.0125,gold)
 
 # True scale, side view. Draw only the three points in the YZ plane.
 # From the east, +Y (north) points right. The long line segments are level references.

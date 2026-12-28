@@ -6,11 +6,16 @@ import bpy
 out = Path(__file__).resolve().parents[1]/"build"
 out.mkdir(exist_ok=True)
 orbit = "--orbit" in sys.argv
-version = "06" if orbit else "05"
-s = bpy.data.scenes["22 · Über der Königskammer" if orbit else "21 · Kamerafahrt im Gang"]
-assert s.frame_start == 1 and s.frame_end == (361 if orbit else 601) and s.render.fps == 24
+plateau = "--plateau" in sys.argv
+assert not (plateau and orbit)
+version = "07" if plateau else "06" if orbit else "05"
+s = bpy.data.scenes["25 · Das Plateau" if plateau else "22 · Über der Königskammer" if orbit else "21 · Kamerafahrt im Gang"]
+assert s.frame_start == 1 and s.frame_end == (361 if orbit or plateau else 601) and s.render.fps == 24
 assert not s["Freigabe 3D-Befund"] and not s.sequence_editor
 s.cycles.samples = 4
+if plateau:
+    # The last key duplicates frame 1. Exclude it for a seamless 15-second loop.
+    s.frame_end = 360
 s.render.resolution_percentage = 60
 s.render.image_settings.file_format = "FFMPEG"
 s.render.ffmpeg.format = "MPEG4"
