@@ -1,0 +1,26 @@
+# Private originals, receipts, proposals, exports and caches
+.local/
+.env*
+*.sqlite*
+*.db
+.venv/
+__pycache__/
+*.pyc
+build/
+*.mp4
+*.mov
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.pdf
+*.mkv
+*.webm
+*.las
+*.laz
+*.e57
+*.ply
+*.blend*
+*.usdc
+*.uasset
+.DS_Store
