@@ -1,5 +1,18 @@
 [
   {
+    "number": 3,
+    "date": "2026-12-30",
+    "language": "de",
+    "title": ["Wo fehlen zwei Zentimeter?", "Where did two centimetres go?"],
+    "summary": [
+      "In der Mitte der Südwand ist die Königskammer niedriger als an beiden Enden. Vergleiche Smyths Raumhöhen mit Petries Bodenprofil und prüfe, welche Abweichung bleibt.",
+      "The King’s Chamber is lower near the middle of the south wall than at either end. Compare Smyth’s heights with Petrie’s floor profile and see how much remains unexplained."
+    ],
+    "topics": [["Königskammer","King’s Chamber"],["Vermessung","Surveying"]],
+    "keywords": ["Cheops","Khufu","Piazzi Smyth","Petrie","Tafel XIII","Plate XIII","Deckenbalken","ceiling","floor","Nordwand","north wall","Höhenprofil"],
+    "cover": "kammer"
+  },
+  {
     "number": 2,
     "date": "2026-12-30",
     "language": "de",
