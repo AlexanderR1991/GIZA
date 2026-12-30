@@ -42,7 +42,9 @@ for (const en of [false,true]) {
   assert.ok(page.includes('src="reports.js"') && page.includes('src="giza-map.js"'))
   assert.ok(page.indexOf('id="atlas"') < page.indexOf('id="berichte"'))
   assert.ok(ids.includes('report-list') && ids.includes('map'))
-  assert.doesNotMatch(page.split('id="tools"')[1].split('class="stage"')[0],/<a\s/i)
+  const tools=page.split('id="tools"')[1].split('class="stage"')[0]
+  assert.equal(tools.match(/<a\s/gi)?.length,1)
+  assert.ok(tools.includes('<a class="vera-project" href="https://alexanderr1991.github.io/Vera/'+(en?'en':'de')+'/"'))
   assert.ok(legacy.includes('href="'+archiveURL(en)+'"'))
   assert.ok(legacy.includes('location.search') && legacy.includes('location.hash'))
 }

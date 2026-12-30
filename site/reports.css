@@ -37,24 +37,7 @@
 #berichte #report-empty p{color:var(--muted);margin-top:10px}
 #berichte .note,footer{color:var(--muted);font-size:14px;padding:22px 0}
 footer{border-top:1px solid var(--line);flex-wrap:wrap;gap:18px}
-.signature,.signature>span{display:flex;align-items:center;gap:10px}
-.signature{margin-right:auto}
-.signature>span{font-size:15px;letter-spacing:.24em;font-weight:600;color:var(--ink)}
-.signature>span svg{color:var(--gold)}
-.vera-project{display:inline-flex;align-items:center;gap:8px;min-height:40px;white-space:nowrap;color:#c0c5cd;font-size:13px;letter-spacing:.025em}
-.vera-project::before{content:"";width:clamp(16px,1.7vw,28px);height:1px;background:linear-gradient(90deg,transparent,#ffc59780)}
-.vera-project i{font:italic 20px/1 Georgia,"Times New Roman",serif;color:var(--gold);letter-spacing:0}
-.vera-project svg{width:20px;height:20px;color:#f4f3ef;stroke:none}
-.vera-project:is(:hover,:focus-visible){color:#fff}
-.vera-project:is(:hover,:focus-visible) i{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
-@media(prefers-reduced-motion:no-preference){
-  .vera-project svg{transition:transform .45s ease}
-  .vera-project:is(:hover,:focus-visible) svg{transform:rotate(90deg)}
-}
-@media(max-width:500px){
-  .signature{flex-basis:100%}
-  footer>a{display:flex;align-items:center;min-height:40px}
-}
+footer>a{display:flex;align-items:center;min-height:40px}
 @media(max-width:1050px){
   .archive-head{align-items:flex-start;flex-direction:column;gap:18px}
   #berichte form{width:100%}
