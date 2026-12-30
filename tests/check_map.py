@@ -60,7 +60,7 @@ def check_reports(page, en, width):
     get("#report-clear").click()
     expect(get("#report-count")).to_have_text(f"{total} reports" if en else f"{total} Berichte")
     expect(get("#report-list li")).to_have_count(len(numbers))
-    for n in ("02", "01"):
+    for n in ("03", "02", "01"):
         row = get("#folge-"+n)
         assert row.locator("img").evaluate("async img=>{img.loading='eager';await img.decode();return img.naturalWidth>0}")
         with page.expect_download() as downloaded:
@@ -69,7 +69,31 @@ def check_reports(page, en, width):
         row.locator("h3 a").click()
         expect(get("h1")).to_have_text(next(r["title"][0] for r in reports if r["number"] == int(n)))
         assert page.evaluate("document.documentElement.scrollWidth") <= width
-        if n == "02":
+        if n == "03":
+            expect(get("#difference")).to_have_text("21,59 mm")
+            get("#north").click()
+            expect(get("#difference")).to_have_text("7,62 mm")
+            get("#station").fill("31.25")
+            expect(get("#difference")).to_have_text("0,00 mm")
+            get("#reset").click()
+            get("#south").click()
+            expect(get("#difference")).to_have_text("21,59 mm")
+            expect(get("#east")).to_have_text("+19,7 mm")
+            get("#flat").click()
+            expect(get("#mid")).to_have_text("+5,5 mm")
+            get("#extend").click()
+            expect(get("#mid")).to_have_text("−19,8 mm")
+            expect(get("#east")).to_have_text("+22,0 mm")
+            get("#offset").click()
+            expect(get("#mid")).to_have_text("−10,1 mm")
+            expect(get("#east")).to_have_text("+22,0 mm")
+            get("#center").click()
+            expect(get("#mid")).to_have_text("−19,8 mm")
+            with page.expect_download() as exported:
+                get("#download").click()
+            result = json.loads(exported.value.path().read_bytes())
+            assert abs(result["line_minus_mid_mm"]["south"] - 21.59) < 1e-8
+        elif n == "02":
             expect(get("#winner")).to_contain_text("liegt um")
             get("#oldSky").click()
             expect(get("#oldSky")).to_have_attribute("aria-pressed", "true")

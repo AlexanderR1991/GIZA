@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180">
+  <title>Die drei Höhen der Königskammer</title>
+  <defs>
+    <radialGradient id="light" cx=".55" cy=".35" r=".72"><stop stop-color="#234552"/><stop offset="1" stop-color="#08161e"/></radialGradient>
+    <pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M15 0H0V15" stroke="#688799" fill="none" opacity=".23"/></pattern>
+    <g id="beam" stroke="#edc891" stroke-width=".8" stroke-linejoin="round">
+      <path d="M0 0L60 -32L80 -29L20 3Z" fill="#795f47"/>
+      <path d="M20 3L80 -29V-18L20 14Z" fill="#302b28"/>
+      <path d="M0 0L20 3V14L0 11Z" fill="#514132"/>
+    </g>
+  </defs>
+  <path fill="url(#light)" d="M0 0H300V180H0Z"/><path fill="url(#grid)" d="M0 0H300V180H0Z"/>
+  <g stroke="#78b8c2" stroke-linejoin="round">
+    <path d="M24 128L84 96L280 123L220 155Z" fill="#1e3b46"/>
+    <path d="M24 128V136L220 163L280 131V123L220 155Z" fill="#0c1a21"/>
+    <path d="M24 128V58M84 96V27M220 155V85M280 123V54" stroke-dasharray="3 4"/>
+  </g>
+  <use href="#beam" x="24" y="46"/><use href="#beam" x="46" y="49"/><use href="#beam" x="68" y="52"/>
+  <use href="#beam" x="90" y="55"/><use href="#beam" x="112" y="58"/><use href="#beam" x="134" y="61"/>
+  <use href="#beam" x="156" y="64"/><use href="#beam" x="178" y="67"/><use href="#beam" x="200" y="70"/>
+  <path d="M24 57V128L220 155V84M122 70.5V141.5" stroke="#7ae7d5" stroke-width="1.8" fill="none"/>
+  <g fill="#89f8e6"><circle cx="24" cy="128" r="3.5"/><circle cx="122" cy="141.5" r="3.5"/><circle cx="220" cy="155" r="3.5"/></g>
+</svg>

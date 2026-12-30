@@ -54,3 +54,33 @@ assert.ok(matchesReport(two,'Hipparcos taurus'))
 assert.ok(matchesReport(two,'#02') && !matchesReport(one,'02'))
 assert.ok(!matchesReport(one,'Issue 2') && !matchesReport(two,'notfound'))
 console.log(entries.length,'reports, files, topics and bilingual search OK')
+
+// Re-run the offline report directly. Keep the plate readings independent of Smyth.
+const three=entries.find(r=>r.number===3)
+assert.ok(matchesReport(three,"Königskammer Vermessung"))
+assert.ok(matchesReport(three,"south wall ceiling"))
+const report=read(reportFile(three))
+const input=JSON.parse(report.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)[1])
+const math=report.match(/<script id="math">([\s\S]*?)<\/script>/)[1]
+const {study}=await import('data:text/javascript;charset=utf-8,'+encodeURIComponent(math+'\nexport {study}'))
+const model=study(input)
+const close=(v,w)=>assert.ok(Math.abs(v-w)<1e-7,`${v} differs from ${w}`)
+close(model.deviation('south',.5),21.59)
+close(model.deviation('north',.5),7.62)
+close(model.deviation('north',.3125),0)
+for(const pos of [0,.5,1]) assert.ok(model.deviation('south',pos)>=10.16-1e-8)
+close(model.rise('north'),110*412.59*25.4/(1087*50))
+close(model.rise('south'),58.5*412.53*25.4/(1117*50))
+close(model.change(1,'flat'),model.rise('south'))
+for(const mode of ['flat','level','extend']){
+  close(model.change(0,mode),0)
+  for(const t of model.positions) assert.ok(Number.isFinite(model.change(t,mode)))
+}
+close(model.change(1,'level'),19.70368975)
+close(model.change(.5,'extend'),-19.84514572)
+close(model.change(.58,'extend'),-10.05970429)
+close(model.change(1,'extend'),21.96268608)
+const shifted=structuredClone(input)
+shifted.smyth_in_W_mid_E.south[1]+=1
+for(const t of [0,.5,.58,1]) close(study(shifted).change(t,'extend'),model.change(t,'extend'))
+console.log('King’s Chamber · height interpolation, plate scale and floor controls OK')
