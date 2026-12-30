@@ -187,3 +187,7 @@ dialog::backdrop{background:#02090cb3;backdrop-filter:blur(4px)}
 @media(min-width:440px) and (max-width:570px){.reports span{display:inline}.reports{width:auto}}
 @media(max-width:405px){header{gap:7px;padding-inline:8px}h1{font-size:18px}.reports{width:32px}.brand svg{width:26px}}
 @media(max-width:355px){header{gap:5px;padding-inline:5px}.brand svg{width:21px}h1{font-size:16px}}
+
+#iris{margin:12px 0;color:var(--muted);font:13px/1.5 system-ui,sans-serif}
+#iris summary{cursor:pointer;color:var(--aqua);padding:7px 0;letter-spacing:.015em}
+#iris summary:hover{color:var(--ink)}
