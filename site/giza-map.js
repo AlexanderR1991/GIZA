@@ -89,7 +89,10 @@ function init({places,sources}) {
       panel.scrollTop=row.getBoundingClientRect().top-panel.getBoundingClientRect().top-10
     }
   }
+  let closeIris
   function render() {
+    closeIris?.()
+    closeIris=undefined
     for(const tab of $('tabs').children) tab.setAttribute('aria-pressed',String(tab.id===mode))
     $('language').hash=active.id
     map.survey(mode==='measure'?pair:null)
@@ -108,6 +111,7 @@ function init({places,sources}) {
       <div class="stepper">${arrow(-1,t('Voriger Ort','Previous place'))}${arrow(1,t('Nächster Ort','Next place'))}</div></div>
       <h2 id="place-name" aria-live="polite">${name(p)}</h2>
       <div class="coord">≈ ${num(p.lat,4)}° N · ${num(p.lon,4)}° ${t('O','E')}</div>
+      ${p.id==='khufu'?'<details id="iris"><summary>'+t('IRIS · Heute über Gizeh','IRIS · Giza today')+'</summary><div></div></details>':''}
       <div id="math"></div>
       <p class="desc">${esc(lang(p.intro))}</p>
       ${ref(p.source)}
@@ -119,6 +123,30 @@ function init({places,sources}) {
       <div class="sub">${t('Weiter erkunden','Explore more')}</div>${at(p).map(book).join('')}
       <div id="notebook"></div>`
     renderMath($('math'),p.id,en)
+    // Keep external reads opt-in. The local gazetteer remains authoritative.
+    const iris=$('iris')
+    if(iris)iris.ontoggle=async()=>{
+      const box=iris.querySelector('div')
+      closeIris?.()
+      closeIris=undefined
+      box.replaceChildren()
+      if(!iris.open||!iris.isConnected)return
+      const host=document.createElement('div')
+      host.textContent=t('Öffentliche Quellen werden geladen …','Loading public sources …')
+      box.append(host)
+      try{
+        const {mount}=await import('https://alexanderr1991.github.io/alexander-radke/exchange/panel.mjs')
+        if(!host.isConnected||!iris.open)return
+        host.replaceChildren()
+        closeIris=mount(host,{id:p.id,lat:p.lat,lon:p.lon},en)
+      }catch{
+        const link=document.createElement('a')
+        link.href='https://alexanderr1991.github.io/alexander-radke/#iris-giza'
+        link.className='book'
+        link.textContent=t('Abruf fehlgeschlagen · Im Projektnetz öffnen ↗','Unavailable · Open project network ↗')
+        host.replaceWith(link)
+      }
+    }
     $('browse').onclick=()=>search()
     $('from').onclick=()=>{mode='measure';pair=[p];render()}
     notes(p)

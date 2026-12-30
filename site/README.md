@@ -28,3 +28,9 @@ Vom Projektstamm aus mit `python3 -m http.server 8000 --directory site` starten.
 ## English
 
 Add a public citation to `sources` and a bilingual fact to the matching place in `places`. Keep IDs stable and use reciprocal links. Separate evidence, calculations and hypotheses. Explain assumptions, limits and possible counterexamples. Share only public material. Drafts remain in your browser until you export and submit them yourself. The survey and 3D registration process remains independent.
+
+## IRIS am Kartenpunkt Cheops
+
+„IRIS · Heute über Gizeh“ lädt erst beim Öffnen das [gemeinsame Modul](https://github.com/AlexanderR1991/alexander-radke/tree/main/exchange). Die Karte übergibt die öffentlichen Koordinaten von `khufu`. Der Browser berechnet den heutigen Sonnenstand und vergleicht den Ort mit Wettermodell, Erdbebenkatalog, Meldungen und zwei NASA-Bilddaten. Die Daten lassen sich mit Herkunft und Zeit als JSON sichern. Eine Störung einzelner Quellen lässt die übrigen Funktionen der Karte unberührt. Es werden keine Ortsentwürfe übertragen, keine Funde eingetragen und keine Modellmaße geändert.
+
+The optional “IRIS · Giza today” panel uses the public Khufu position only. The observations describe present-day conditions. They do not update the historical record or provide a structural assessment.
