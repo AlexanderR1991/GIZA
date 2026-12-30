@@ -17,6 +17,9 @@ def check_reports(page, en, width):
     numbers = sorted(r["number"] for r in reports)
     archive = "reports.html" if en else "berichte.html"
     expect(get("#tools a")).to_have_count(0)
+    project = page.get_by_role("link", name="a Vera Project", exact=True)
+    expect(project).to_be_visible()
+    expect(project).to_have_attribute("href", f"https://alexanderr1991.github.io/Vera/{'en' if en else 'de'}/")
     expect(get("#report-list li")).to_have_count(len(numbers))
     assert get("#berichte").bounding_box()["y"] >= get("#map").bounding_box()["height"]
     get("#expand").click()
