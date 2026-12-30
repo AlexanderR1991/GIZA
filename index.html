@@ -9,18 +9,27 @@
 <meta property="og:image" content="https://alexanderr1991.github.io/GIZA/media/giza-pleiades.jpg">
 <link rel="alternate" hreflang="en" href="en.html">
 <link rel="icon" href="media/giza.svg">
-<link rel="stylesheet" href="giza-map.css">
+<link rel="stylesheet" href="giza-map.css?v=vera2">
 <link rel="stylesheet" href="giza-math.css">
 <link rel="preload" as="image" href="media/giza-pleiades.jpg">
 <script type="module" src="giza-map.js"></script>
-<link rel="stylesheet" href="reports.css?v=vera1">
+<link rel="stylesheet" href="reports.css?v=vera2">
 <script type="module" src="reports.js"></script>
 </head>
 <body>
 <main>
 <section id="atlas" aria-label="Gizeh erkunden">
   <div id="tools" role="group" aria-label="Kartenwerkzeuge">
-    <h1><svg width="37" height="37" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M2 32 21 5 40 32Z M21 5 27 32 M21 5V36 M5 36H37"/><circle cx="21" cy="5" r="2" fill="currentColor"/></svg><span>GIZA</span><span class="sr"> · Gizeh erkunden</span></h1>
+    <div class="signature">
+      <h1><svg width="37" height="37" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M2 32 21 5 40 32Z M21 5 27 32 M21 5V36 M5 36H37"/><circle cx="21" cy="5" r="2" fill="currentColor"/></svg><span>GIZA</span><span class="sr"> · Gizeh erkunden</span></h1>
+      <a class="vera-project" href="https://alexanderr1991.github.io/Vera/de/" hreflang="de" lang="en" aria-label="a Vera Project">
+        <svg width="20" height="20" viewBox="-12 -12 24 24" fill="none" aria-hidden="true">
+          <circle r="10" stroke="currentColor" stroke-width="1.25" pathLength="360" stroke-dasharray="326 34" transform="rotate(-28)"/>
+          <circle cx="7.07" cy="-7.07" r="1.9" fill="#ff9974"/>
+        </svg>
+        <span><span>a </span><i>Vera</i><span> Project</span></span>
+      </a>
+    </div>
     <div class="scope">
       <button id="plateau" aria-pressed="true">Plateau</button>
       <button id="egypt" aria-pressed="false">Ägypten</button>
@@ -92,16 +101,6 @@
 </section>
 </main>
 <footer>
-  <div class="signature">
-    <span><svg width="29" height="29" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M2 32 21 5 40 32Z M21 5 27 32 M21 5V36 M5 36H37"/><circle cx="21" cy="5" r="2" fill="currentColor"/></svg>GIZA</span>
-    <a class="vera-project" href="https://alexanderr1991.github.io/Vera/de/" hreflang="de" lang="en" aria-label="a Vera Project">
-      <svg width="20" height="20" viewBox="-12 -12 24 24" fill="none" aria-hidden="true">
-        <circle r="10" stroke="currentColor" stroke-width="1.25" pathLength="360" stroke-dasharray="326 34" transform="rotate(-28)"/>
-        <circle cx="7.07" cy="-7.07" r="1.9" fill="#ff9974"/>
-      </svg>
-      <span><span>a </span><i>Vera</i><span> Project</span></span>
-    </a>
-  </div>
   <a href="#atlas">↑ Zur Karte</a>
   <a id="language" hreflang="en" href="en.html">English</a>
 </footer>
