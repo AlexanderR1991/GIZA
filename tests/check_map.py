@@ -16,7 +16,9 @@ def check_reports(page, en, width):
     reports = json.loads(Path("site/berichte.json").read_text())
     numbers = sorted(r["number"] for r in reports)
     archive = "reports.html" if en else "berichte.html"
-    expect(get("#tools a")).to_have_count(0)
+    expect(get("#tools a")).to_have_count(1)
+    expect(get("#tools h1 + a.vera-project")).to_be_visible()
+    expect(get("#tools h1 span:not(.sr)")).to_be_visible()
     project = page.get_by_role("link", name="a Vera Project", exact=True)
     expect(project).to_be_visible()
     expect(project).to_have_attribute("href", f"https://alexanderr1991.github.io/Vera/{'en' if en else 'de'}/")
