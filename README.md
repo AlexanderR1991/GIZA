@@ -1,91 +1,22 @@
-# GIZA · Gizeh erkunden
+# GIZA · Zur Karte beitragen
 
-[**Interaktive Karte**](https://alexanderr1991.github.io/GIZA/) · [English](https://alexanderr1991.github.io/GIZA/en.html) · [3D-Plateau](https://alexanderr1991.github.io/GIZA/plateau.html) · [Studien](research/README.md) · [Wissen ergänzen](site/README.md)
+[Deutsch](https://alexanderr1991.github.io/GIZA/) · [English](https://alexanderr1991.github.io/GIZA/en.html) · [Ortsregister](giza-knowledge.json) · [Studien](../research/README.md) · [Bildnachweise](CREDITS.md)
 
-Wähle einen Ort auf dem Satellitenbild oder folge dem Nil vom Delta bis nach Assuan. Vergleiche Grundseiten, Neigungen und Volumina. Ein Klick auf **Messen** zeigt, wie weit zwei Orte voneinander entfernt sind und in welcher Richtung der zweite liegt. Die Karte trennt historische Messberichte, abgeleitete Rechnungen und offene Hypothesen.
+Die Karte lädt das Ortsregister direkt. Die Sammlung, der Suchindex, die Marker und die Zähler ändern sich mit dem Register. Auf der Karte führt „Wissen ergänzen“ zu einem lokalen Entwurf pro Ort und Browser. Die JSON-Datei kann für eine Prüfung exportiert werden. Ein Entwurf ist kein freigegebener Fund. Bitte nur veröffentlichungsfähige Quellen, keine persönlichen Daten oder sensiblen Fundorte in öffentliche Beiträge übernehmen.
 
-GIZA ist ein eigenständiges Projekt von [Vera](https://alexanderr1991.github.io/Vera/de/). Hier liegen die Ägyptenstudien, die interaktive Karte und die Bauwelt. [VENUS](https://alexanderr1991.github.io/VENUS/) führt den Radarvergleich und die planetare Suche weiter. Die Projekte sind in beiden Richtungen verlinkt.
+## Eintrag prüfen
 
-## Vom Plateau zur Schwelle der Königskammer
+1. Im Objekt `sources` einen stabilen Schlüssel mit `name` und einer öffentlich prüfbaren HTTPS-Adresse `url` ergänzen. Autor, Abschnitt oder Messreihe nennen. Originalquelle und eigene Rechnung unterscheiden.
+2. In `places` die bestehende Ortskennung verwenden oder eine neue Kennung aus Kleinbuchstaben, Zahlen und Bindestrichen anlegen. Alte Kennungen bleiben für Lesezeichen wie [#menkaure](https://alexanderr1991.github.io/GIZA/#menkaure) stabil. `lat` und `lon` sind ungefähre Dezimalgrade. Namen und Einleitung als `name` und `intro` jeweils in der Reihenfolge Deutsch, Englisch angeben. `source` verweist auf den Schlüssel der Quelle.
+3. In `facts` die Felder `kind`, `title`, `text` und `source` angeben. Titel und Text stehen wieder in beiden Sprachen. `record` bezeichnet einen belegten Befund, `math` eine Rechnung mit Eingangsgrößen und Einheiten, `idea` eine offene Hypothese mit Gegenprobe. Abweichungen und negative Ergebnisse erhalten. In `related` wechselseitige Verweise zwischen Orten eintragen.
+4. Über einen Pull Request prüfen. Die bestehende Freigabe für den digitalen Zwilling ändert sich durch die Karte nicht. Für neue 3D-Messpunkte gilt weiterhin das [Arbeitsprotokoll](../AGENTS.md).
 
-**Warum reicht die Spitze der kleineren Chephren-Pyramide höher als die von Cheops?** In der Rekonstruktion steht sie auf gut zehn Metern höherem Grund. Das reicht für rund sieben Meter Vorsprung.
+## Methodik und Betrieb
 
-[**GIZA-07.blend herunterladen**](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/models/GIZA-07.blend) · [Rundflug ansehen · 15 s](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/docs/GIZA-07.mp4) · [Quellen und Bauanleitung](docs/massstaebe.md)
+Die Ortsangaben dienen der Orientierung. Für die drei Hauptpyramiden gelten die lokalen Achsen in [GIZA 07](../data/scales.v1.json). Das Bild ist auf die Basismitte von Cheops bei Pixel (1116, 336) mit etwa 1,01 Pixel pro Meter gelegt. Freie Klicks sind keine geodätischen Messungen. Die Übersicht verwendet eine vereinfachte abstandstreue Zylinderprojektion mit Bezugsbreite 28° und heutigen Flussläufen. Für regionale Strecken wird die Großkreisdistanz mit 6371 km Erdradius berechnet. Die angezeigte Gerade ist eine Orientierungshilfe.
 
-[![Die drei Hauptpyramiden mit getrennten Basishöhen und ursprünglichen Idealformen](docs/plateau07.jpg)](docs/massstaebe.md)
+Vom Projektstamm aus mit `python3 -m http.server 8000 --directory site` starten. `python3 -m unittest discover`, `node tests/test_giza_math.mjs`, `node tests/test_giza_scale.mjs` und `node tests/test_map.mjs` prüfen die Grundlagen. Für die Browserprüfung mit installiertem Playwright und Chromium `python3 tests/check_map.py` ausführen. Die Website veröffentlicht ausschließlich den geprüften Ordner `site/` im Zweig `gh-pages`. Der Datenstand in `main` ist die Quelle für die nächste Veröffentlichung.
 
-Die Datei öffnet sich in Blender 4.3.2 mit **Szene 25**. Die Leertaste startet den Umlauf. In **26** siehst du die drei Grundrisse von oben. **27** führt zwischen die Große Galerie und die Königskammer. **28** zeigt, an welchen Bodenfugen die Messungen von Smyth und Petrie voneinander abweichen. In **15** steht die Vorkammer zusammen mit den anderen Studien in der Pyramide.
+## English
 
-[![Die Granitverkleidung der Vorkammer mit acht Nutflächen und drei Deckenfeldern](docs/vorkammer.jpg)](docs/massstaebe.md)
-
-**Was wir offenlassen.** Die drei Pyramiden zeigen angenäherte ursprüngliche Formen. Das Gelände fehlt. Bei der Vorkammer ist die seitliche Lage angenommen. Ausgebrochene Rippen und verdeckte Rückseiten bleiben offen. Die beiden historischen Messreihen ergeben übereinstimmend eine Stufenhöhe von rund zwei Zentimetern. Das ist keine heutige Bestandsaufnahme.
-
-## Über der Königskammer
-
-**Was liegt über der Königskammer?** Fünf niedrige Räume, ein Giebeldach und eine Fuge, in der ein Laserscanner noch 4,18 Meter hinter der Ostwand Punkte erfasst hat. In GIZA 06 kannst du den Aufbau drehen und die einzelnen Steinflächen auswählen.
-
-[**GIZA-06.blend herunterladen**](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/models/GIZA-06.blend) · [Drehung ansehen · 15 s](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/docs/GIZA-06.mp4) · [Messbuch und Bauanleitung](docs/oben.md) · [Gesamtes Bauwerk](docs/bauwerk.md)
-
-[![Die fünf Kammern mit den bisher zugeordneten Steinflächen in der Bauwelt](docs/oben.jpg)](docs/oben.md)
-
-Die Archivdatei 06 öffnet sich in **Szene 22**. Die **Leertaste** startet die Drehung. **23** vergleicht die Abschrägungen zweier Granitblöcke. **24** zeigt zehn Felder an der Ostwand der Campbell-Kammer. Die exakten Steinlagen im Gebäude, verborgene Rückseiten und das Ende der Fuge sind offen. Die Körnung und die Farben dienen der Orientierung.
-
-[![Die untere Nordecke von Stein 48-C5 an der Ostwand der Campbell-Kammer](docs/campbell.jpg)](docs/oben.md)
-
-## Hinunter zum Eingang
-
-**Warum liegen zwei Fugen mitten im Gang so schräg?** In GIZA 05 kannst du vom Nordeingang aus 25 Meter in die Pyramide fahren. Unterwegs begegnen dir 82 historische Messmarken aus zwei Vermessungen. An der letzten Bodenfuge liegt das östliche Ende fast 40 Zentimeter näher am Eingang als das westliche.
-
-[**Kamerafahrt ansehen · 25 s**](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/docs/GIZA-05.mp4) · [GIZA-05.blend · Archiv](https://raw.githubusercontent.com/AlexanderR1991/GIZA/main/models/GIZA-05.blend) · [Maße und Quellen](docs/gang.md) · [Gesamtes Bauwerk](docs/bauwerk.md) · [Vera](https://alexanderr1991.github.io/Vera/de/open-source-forschung/archaeologie/#giza) · [English exhibit](https://alexanderr1991.github.io/Vera/en/open-source-forschung/archaeologie/#giza)
-
-[![Messmarken am absteigenden Gang und Anschluss des aufsteigenden Gangs](docs/gang.jpg)](docs/gang.md)
-
-In Blender 4.3.2 oben rechts die Szene wählen. **19** zeigt den Gang, **20** die schrägen Fugen. In **21** mit der **Leertaste** die Fahrt starten. **15** führt zurück zur ganzen Pyramide. Die Lage der Marken im Bauwerk ist angenähert. Alle Quellen und Rechenschritte liegen auch in der Datei.
-
-[![Die beiden Enden von Fuge 21 sind entlang der Schräge um 39,9 Zentimeter versetzt](docs/fuge.jpg)](docs/gang.md)
-
-**Wie genau passen die Messungen zusammen?** Nach dem Abgleich an den ersten acht Westfugen liegen alle zwölf übrigen Vergleichspunkte bei Petrie weiter südlich. Der Abstand zweier benachbarter Fugen kann trotzdem fast identisch sein. [Die Gegenprobe in einer Grafik](docs/westfugen.md)
-
-## Die gemeinsame Bauwelt
-
-In der Gesamtansicht stehen die Königskammer, der Nordgiebel, Teile des Nordkorridors, die Gangstudie und die Spuren am Fuß der Pyramide. Jeder Meter im Modell entspricht einem Meter am Bauwerk. Die Genauigkeit der Lage ist je nach Quelle unterschiedlich.
-
-[![Das Bauwerk mit beschrifteter Königskammer, Südseite, Nordkorridor und absteigendem Gang](docs/bauwerk.jpg)](docs/bauwerk.md)
-
-## Eine Szene, fünf Blickwinkel
-
-In **Szene 15** mit **← und →** zwischen den fünf Bildern wechseln. Ziffernblock 0 verlässt die Kamera. Im Outliner zum Beispiel „W · Front NW9“ auswählen und mit Ziffernblock Punkt zentrieren. F12 rendert die Ansicht.
-
-| Bild | Was sich erkunden lässt | Wie sicher ist die Lage? |
-| --- | --- | --- |
-| 1 · Gesamt | [Idealform, 13 Stationen und Gangachsen](docs/blender.md) | Historische Bezugspunkte. Die Linien verbinden Messstellen. |
-| 2 · Kammer | [42 Wandflächen und neun Deckenfelder](docs/steine.md) | Die Grundrisse aus zwei Epochen liegen auf derselben Mitte. |
-| 3 · Nordgiebel | [Vier Blöcke, drei Ausschnitte und das Echo H1](docs/gegenprobe.md) | Lokal abgelesene Konturen. Lage im Bauwerk angenähert. |
-| 4 · Korridor | [Acht offene Dachfelder und sechs Gegenproben](docs/dach.md) | Modellversuch. Die Zeichnung liegt im Querschnitt 2,0 bis 6,1 cm höher. |
-| 5 · Südseite | [13 obere Kantenpunkte und ihre abgeleiteten Fußpunkte](docs/baselines.md) | Lage im Plateaunetz. Keine gemessene Höhe der Fußpunkte. |
-
-**Die Leerstellen sind bewusst gesetzt.** Die Idealform zeigt, wie groß die Pyramide ursprünglich war. Freier Raum in der Darstellung belegt keinen Hohlraum. Noch ist kein einzelner Stein vollständig von allen Seiten vermessen. Die nächsten [Aufträge](data/tasks.json) prüfen die Fugen im Druckbild und in heutigen Aufnahmen. Gemeinsame Vermessungspunkte zwischen Nordgiebel und Plateau und die Höhenlage der Dachfelder sind weiterhin offen.
-
-Die Szenen 01–14 enthalten die [früheren Einzelstudien](docs/fruehe-studien.md). 16 und 17 vertiefen den Dachversuch. Der [Globus in 18](docs/globus.md) dient separat der Orientierung. Langfristig soll GIZA vom Nildelta bis zur einzelnen Fuge führen.
-
-[Eigene Vermessung an Prüfpunkten testen](docs/passpunkte.md) · [Vorstudie zu den Profilen und dem Plateau](docs/anschluesse.md) · [Ausgangsstand 04](docs/stand.md)
-
-## Selbst prüfen und weiterforschen
-
-Mit Python ab 3.11 im Projektordner ausführen. Für die Berechnungen genügen die Standardbibliothek und das ausgecheckte Repo.
-
-```sh
-python -m giza check
-python -m giza.tiecheck --demo
-python -m giza.scales
-python -m giza.upper
-python -m giza.passage
-python -m giza.world
-python -m giza.corridor
-python -m giza orchestrate
-python -m unittest discover
-```
-
-[Neubau in GitHub starten](https://github.com/AlexanderR1991/GIZA/actions/workflows/model.yml) · [Arbeitsprotokoll](AGENTS.md) · [Forschungsplan](docs/architektur.md) · [Quellen](docs/quellen.md) · [Agenten koordinieren](docs/orchestrierung.md) · [Medien erfassen](docs/medien.md) · [Bildmessung](docs/profil.md) · [Vera-Messbericht](exchange/roof.v1.json)
-
-Ein benachbarter Vera-Checkout lässt sich mit `python -m giza sync ../Vera` lesend prüfen. Rohaufnahmen bleiben lokal. Eine Projektlizenz wurde noch nicht festgelegt. Für Fremdmaterial gelten die jeweiligen Bedingungen.
+Add a public citation to `sources` and a bilingual fact to the matching place in `places`. Keep IDs stable and use reciprocal links. Separate evidence, calculations and hypotheses. Explain assumptions, limits and possible counterexamples. Share only public material. Drafts remain in your browser until you export and submit them yourself. The survey and 3D registration process remains independent.
