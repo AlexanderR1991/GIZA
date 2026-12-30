@@ -72,8 +72,8 @@ function showArchive(entries) {
     $('list').replaceChildren(...found.map(r=>rows.get(r.number)))
     $('empty').hidden = found.length>0
     const filtered = query.value.trim() || topic.value
-    $('count').textContent = (filtered ? found.length+t(' von ',' of ') : '')+
-      entries.length+' '+(entries.length===1 ? t('Bericht','report') : t('Berichte','reports'))
+    const noun = entries.length===1 ? t('Bericht','report') : t(filtered ? 'Berichten' : 'Berichte','reports')
+    $('count').textContent = (filtered ? found.length+t(' von ',' of ') : '')+entries.length+' '+noun
     $('clear').hidden = !filtered && order.value==='desc'
     const state = new URLSearchParams()
     if (query.value.trim()) state.set('q',query.value.trim())

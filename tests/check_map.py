@@ -32,6 +32,8 @@ def check_reports(page, en, width):
     expect(get("#list li").first).to_have_id(f"folge-{numbers[0]:02d}")
     get("#query").fill("02")
     expect(get("#list li")).to_have_count(1)
+    total = len(numbers)
+    expect(get("#count")).to_have_text(f"1 of {total} reports" if en else f"1 von {total} Berichten")
     get("#topic").select_option("Vermessung")
     expect(get("#empty")).to_be_visible()
     get("#topic").select_option("Nordfront")
@@ -40,6 +42,7 @@ def check_reports(page, en, width):
     expect(get("#query")).to_have_value("02")
     expect(get("#topic")).to_have_value("Nordfront")
     get("#clear").click()
+    expect(get("#count")).to_have_text(f"{total} reports" if en else f"{total} Berichte")
     expect(get("#list li")).to_have_count(len(numbers))
     for n in ("02", "01"):
         row = get("#folge-"+n)
