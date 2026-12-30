@@ -20,7 +20,8 @@ export function mapView(places,en,clicked,chooseCluster) {
   function home() {
     base=egypt ? Math.min(w/550,h/(h<500?1270:1120)) : Math.min(w/(w<600?1550:1480),h/(h<500?1290:1240))
     s=base
-    cx=egypt?30:18
+    // Keep Heit el-Ghurab clear of the zoom controls on narrow screens.
+    cx=egypt?30:clamp(614-(w/2-(w<600?60:82))/s,18,125)
     cy=egypt?(h<500?-34:10):365
     refresh()
   }
@@ -175,7 +176,7 @@ export function mapView(places,en,clicked,chooseCluster) {
         el.onclick=()=>{
           if(dragged) return
           if(!cluster) clicked(p)
-          else if(g.list.every(onPlateau)) {region(false);if(pair?.some(p=>!onPlateau(p)))clicked(null)}
+          else if(g.list.every(onPlateau)) showPlateau()
           else if(s>=94) chooseCluster(g.list)
           else fit(g.list)
         }
@@ -216,7 +217,12 @@ export function mapView(places,en,clicked,chooseCluster) {
   $('in').onclick=()=>zoom(1.55)
   $('out').onclick=()=>zoom(1/1.55)
   $('reset').onclick=home
-  $('plateau').onclick=()=>{region(false);if(pair?.some(p=>!onPlateau(p)))clicked(null)}
+  function showPlateau() {
+    region(false)
+    if(pair?.some(p=>!onPlateau(p))) clicked(null)
+    if(!pair && !onPlateau(focus)) clicked(pyramids[0])
+  }
+  $('plateau').onclick=showPlateau
   $('egypt').onclick=()=>region(true)
   $('choices').onchange=refresh
   const layers=open=>{
