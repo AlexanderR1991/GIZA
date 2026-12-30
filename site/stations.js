@@ -1,6 +1,6 @@
 import {vatViewer} from './zawyet.js'
 import {forms} from './plateau-data.js'
-import {difference,volume} from './plateau.js'
+import {difference,volume,mirrorPoint} from './plateau.js'
 
 const en=document.documentElement.lang==='en'
 const t=(de,english)=>en?english:de
@@ -78,7 +78,7 @@ export const chapters={
     title:t('Was sieht der Satellit?','What can the satellite see?'),
     text:t('Wir suchen vom lokalen Hochpunkt den flachsten Ausweg. Bei Cheops verliert man mindestens 42 m, an zwei weiteren Stellen nur 5 und 6 m. Das ist der Höhenverlust im Raster.',
       'We seek the route out from a local high point with the smallest drop. At Khufu the minimum is 42 m. Two other spots drop just 5 and 6 m. These are grid values.'),
-    links:[terra,[studies+'#massstab',t('Auflösung ändern','Change resolution')],['#gizeh',t('Mit Pyramiden','With pyramids')],['https://alexanderr1991.github.io/VENUS/'+t('index','en')+'.html#radar',t('Weiter zur Venus','On to Venus')]]
+    links:[terra,[studies+'#massstab',t('Auflösung ändern','Change resolution')],['#gizeh',t('Mit Pyramiden','With pyramids')]]
   }
 }
 
@@ -86,9 +86,9 @@ export function detail(mode,pin) {
   const page=chapters[mode]
   if(pin?.id==='spiegel') return {
     title:t('Links oder rechts?','Left or right?'),
-    text:t('Von Cheops über Chephren führt ein Knick um 11,46° nach links zu Mykerinos. Das türkise Quadrat zeigt den Spiegelort rechts. Im Radarbild von Alpha Regio war die Kante dort stärker als am vorhergesagten Ort.',
-      'From Khufu via Khafre, a left turn of 11.46° leads to Menkaure. The cyan square marks the mirror position to the right. In the Alpha Regio radar image, the mirror edge scored higher than the predicted one.'),
-    note:t('Vorhersage 0,110 · Spiegel 0,297','Prediction 0.110 · Mirror 0.297'),links:[measurements,['#gizeh',t('Zum Plateau','Plateau')]]
+    text:t('Von Cheops über Chephren führt ein Knick um 11,46° nach links zu Mykerinos. Das türkise Quadrat zeigt den Spiegelort rechts. Beide Punkte haben den gleichen Abstand zu Chephren.',
+      'From Khufu via Khafre, a left turn of 11.46° leads to Menkaure. The cyan square marks the mirror position to the right. Both points are equally far from Khafre.'),
+    note:t('Abstand zum Spiegelpunkt','Distance to mirror point')+' · '+numbers(mirrorPoint().separation)+' m',links:[measurements,['#gizeh',t('Zum Plateau','Plateau')]]
   }
   if(!pin) return page
   if(pin.text) return {...pin,links:[[pin.source,pin.sourceLabel],...(mode==='zawyet' && pin.id==='vessel'?
@@ -110,8 +110,8 @@ export function detail(mode,pin) {
       'One slope gives two approximations. Perimeter over twice the height gives 3.14017 ≈ π. Slant height over half the base gives 1.61945 ≈ φ.'),
     t('Chephren ist die kleinere der beiden großen Pyramiden. Doch ihre Basis liegt rund zehn Meter höher. Ihre rekonstruierte Spitze überragt Cheops um etwa sieben Meter.',
       'Khafre is the smaller of the two great pyramids. Its base sits about ten metres higher, so its reconstructed apex rises about seven metres above Khufu’s.'),
-    t('Drehe die Richtung von Cheops nach Chephren um 11,46° nach links. Nach 93,24 % der ersten Strecke erreichst du die Mitte der dritten Pyramide. Diesen Ort suchen wir im Radarbild.',
-      'Turn 11.46° left from the Khufu–Khafre direction and walk 93.24% of the first distance. This locates the third centre, our prediction for the radar test.')][i],
+    t('Drehe die Richtung von Cheops nach Chephren um 11,46° nach links. Nach 93,24 % der ersten Strecke erreichst du die Mitte der dritten Pyramide.',
+      'Turn 11.46° left from the Khufu–Khafre direction and walk 93.24% of the first distance. This locates the third centre.')][i],
     note:t('Seite ','Base ')+numbers(p.side)+' m · '+t('Höhe ','Height ')+numbers(p.height)+' m',
     action:i===0?['#cheops',t('Ins Innere →','Go inside →')]:null,links:i===0?[pyramid]:[measurements,limits]}
 }

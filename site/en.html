@@ -8,32 +8,31 @@
 <meta name="theme-color" content="#0a1116">
 <meta property="og:image" content="https://alexanderr1991.github.io/GIZA/media/giza-pleiades.jpg">
 <link rel="alternate" hreflang="de" href="index.html">
-<link rel="icon" href="media/globe.webp">
+<link rel="icon" href="media/giza.svg">
 <link rel="stylesheet" href="giza-map.css">
 <link rel="stylesheet" href="giza-math.css">
 <link rel="preload" as="image" href="media/giza-pleiades.jpg">
 <script type="module" src="giza-map.js"></script>
+<link rel="stylesheet" href="reports.css">
+<script type="module" src="reports.js"></script>
 </head>
 <body>
-<header>
-  <a class="brand" href="https://alexanderr1991.github.io/Vera/en/" aria-label="GIZA · a Vera Project"><svg width="37" height="37" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M2 32 21 5 40 32Z M21 5 27 32 M21 5V36 M5 36H37"/><circle cx="21" cy="5" r="2" fill="currentColor"/></svg><span>GIZA<small>a Vera Project</small></span></a>
-  <h1>Explore Giza</h1>
-  <button id="find" aria-label="Search places and knowledge" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search places and knowledge</span><kbd>/</kbd></button>
-  <a class="reports" href="reports.html" title="Research reports" aria-label="Research reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C8 3.5 5 4 2 4.5V19c3-.5 6-1 10 1.5 4-2.5 7-2 10-1.5V4.5C19 4 16 3.5 12 6Zm0 0v14.5"/></svg><span>Reports</span></a>
-  <a class="venus" href="https://alexanderr1991.github.io/VENUS/en.html">VENUS</a>
-  <a class="world" href="plateau-en.html#gizeh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 6 10-5 10 5v12l-10 5-10-5zM2 6l10 5 10-5M12 11v12"/></svg>3D<span> world</span></a>
-  <a id="language" hreflang="de" href="index.html">DE</a>
-</header>
 <main>
-  <section id="map" aria-label="Interactive map">
-    <div id="surface" tabindex="0" role="group" aria-label="Pan with arrow keys, zoom with plus and minus, Home to reset">
-      <img id="photo" src="media/giza-pleiades.jpg" alt="Satellite image of the Giza plateau" draggable="false">
-      <canvas id="lines" aria-hidden="true"></canvas>
-      <div id="pins"></div>
+<section id="atlas" aria-label="Explore Giza">
+  <div id="tools" role="group" aria-label="Map tools">
+    <h1><svg width="37" height="37" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M2 32 21 5 40 32Z M21 5 27 32 M21 5V36 M5 36H37"/><circle cx="21" cy="5" r="2" fill="currentColor"/></svg><span>GIZA</span><span class="sr"> · Explore Giza</span></h1>
+    <div class="scope">
+      <button id="plateau" aria-pressed="true">Plateau</button>
+      <button id="egypt" aria-pressed="false">Egypt</button>
+      <button id="three" aria-haspopup="dialog" title="3D world" aria-label="3D world"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Z M3 7l9 5 9-5m-9 5v10"/></svg>3D</button>
     </div>
-    <div class="scope bar"><button id="plateau" aria-pressed="true">Plateau</button><button id="egypt" aria-pressed="false">Egypt</button></div>
+    <nav id="tabs" aria-label="Tools">
+      <button id="explore" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4.5 15 4.5 9A7.5 7.5 0 1 1 19.5 9C19.5 15 12 22 12 22ZM15 9A3 3 0 1 0 9 9 3 3 0 1 0 15 9"/></svg><span>Explore</span></button>
+      <button id="measure" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16 16 2l6 6L8 22Zm3-3 3 3m0-6 2 2m1-5 3 3m0-6 2 2"/></svg>Measure</button>
+      <button id="collection" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C8 3.5 5 4 2 4.5V19c3-.5 6-1 10 1.5 4-2.5 7-2 10-1.5V4.5C19 4 16 3.5 12 6Zm0 0v14.5"/></svg>Collection</button>
+    </nav>
     <div class="options">
-      <button id="layers" class="bar" aria-expanded="false" aria-controls="choices"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m1 7 11-5 11 5-11 5zM1 12l11 5 11-5M1 17l11 5 11-5"/></svg>Layers</button>
+      <button id="layers" aria-expanded="false" aria-controls="choices"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m1 7 11-5 11 5-11 5zM1 12l11 5 11-5M1 17l11 5 11-5"/></svg>Layers</button>
       <div id="choices" class="bar" hidden>
         <label><input id="labels" type="checkbox" checked>Place names</label>
         <label><input id="geometry" type="checkbox" checked>Pyramid geometry</label>
@@ -42,24 +41,61 @@
         <label><input id="sat" type="checkbox" checked>Satellite image</label>
       </div>
     </div>
+    <button id="find" aria-label="Search places and knowledge" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search places and knowledge</span><kbd>/</kbd></button>
+    <button id="expand" aria-label="Enlarge map" title="Enlarge map" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+  </div>
+  <div class="stage">
+  <section id="map" aria-label="Interactive map">
+    <div id="surface" tabindex="0" role="group" aria-label="Pan with arrow keys, zoom with plus and minus, Home to reset">
+      <img id="photo" src="media/giza-pleiades.jpg" alt="Satellite image of the Giza plateau" draggable="false">
+      <canvas id="lines" aria-hidden="true"></canvas>
+      <div id="pins"></div>
+    </div>
     <div class="direction" aria-hidden="true">N<svg width="34" height="42" viewBox="0 0 34 42"><path fill="#fff4dd" d="M17 1 4 37 17 28z"/><path fill="#fff4dd66" stroke="#fff4dd" d="M17 1 30 37 17 28z"/></svg></div>
     <div class="zoom bar"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="reset" aria-label="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9V2h7M15 2h7v7M2 15v7h7M15 22h7v-7"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <div id="scale"></div>
     <button id="credit" aria-haspopup="dialog">Pléiades · © CNES / Airbus DS · Sentinel Hub</button>
     <div id="hint" role="status" hidden></div>
   </section>
-  <aside>
-    <nav id="tabs" aria-label="Tools">
-      <button id="explore" aria-pressed="true">Explore</button>
-      <button id="measure" aria-pressed="false">Measure</button>
-      <button id="collection" aria-pressed="false">Collection</button>
-    </nav>
+  <aside id="inspector" aria-label="Place details">
+    <button id="fold-panel" title="Close" aria-label="Close">×</button>
     <div id="panel" tabindex="-1">
       <p>Loading the map …</p>
       <noscript>The map requires JavaScript. <a href="giza-knowledge.json">Open place data</a></noscript>
     </div>
   </aside>
+  </div>
+</section>
+<section id="berichte" aria-labelledby="archive-title">
+  <div class="archive-head">
+    <h2 id="archive-title">Research reports</h2>
+    <form role="search" aria-label="Search reports" hidden>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="report-query" type="search" placeholder="Search reports" aria-label="Search reports" autocomplete="off">
+    </label>
+    <select id="report-topic" aria-label="Filter by topic"><option value="">All topics</option></select>
+    <select id="report-order" aria-label="Sort order">
+      <option value="desc">Newest first</option>
+      <option value="asc">Oldest first</option>
+    </select>
+  </form>
+  </div>
+  <div class="status">
+    <p id="report-count" aria-live="polite">Loading reports…</p>
+    <button id="report-clear" hidden>Reset</button>
+  </div>
+  <noscript><a href="https://github.com/AlexanderR1991/GIZA/tree/main/site/berichte">View reports on GitHub</a></noscript>
+  <ol id="report-list"></ol>
+  <div id="report-empty" hidden><h3>No matching reports</h3><p>Try another search term or select all topics.</p></div>
+  <p class="note">These reports present preliminary findings and open questions. The full texts are in German. Save the HTML files to explore them offline.</p>
+</section>
 </main>
+<footer>
+  <span>GIZA <span>·</span> a Vera Project</span>
+  <a href="#atlas">↑ Map</a>
+  <a id="language" hreflang="de" href="index.html">Deutsch</a>
+</footer>
 <dialog id="finder" aria-labelledby="finder-title">
   <div class="dhead"><h2 id="finder-title">Places and knowledge</h2><button class="close" aria-label="Close">×</button></div>
   <input id="query" type="search" autocomplete="off" placeholder="Sphinx, volume, Jelitto …" aria-label="Search">
@@ -68,6 +104,10 @@
 <dialog id="info" aria-labelledby="info-title">
   <div class="dhead"><h2 id="info-title">About the map</h2><button class="close" aria-label="Close">×</button></div>
   <div id="info-body"></div>
+</dialog>
+<dialog id="world" aria-label="3D world">
+  <div class="dhead"><h2>3D world</h2><button class="close" aria-label="Close">×</button></div>
+  <iframe title="3D world" allow="fullscreen"></iframe>
 </dialog>
 </body>
 </html>

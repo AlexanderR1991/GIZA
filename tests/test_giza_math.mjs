@@ -1,7 +1,14 @@
 import assert from 'node:assert/strict'
 import { forms } from '../site/plateau-data.js'
-import { difference, volume } from '../site/plateau.js'
+import { difference, volume, mirrorPoint } from '../site/plateau.js'
 import { geometry, ratios } from '../site/giza-math.js'
+
+const reflected = mirrorPoint()
+assert.equal(reflected.separation.toFixed(2),'180.41')
+for (const pivot of forms.slice(0,2)) {
+  const distance = p => Math.hypot(p.x-pivot.x,p.z-pivot.z)
+  assert.ok(Math.abs(distance(forms[2])-distance(reflected))<1e-9)
+}
 
 // A section with a 3:4:5 right triangle.
 const test = geometry({side:6,height:4})

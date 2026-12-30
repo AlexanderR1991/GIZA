@@ -1,0 +1,61 @@
+/* Shared reading layout for the Jelitto and Human Computer studies. */
+:root{
+  color-scheme:dark;
+  --bg:#090c0e;--muted:#b7c1c6;--ink:#f6f5ee;--line:#354047;--warm:#ffc597;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+  font:16px/1.58 var(--sans);color:var(--ink);background:var(--bg)
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,figure{margin:0}
+::selection{background:#ffcf94;color:#0c0d0f}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+a:hover,button:hover,summary:hover{color:var(--warm)}
+:focus-visible{outline:2px solid #9edfff;outline-offset:4px}
+button,summary{font:inherit;cursor:pointer;color:inherit}
+button{border:none;background:none;min-height:44px}
+.wrap{width:min(88%,1280px);margin-inline:auto}
+.skip{position:fixed;top:-9rem;left:1rem;background:black;padding:.8rem;z-index:10}
+.skip:focus{top:1rem}
+header{background:#080b0d;border-bottom:1px solid #ffffff24}
+nav,.links{display:flex;align-items:center}
+nav{min-height:78px;gap:clamp(1.35rem,3vw,3.8rem);font-size:.89rem}
+nav a,.links a{display:inline-flex;align-items:center;min-height:44px}
+.brand{font-size:1.04rem;letter-spacing:.31em;font-weight:650;gap:.8rem;margin-right:auto}
+.brand svg,h1 i{color:var(--warm)}
+.lang{font:.78rem/1.5 var(--mono);letter-spacing:.065em;color:var(--muted)}
+.links{gap:.65rem 1.5rem;flex-wrap:wrap}
+.eyebrow{font:.78rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.13em;color:var(--warm)}
+h1,h2,h3{font:400 1rem/1.04 var(--serif);letter-spacing:-.043em;text-wrap:balance}
+h1{line-height:.98}
+h2{margin-bottom:1.8rem}
+h3{line-height:1.1}
+p{font-size:clamp(1rem,1.21vw,1.15rem);line-height:1.64;color:#c5cdd1;text-wrap:pretty;max-width:62ch}
+p+p{margin-top:1rem}
+figcaption{font:.74rem/1.5 var(--mono);letter-spacing:.01em;color:var(--muted);margin-top:.7rem}
+details{margin-top:1.65rem;border-top:1px solid var(--line);padding-top:1rem}
+summary{font-weight:530;line-height:1.45}
+details p{margin-top:1rem}
+footer{padding-block:3.2rem}
+footer p{font-size:.86rem;color:var(--muted);margin-top:1rem}
+@media(max-width:850px){
+  nav{gap:1.1rem;min-height:68px}
+}
+@media(max-width:620px){
+  nav{flex-wrap:wrap;gap:0 1.12rem;padding:.65rem 0;font-size:.82rem}
+  nav a:not(.brand,.lang){order:3;min-height:36px}
+  nav::after{content:"";order:2;width:100%}
+  .brand{font-size:.94rem}
+  .eyebrow{font-size:.67rem;letter-spacing:.08em}
+}
+@media(max-width:385px){
+  nav{gap:0 .72rem;font-size:.75rem}
+  .wrap{width:90%}
+}
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  a,button{transition:color .18s,background-color .18s}
+}

@@ -4,11 +4,17 @@
 
 Die Karte lädt das Ortsregister direkt. Die Sammlung, der Suchindex, die Marker und die Zähler ändern sich mit dem Register. Auf der Karte führt „Wissen ergänzen“ zu einem lokalen Entwurf pro Ort und Browser. Die JSON-Datei kann für eine Prüfung exportiert werden. Ein Entwurf ist kein freigegebener Fund. Bitte nur veröffentlichungsfähige Quellen, keine persönlichen Daten oder sensiblen Fundorte in öffentliche Beiträge übernehmen.
 
+## Karte und Berichte
+
+Die Werkzeugleiste schaltet zwischen Plateau, Ägypten und der eingebetteten 3D-Welt um. Die Sammlung führt zu den vertiefenden Seiten. Die 3D-Szene lädt erst beim Öffnen. Mit dem Mausrad scrollst du zu den Berichten, mit Strg und Mausrad zoomst du. In der vergrößerten Karte zoomt das Mausrad auch ohne Strg. Auf schmalen Bildschirmen öffnet ein Tipp auf einen Ort die Detailansicht.
+
+Links auf Orte wie `#khufu`, auf die Liste unter `#berichte` und auf einzelne Folgen wie `#folge-02` bleiben voneinander unabhängig. Die alten Adressen `berichte.html` und `reports.html` leiten mit Suchparametern und Sprungmarke auf die jeweilige Startseite weiter.
+
 ## Forschungsberichte ergänzen
 
-Die [deutsche Liste](https://alexanderr1991.github.io/GIZA/berichte.html), die [englische Übersicht](https://alexanderr1991.github.io/GIZA/reports.html), die drei jüngsten Ausgaben in der Sammlung und die Kartensuche nutzen gemeinsam [berichte.json](berichte.json). Die Folgenummer bleibt dauerhaft erhalten. Sie bestimmt die Reihenfolge auch dann, wenn mehrere Berichte am selben Tag erscheinen.
+Die [deutsche Liste](https://alexanderr1991.github.io/GIZA/#berichte), die [englische Übersicht](https://alexanderr1991.github.io/GIZA/en.html#berichte) und die Kartensuche nutzen gemeinsam [berichte.json](berichte.json). Es gibt keine Obergrenze für die Zahl der Folgen. Die Folgenummer bleibt dauerhaft erhalten. Sie bestimmt die Reihenfolge auch dann, wenn mehrere Berichte am selben Tag erscheinen.
 
-1. Die geprüfte Webfassung als eigenständig lesbare Datei ablegen, z. B. `berichte/03.html`. Eine Rückverknüpfung auf `../berichte.html#folge-03` einfügen. Vorläufige Ergebnisse kennzeichnen. Interne Unterlagen und Vorschläge für die Karte bleiben privat.
+1. Die geprüfte Webfassung als eigenständig lesbare Datei ablegen, z. B. `berichte/03.html`. Eine Rückverknüpfung auf `../index.html#folge-03` einfügen. Vorläufige Ergebnisse kennzeichnen. Interne Unterlagen und Vorschläge für die Karte bleiben privat.
 2. Einen Eintrag mit eindeutiger positiver `number`, ISO-Datum `date`, Textsprache `language`, `title`, `summary` und `topics` ergänzen. Für Titel, Kurztext und jedes Thema ein Paar aus Deutsch und Englisch verwenden. `keywords` ergänzt Synonyme für die Suche. `cover` ist der Dateiname einer eigenen SVG im selben Ordner wie der Bericht, ohne Endung. Standard ist `plateau`.
 3. Mit `node tests/test_map.mjs` und `python3 tests/check_map.py` prüfen. Neue Messwerte durchlaufen weiterhin das gesonderte [Prüfverfahren](../AGENTS.md).
 

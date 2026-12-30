@@ -18,11 +18,11 @@ export function mapView(places,en,clicked,chooseCluster) {
     scheduled=true
   }
   function home() {
-    base=egypt ? Math.min(w/550,h/(h<500?1270:1120)) : Math.min(w/(w<600?1550:1480),h/(h<500?1290:1240))
+    base=egypt ? Math.min(w/550,h/(h<500?1270:1120)) : Math.min((w-(w<600?94:140))/1187,h/(h<395?1220:1140))
     s=base
     // Keep Heit el-Ghurab clear of the zoom controls on narrow screens.
-    cx=egypt?30:clamp(614-(w/2-(w<600?60:82))/s,18,125)
-    cy=egypt?(h<500?-34:10):365
+    cx=egypt?30:Math.max(-80,614-(w/2-(w<600?62:86))/s)
+    cy=egypt?(h<500?-34:10):395
     refresh()
   }
   function region(flag) {
@@ -158,8 +158,8 @@ export function mapView(places,en,clicked,chooseCluster) {
       else groups.push({x,y,list:[p]})
     }
     const shown=new Set()
-    const margin=w>600?70:55
-    occupied.push([0,0,w,margin],[w-64,h-178,w,h],[0,h-34,245,h])
+    const margin=pair && pair.length<2?44:7
+    occupied.push([0,0,w,margin],[w-68,0,w,93],[w-64,h-178,w,h],[0,h-34,245,h])
     for(const g of groups) {
       const current=g.list.includes(focus)
       const p=current?focus:g.list[0]
@@ -231,7 +231,13 @@ export function mapView(places,en,clicked,chooseCluster) {
   }
   $('layers').onclick=()=>layers($('choices').hidden)
   document.addEventListener('pointerdown',e=>{if(!e.target.closest('.options')) layers(false)})
-  document.addEventListener('keydown',e=>{if(e.key==='Escape') layers(false)})
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && !$('choices').hidden) {
+      e.preventDefault()
+      layers(false)
+      $('layers').focus()
+    }
+  })
   surface.onkeydown=e=>{
     dragged=false
     if(e.key==='Home') home()
@@ -250,6 +256,7 @@ export function mapView(places,en,clicked,chooseCluster) {
     return [e.clientX-rect.left,e.clientY-rect.top]
   }
   surface.addEventListener('wheel',e=>{
+    if(!e.ctrlKey && !$('atlas').classList.contains('expanded')) return
     e.preventDefault()
     zoom(Math.exp(clamp(-e.deltaY*.0025,-.5,.5)),position(e))
   },{passive:false})
