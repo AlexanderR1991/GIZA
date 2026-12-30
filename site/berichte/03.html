@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wo fehlen zwei Zentimeter? · Forschungsbericht 03 · GIZA</title>
+<meta name="description" content="Ein Vergleich der Königskammer bei Smyth und Petrie. Prüfe an sechs Raumhöhen, was Boden und Decke zur Form des Raums beitragen.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f3f2e9;--muted:#aec3ca;--gold:#ffce8b;--mint:#81e7d5;--rule:#2e444c;--shade:#0b1b24}
+html{background:#071116;color:var(--ink);font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0;background:radial-gradient(ellipse 75% 38rem at 82% 0%,#163542,transparent)}
+header,main,footer{width:min(1150px,91vw);margin:auto}
+header,footer,.row,nav,.mark,.seg,.links{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+header,footer,.row{justify-content:space-between}
+header,footer{padding:21px 0;font-size:.92rem}
+header{border-bottom:1px solid var(--rule)}
+.mark{font:23px Georgia,serif;letter-spacing:.24em;text-decoration:none;color:var(--ink)}
+sup,.tag,.micro,th{font:12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}
+.tag,sup{color:var(--gold)}
+h1,h2,h3,.number{font:400 2.2rem/1.08 Georgia,serif;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.8rem,6.6vw,5.55rem);letter-spacing:-.047em;max-width:16ch}
+h2{font-size:clamp(2rem,4vw,3.55rem);letter-spacing:-.032em}
+h3{font-size:1.55rem;color:var(--gold)}
+p{color:#c6d6d9;margin:12px 0;max-width:73ch}
+strong{font-weight:600;color:var(--ink)}
+a{color:var(--mint);text-underline-offset:.25em;text-decoration-color:#81e7d575}
+nav a,.archive{text-decoration:none;color:#d8e6e8}
+a:hover{text-decoration:underline;color:white}
+nav{gap:20px}
+.hero,.pair,.board{display:grid;align-items:center;gap:clamp(16px,3vw,42px);grid-template-columns:1.6fr 1fr}
+.hero{padding:36px 0 30px}
+.hero p,.lead{font-size:clamp(1.05rem,1.45vw,1.22rem);line-height:1.55;margin-bottom:0}
+.tag{display:block;margin-bottom:13px}
+section{padding:49px 0;border-bottom:1px solid var(--rule)}
+#hoehen{padding-top:0}
+figure,aside,.pair>div,.hero>div{min-width:0;margin:0}
+.board{gap:0;align-items:stretch;background:var(--shade);border:1px solid #354e57;border-radius:12px;overflow:hidden}
+.board figure{display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at bottom left,#112d38,transparent 95%),#09151d;padding:22px}
+aside{padding:26px;background:#10232c;border-left:1px solid var(--rule);display:flex;flex-direction:column;justify-content:center;gap:12px}
+aside p{margin:0;font-size:.95rem}
+.chart,#room{display:block;width:100%;height:auto;overflow:visible}
+#room{max-width:390px;margin:auto}
+.chart{margin:8px auto}
+.chart text{font:15px system-ui,sans-serif;fill:var(--muted)}
+.chart .label{font-weight:600;font-size:17px;fill:var(--ink)}
+.chart .grid{stroke:#486571;stroke-opacity:.55}
+.chart .mint{fill:var(--mint)}
+.chart .gold{fill:var(--gold)}
+.note,.micro,figcaption,small,th{color:var(--muted)}
+.note,figcaption,small{font-size:.875rem;line-height:1.55}
+figcaption{display:flex;flex-wrap:wrap;column-gap:20px;row-gap:5px}
+.key:before{content:"";display:inline-block;width:20px;border-top:2px solid currentColor;vertical-align:middle;margin-right:8px}
+.dashed:before{border-top-style:dashed}
+.dot:before{width:8px;height:8px;border:0;border-radius:50%;background:currentColor}
+.gold{color:var(--gold)}.mint{color:var(--mint)}
+.number{font-size:clamp(2.4rem,4.2vw,3.8rem);color:var(--mint);letter-spacing:-.03em}
+.seg{gap:6px}
+button,input{cursor:pointer;min-height:44px}
+button{color:var(--ink);font:500 .9rem/1.35 system-ui,sans-serif;border:1px solid #4d686f;padding:9px 13px;background:#09151d;border-radius:6px}
+button:hover{border-color:var(--mint)}
+.seg button{flex:auto}
+button[aria-pressed=true]{color:#061318;background:var(--mint);border-color:var(--mint)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+input[type=range]{width:100%;accent-color:var(--mint);margin:0}
+label{font-size:.9rem}
+.pair{grid-template-columns:1fr 1fr;align-items:start;margin-top:30px}
+h2+.lead{margin:15px 0 26px}
+.links{margin-top:20px;font-size:.91rem;gap:10px 20px}
+.stat{border-top:1px solid var(--rule);padding:11px 0 0}
+.row output{color:var(--mint);font-size:1.15rem}
+table{width:100%;border-collapse:collapse;font-size:.96rem}
+td,th{border-bottom:1px solid var(--rule);text-align:right;padding:10px 7px}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+details{border-top:1px solid var(--rule);margin-top:24px;padding-top:16px}
+summary{cursor:pointer;color:var(--mint)}
+code{font:14px/1.6 ui-monospace,monospace;color:#e3eeee;overflow-wrap:anywhere}
+.reading{border-left:2px solid var(--gold);padding-left:18px}
+#quellen{padding-bottom:32px}
+#quellen ol{max-width:86ch;padding-left:1.35rem}
+li{margin:10px 0;color:#c6d6d9}
+@media(max-width:850px){
+  .board,.pair{grid-template-columns:1fr}
+  aside{border:0;border-top:1px solid var(--rule);padding:20px}
+  .hero{grid-template-columns:1.5fr 1fr}
+  .hero p{font-size:1rem}
+  header nav{display:none}
+}
+@media(max-width:620px){
+  .hero{display:block;padding:28px 0 20px}
+  #room{max-width:250px;margin-top:10px}
+  .board figure,aside{padding:15px}
+  .chart text{font-size:20px}.chart .label{font-size:21px}
+  .tag,.micro,th{letter-spacing:.05em;font-size:11px}
+  .mark{font-size:19px;gap:7px}.mark svg{width:35px}
+  .archive{font-size:13px}
+  header{gap:8px;padding:15px 0}
+  .pair{margin-top:20px;gap:18px}
+  section{padding:34px 0}
+  table{font-size:.87rem}th,td{padding:8px 3px}
+  button{font-size:.86rem}
+}
+@media print{
+  :root{color-scheme:light;--ink:#111;--muted:#444;--mint:#005647;--gold:#79420b;--rule:#aaa}
+  html,body,.board,aside,.board figure{background:white}
+  p,li,code,a,.archive{color:#222}
+  #room,nav,input,button,.seg{display:none}
+  .hero{display:block}
+  .board,.pair{break-inside:avoid}
+  .chart .grid{stroke:#888}
+  .chart{background:#ebf3f3;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="mark" href="https://alexanderr1991.github.io/GIZA/" aria-label="Zur GIZA-Karte"><svg width="48" height="32" viewBox="0 0 52 32" fill="none" stroke="#f9cb94" stroke-width="1.25" aria-hidden="true"><path d="M1 28L21 3L40 28ZM21 3L15 28M30 15L35 9L50 28H40"/></svg> GIZA <sup>03</sup></a>
+  <a class="archive" href="../index.html#folge-03">← Forschungsberichte</a>
+  <nav><a href="#hoehen">Raumhöhe</a><a href="#boden">Boden</a><a href="#decke">Decke</a><a href="#quellen">Quellen</a></nav>
+</header>
+<main>
+<div class="hero">
+  <div>
+    <span class="tag">Cheops · Königskammer &nbsp; / &nbsp; 30. Dezember 2026</span>
+    <h1>Wo fehlen zwei Zentimeter?</h1>
+    <p>1865 maß Piazzi Smyth an der Südwand dreimal vom Boden bis zur Decke. In der Mitte war der Raum niedriger als an beiden Enden. Lässt sich das mit dem unebenen Boden erklären?</p>
+  </div>
+  <svg id="room" viewBox="0 0 380 234" role="img" aria-label="Schema der Königskammer mit neun schematischen Deckenbalken. Die gewählte Messseite ist markiert."></svg>
+</div>
+<noscript><p>Die Messwerte und Schlussfolgerungen stehen im Text. Aktiviere JavaScript, um die Diagramme zu verändern.</p></noscript>
+<section id="hoehen" aria-label="Smyths Raumhöhen im Vergleich">
+  <div class="board">
+    <figure>
+      <div class="row"><span id="side" class="micro">Südwand · 1865</span><span class="micro">Höhe in Zoll</span></div>
+      <svg id="heights" class="chart" viewBox="0 0 560 280" role="img" aria-label="Lichte Höhe an drei Stellen, verglichen mit der Geraden durch die beiden äußeren Messwerte"></svg>
+      <figcaption><span class="key dot mint">Smyths Messwerte</span><span class="key dashed gold">Gerade zwischen den Enden</span></figcaption>
+    </figure>
+    <aside>
+      <div class="seg" role="group" aria-label="Wand auswählen">
+        <button id="south" aria-pressed="true">Südwand</button><button id="north" aria-pressed="false">Nordwand</button>
+      </div>
+      <div aria-live="polite">
+        <div class="number" id="difference">21,59 mm</div>
+        <p id="direction">unter der Verbindungslinie</p>
+      </div>
+      <p id="explain">Der mittlere Wert liegt sogar unter dem niedrigeren der beiden Außenwerte.</p>
+      <div class="stat">
+        <label for="station" class="row"><span>Angenommene Messstelle</span><output id="percent" for="station">50 %</output></label>
+        <input id="station" type="range" min="10" max="90" value="50" step=".25" aria-label="Position der mittleren Messung von West nach Ost in Prozent">
+        <div class="row"><small>West → Ost</small><button id="reset">Zur Mitte</button></div>
+      </div>
+    </aside>
+  </div>
+  <div class="pair">
+    <div>
+      <h3>Warum die Südwand auffällt</h3>
+      <p>Im Südwesten stehen 229,9 Zoll, im Südosten 230,8. Auf halber Strecke ergäbe eine Gerade <strong>230,35 Zoll</strong>. Smyth maß 229,5. Die Differenz von 0,85 Zoll entspricht 21,59 mm.</p>
+      <p>Selbst wenn wir die Messstelle verschieben, bleibt der Wert mindestens <strong>10,16 mm</strong> unter der Geraden. Das gilt für die gedruckten Zahlen, solange der Punkt zwischen den beiden äußeren liegt. Auch bei einer angenommenen Rundung um jeweils 0,05 Zoll bleiben mindestens 7,62 mm.</p>
+    </div>
+    <div>
+      <h3>Die Gegenprobe im Norden</h3>
+      <p>Die nördlichen Werte lauten von West nach Ost 229,2, 229,7 und 230,8 Zoll. Hier liegt der mittlere Messwert rechnerisch bei <strong>31,25 %</strong> der Strecke genau auf der Geraden. Smyth beschreibt die Position als nahe der Mitte. Genaue Abstände fehlen.</p>
+      <p class="note">Der Regler verschiebt nur den angenommenen Ort des mittleren Messwerts. Das Kammerschema zeigt neun Balken in vereinfachter Form. Westen bleibt in beiden Ansichten links. Die Höhenachse zeigt einen vergrößerten Ausschnitt. Die Nachkommastellen stammen aus der Rechnung. Die Messunsicherheit ist unbekannt.</p>
+    </div>
+  </div>
+  <div class="links"><a href="https://watchtowerdocuments.org/wp-content/documents/1867_Life_and_Work_at_the_Great_Pyramid_02_Smyth_bw.pdf#page=159">Smyths Tabelle · S. 101 ↗</a><a href="https://alexanderr1991.github.io/GIZA/berichte/01.html">Folge 01 · Der doppelte Messpunkt</a></div>
+</section>
+<section id="boden">
+  <span class="tag">01 &nbsp; / &nbsp; Zwei Vermessungen</span>
+  <h2>Wie viel erklärt der Boden?</h2>
+  <p class="lead">Flinders Petrie zeichnete das Bodenprofil der Südwand später als gepunktete Linie. Wir lesen es auf seiner Tafel ab, verbinden die beiden Deckenecken geradlinig und berechnen die Raumhöhe dazwischen. Als gemeinsamen Nullpunkt setzen wir für beide Reihen den jeweiligen Westwert.</p>
+  <div class="board">
+    <figure>
+      <div class="row"><span class="micro">Südwand · Höhe relativ zu West</span><span class="micro">mm</span></div>
+      <svg id="compare" class="chart" viewBox="0 0 560 290" role="img" aria-label="Änderung der Raumhöhe an der Südwand nach Petries Zeichnung und Smyths drei Messwerten, jeweils relativ zum Westen"></svg>
+      <figcaption><span class="key dot mint">Smyth</span><span class="key gold">Modell nach Petrie</span><span class="key dashed gold" id="edgeKey">Ergänzter Rand</span></figcaption>
+    </figure>
+    <aside>
+      <span class="micro">Annahme zum Boden</span>
+      <div class="seg" role="group" aria-label="Modell für die Bodenlinie">
+        <button id="flat" aria-pressed="false">Waagerecht</button><button id="level" aria-pressed="true">Rand waagerecht</button><button id="extend" aria-pressed="false">Rand verlängert</button>
+      </div>
+      <p id="assumption">Die abgelesene Bodenlinie läuft an beiden Enden waagerecht bis zur Wand weiter.</p>
+      <div aria-live="polite">
+        <div class="stat row"><span id="midLabel">Mitte gegenüber West</span><output id="mid"></output></div>
+        <div class="row"><span>Ost gegenüber West</span><output id="east"></output></div>
+        <p class="note">Smyth zum Vergleich &nbsp; −10,16 mm und +22,86 mm.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Angenommene Lage von Smyths mittlerem Messwert">
+        <button id="center" aria-pressed="true">Mitte · 50 %</button><button id="offset" aria-pressed="false">+0,84 m · 58 %</button>
+      </div>
+      <p class="note">Hier kannst du Smyths mittlere Messung versetzen. Die Modellkurve bleibt gleich. Sie verwendet keine seiner Raumhöhen zur Anpassung.</p>
+    </aside>
+  </div>
+  <div class="pair">
+    <div>
+      <h3>Wie gut passt das Ostende?</h3>
+      <p>Bei waagerechtem Boden ergäbe sich im Osten etwa 11 mm mehr Raumhöhe. Mit Petries Bodenprofil sind es je nach Randannahme rund <strong>20 bis 22 mm</strong>. Smyths Werte unterscheiden sich um knapp 23 mm.</p>
+    </div>
+    <div>
+      <h3>Die Mitte bleibt offen</h3>
+      <p>Im Modell liegt die Raumhöhe in der Mitte rund 19 bis 20 mm unter dem Westwert. Smyth fand gut 10 mm weniger. Das Bodenprofil erklärt die Richtung. <strong>Rund ein Zentimeter bleibt ungeklärt.</strong></p>
+    </div>
+  </div>
+  <p class="reading">Wähle „Rand verlängert“ und verschiebe den Messpunkt 0,84 m nach Osten. Dort ergibt das Modell rund −10 mm. Das ist eine nachträgliche Probe. Wir wissen nicht, wo Smyth genau stand.</p>
+  <details>
+    <summary>Wie wurden die Bildpunkte in Millimeter umgerechnet?</summary>
+    <p>Die südliche Wand läuft auf Petries Tafel von Ost nach West. Wir kehren sie zur Anzeige um. Der Cornell-Scan auf PDF-Seite 298 misst bei 144 dpi 1916 × 1124 Pixel. Nullpunkt ist die linke obere Ecke, y wächst nach unten. Die Wandgrenzen liegen näherungsweise bei x = 713 und 1857. Die gepunktete Bodenlinie ist am Ostrand unvollständig.</p>
+    <p>Die Zeichnung verkleinert die Wandlänge auf 1/50 und zeigt Abweichungen in Originalgröße. Aus 412,53 Zoll Wandlänge ergibt sich für die Höhenabweichungen der Faktor <code>k = 25,4 × 412,53 / (50 × 1144) ≈ 0,1832 mm/px</code>. Wir nehmen gleiche Vergrößerung in beiden Bildrichtungen an. Die PDF-Auflösung dient nur dazu, die Pixel wiederzufinden.</p>
+    <p>Abgelesene Punkte (x | y) auf der Bodenlinie, von Ost nach West, zwischen den Stellen linear verbunden.</p>
+    <p><code id="points"></code></p>
+    <p>Für die waagerechten Randstücke verwenden wir die Steigung der gedruckten Bezugslinie. Bei „Rand verlängert“ führen wir jeweils das äußerste Segment fort, im Osten um 62 und im Westen um 6 Pixel. Die hinzugefügten Strecken sind gestrichelt.</p>
+    <p>Für Boden B und Decke D mit y-Werten in Pixeln gilt <code>ΔH(x) = k × [(B(x) − D(x)) − (B(West) − D(West))]</code>. Die Neigung der gesamten Seite fällt bei der Subtraktion heraus. Im ebenen Versuch liegt der Boden parallel zur Bezugslinie. Nur Differenzen lassen sich so auswerten.</p>
+  </details>
+</section>
+<section id="decke">
+  <span class="tag">02 &nbsp; / &nbsp; Kontrolle an der Nordwand</span>
+  <h2>Ist die Decke eine Ebene?</h2>
+  <p class="lead">Über einem rechteckigen Grundriss müsste eine ebene Decke im Norden und Süden gleich stark nach Osten steigen. Petries Zeichnung zeigt zwei verschiedene Anstiege.</p>
+  <div class="pair">
+    <div>
+      <table>
+        <caption class="micro" style="text-align:left">Deckenanstieg von West nach Ost</caption>
+        <thead><tr><th>Wand</th><th>Tafel XIII</th><th>Text § 51</th></tr></thead>
+        <tbody>
+          <tr><td>Nord</td><td id="riseN">≈ 21,2 mm</td><td>20,83 mm</td></tr>
+          <tr><td>Süd</td><td id="riseS">≈ 11,0 mm</td><td>keine Zahl</td></tr>
+        </tbody>
+      </table>
+      <p>Im Norden nennt Petrie 0,82 Zoll. Der grafische Wert liegt rund 0,4 mm darüber. Diese Abweichung prüft die Ablesemethode an derselben Quelle. Sie liefert keine Fehlergrenze für die Südwand.</p>
+    </div>
+    <div>
+      <h3>Was wir daraus ableiten können</h3>
+      <p>Eine einzige geneigte Ebene trifft die vier grafischen Eckwerte im Rechteckmodell nicht genau. Petrie nivellierte den Boden und die erste Steinlage. Die oberen Lagen maß er an den Ecken. Die gestrichelte Deckenlinie dazwischen ist eine Verbindung. <strong>Ob die Balken in der Mitte durchhängen, bleibt offen.</strong></p>
+    </div>
+  </div>
+  <details>
+    <summary>Ablesepunkte, Maßstab und Gegenprobe</summary>
+    <p>PDF-Seite 297 zeigt die Nordwand mit 1864 × 1114 Pixeln, Seite 298 die Südwand mit 1916 × 1124. Die Referenz R ist die durchgezogene Linie des mittleren Bodenniveaus. D bezeichnet die oberste Linie der Kammer. Die Werte sind angenäherte Strichmitten nahe den Rändern.</p>
+    <table>
+      <thead><tr><th>Seite</th><th>x</th><th>y Decke</th><th>y Referenz</th></tr></thead>
+      <tbody>
+        <tr><td>Nordwest</td><td>153</td><td>181,5</td><td>850,5</td></tr>
+        <tr><td>Nordost</td><td>1240</td><td>73,5</td><td>852,5</td></tr>
+        <tr><td>Südwest</td><td>1845</td><td>350,0</td><td>878,5</td></tr>
+        <tr><td>Südost</td><td>728</td><td>295,5</td><td>882,5</td></tr>
+      </tbody>
+    </table>
+    <p>Die Höhendifferenz über die Wandlänge L beträgt näherungsweise <code>[(R−D)Ost − (R−D)West] × L × 25,4 / (50 × |xOst−xWest|)</code>. Für Nord gilt L = 412,59 Zoll, für Süd 412,53 Zoll. Wir führen die Steigung bis zu den Wänden fort.</p>
+    <p>Verschieben wir jeden der vier y-Werte pro Wand um höchstens 2 Pixel, kann sich der Anstieg um bis zu 1,6 mm pro Wand ändern. Dieser Versuch erfasst weder die Verzerrung des Drucks noch die Unsicherheit der historischen Vermessung. Auch der Grundriss ist nur näherungsweise rechteckig.</p>
+  </details>
+</section>
+<section id="quellen">
+  <span class="tag">03 &nbsp; / &nbsp; Zurück zum Bauwerk</span>
+  <h2>Welche Messung fehlt?</h2>
+  <p class="lead">An der Südwand brauchen wir Boden und Deckenunterseite senkrecht übereinander, im selben Höhenbezug. Interessant sind beide Enden, die Mitte und der Bereich östlich davon. Mit diesen Profilen ließe sich testen, wo die fehlenden Millimeter entstehen.</p>
+  <div class="pair">
+    <div>
+      <h3>Der nächste Vergleich</h3>
+      <p>Die Kampagne von 2024 erfasste auch die Königskammer. Die genannten Orthofotos mit einem Pixel pro Millimeter beschreiben die Bildauflösung. Für diese Gegenprobe fehlen uns zugeordnete Höhen, unabhängige Kontrollpunkte und die Unsicherheit der Messung.</p>
+      <p class="note">Vorläufige historische Studie. Der digitale Zwilling behält seine vereinfachte Decke. Die Ablesepunkte beziehen sich ausschließlich auf die Druckseiten.</p>
+      <div class="links"><button id="download">↓ Daten und Rechenprobe · JSON</button><a href="https://alexanderr1991.github.io/GIZA/plateau.html#cheops/king">Königskammer in 3D ↗</a></div>
+    </div>
+    <div>
+      <h3>Quellen zum Nachlesen</h3>
+      <ol>
+        <li>C. Piazzi Smyth, <i>Life and Work at the Great Pyramid</i>, Band II, 1867. <a href="https://watchtowerdocuments.org/wp-content/documents/1867_Life_and_Work_at_the_Great_Pyramid_02_Smyth_bw.pdf#page=159">S. 101–103</a> · Raumhöhen, beschädigte Ecken und Boden.</li>
+        <li>W. M. Flinders Petrie, <i>The Pyramids and Temples of Gizeh</i>, 1883. <a href="https://pdfs.petrieproject.com/cu31924012038927.pdf#page=118">§ 51</a> · Messmethode und Nordkante. <a href="https://pdfs.petrieproject.com/cu31924012038927.pdf#page=121">§§ 54–55</a> · Boden und Höhenbezug. Tafel XIII · <a href="https://pdfs.petrieproject.com/cu31924012038927.pdf#page=297">Nordwand</a> und <a href="https://pdfs.petrieproject.com/cu31924012038927.pdf#page=298">Südwand</a>.</li>
+        <li>A. Ciavatti u. a., <a href="https://doi.org/10.4000/14fx6"><i>Inside the Great Pyramid (2024)</i></a>, 2025, Abs. 3–10 und Abb. 4 · Aufnahmeverfahren und Auswertung.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+<footer><span class="tag">GIZA &nbsp; / &nbsp; Forschungsbericht 03</span><a href="https://alexanderr1991.github.io/GIZA/#folge-03">Alle Forschungsberichte ↑</a></footer>
+<script id="data" type="application/json">
+{
+  "smyth_in_W_mid_E": {"south":[229.9,229.5,230.8],"north":[229.2,229.7,230.8]},
+  "petrie_north_rise_in":0.82,
+  "plate_XIII": {
+    "dpi":144, "drawing_scale_divisor":50,
+    "point_order":["x","ceiling_y","mean_floor_y"],
+    "north":{"page":297,"px":[1864,1114],"inches":412.59,"W":[153,181.5,850.5],"E":[1240,73.5,852.5]},
+    "south":{"page":298,"px":[1916,1124],"inches":412.53,"W":[1845,350,878.5],"E":[728,295.5,882.5],
+      "limits_EW":[713,1857],
+      "floor_xy":[[775,1050],[1070,979.5],[1285,864.5],[1429,834.5],[1569,908.5],[1698,942],[1760,964.5],[1851,998.5]]}
+  }
+}
+</script>
+<script id="math">
+function study(data) {
+  const mm = 25.4, plate = data.plate_XIII, south = plate.south;
+  const [E,W] = south.limits_EW, span = W-E, floor = south.floor_xy;
+  const k = mm*south.inches/(plate.drawing_scale_divisor*span);
+  const line = (a,b,x,i=1) => a[i]+(b[i]-a[i])*(x-a[0])/(b[0]-a[0]);
+  const datum = x => line(south.W,south.E,x,2);
+  const roof = x => line(south.W,south.E,x);
+  function rise(wall) {
+    const {W,E,inches} = plate[wall];
+    return ((E[2]-E[1])-(W[2]-W[1]))*inches*mm/(plate.drawing_scale_divisor*Math.abs(E[0]-W[0]));
+  }
+  function deviation(wall,fraction) {
+    const [west,middle,east] = data.smyth_in_W_mid_E[wall];
+    return mm*(west+(east-west)*fraction-middle);
+  }
+  function ground(x,mode) {
+    if(mode==='flat') return datum(x);
+    const first=floor[0], last=floor.at(-1);
+    if(x<first[0] || x>last[0]){
+      const near=x<first[0]?first:last;
+      if(mode==='level') return near[1]+datum(x)-datum(near[0]);
+      return line(near,x<first[0]?floor[1]:floor.at(-2),x);
+    }
+    const i=Math.max(1,floor.findIndex(p=>p[0]>=x));
+    return line(floor[i-1],floor[i],x);
+  }
+  function change(t,mode) {
+    const x=W-span*t;
+    return k*((ground(x,mode)-roof(x))-(ground(W,mode)-roof(W)));
+  }
+  const positions=floor.map(p=>(W-p[0])/span).reverse();
+  return {rise,deviation,change,positions,k};
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('data').textContent);
+const {rise,deviation,change,positions,k}=study(data);
+const format=(v,d=1)=>v.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sign=v=>(v>0?'+':'−')+format(Math.abs(v),1)+' mm';
+const tags=(x,y,t,cls='',anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}">${t}</text>`;
+const dot=(x,y,r=6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--mint)" stroke="#0a1820" stroke-width="2"/>`;
+const X=t=>74+442*t;
+function axes(levels,Y,d) {
+  return levels.map(v=>`<path class="grid" d="M66 ${Y(v)}H525"/>`+tags(57,Y(v)+6,format(v,d),'','end')).join('')+
+    tags(74,270,'West')+tags(516,270,'Ost');
+}
+function room(wall,t) {
+  // Orientierungsschema mit neun getrennten Deckenfeldern, ohne Vermessungsanspruch.
+  const beams=Array.from({length:9},(_,i)=>{
+    const x=22+28*i,y=67+4*i;
+    return `<g transform="translate(${x} ${y})"><path d="M0 0L83 -44L109 -40L26 4Z" fill="#284754"/>
+      <path d="M26 4L109 -40V-27L26 17Z" fill="#142d39"/>
+      <path d="M0 0L26 4V17L0 13Z" fill="#44636c"/></g>`;
+  }).join('');
+  const side=wall==='south'?[22,171]:[105,127];
+  $('room').innerHTML=`<g fill="none" stroke="#648591" stroke-width=".95" stroke-linejoin="round">
+    <path d="M22 171L105 127L355 163L272 207Z" fill="#18303d"/>
+    <path d="M22 171V80M105 127V36M355 163V72M272 207V116" stroke-dasharray="3 4"/>
+    <path d="M22 171L272 207L355 163V172L272 216L22 180Z" fill="#19313e"/>
+    <path d="M22 171L272 207V216M272 207L355 163"/>${beams}
+    <g transform="translate(${side.join(' ')})" stroke="var(--mint)" stroke-width="1.8">
+      <path d="M0 0L250 36M0 0V-91M${250*t} ${36*t}v-91M250 36V-55"/>
+      ${dot(0,0,4)}${dot(250*t,36*t,4)}${dot(250,36,4)}
+    </g></g><g fill="#b9ced1" font-size="13" font-family="monospace">
+    ${tags(20,201,'W')}${tags(358,191,'O')}${tags(95,18,'N')}${tags(146,218,'S')}
+    </g>`;
+}
+let wall='south';
+function drawHeight(){
+  const t=Number($('station').value)/100;
+  const [w,m,e]=data.smyth_in_W_mid_E[wall], expected=w+t*(e-w), gap=deviation(wall,t);
+  room(wall,t);
+  const Y=v=>230-(v-229)*103;
+  $('side').textContent=(wall==='south'?'Südwand':'Nordwand')+' · 1865';
+  $('percent').textContent=(t*100).toLocaleString('de-DE')+' %';
+  $('station').setAttribute('aria-valuetext',$('percent').textContent+' von Westen');
+  $('difference').textContent=format(Math.abs(gap),2)+' mm';
+  $('direction').textContent=Math.abs(gap)<1e-6?'auf der Verbindungslinie':(gap>0?'unter':'über')+' der Verbindungslinie';
+  $('explain').textContent=wall==='south'?'Der mittlere Wert liegt sogar unter dem niedrigeren der beiden Außenwerte.':'Bei 31,25 % von Westen schneidet die Gerade den Messwert. Die Pfeiltasten erlauben Viertelschritte.';
+  $('heights').innerHTML=axes([229,229.5,230,230.5,231],Y,1)+
+    `<path d="M74 ${Y(w)}L516 ${Y(e)}" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="7 6"/>
+    <path d="M${X(t)} ${Y(expected)}V${Y(m)}" stroke="var(--mint)" stroke-width="2"/>
+    <circle cx="${X(t)}" cy="${Y(expected)}" r="5" stroke="var(--gold)" stroke-width="2" fill="#0c1a21"/>`+
+    dot(74,Y(w))+dot(516,Y(e))+dot(X(t),Y(m),8)+
+    tags(74,Y(w)+(wall==='north'?28:-18),format(w),'label','start')+tags(516,Y(e)-14,format(e),'label','end')+
+    tags(X(t),Y(m)+(gap>=0?29:-16),format(m),'label mint')+tags(295,270,'Mitte');
+}
+function selectWall(id) {
+  wall=id;
+  for(const name of ['north','south']) $(name).setAttribute('aria-pressed',String(name===wall));
+  drawHeight();
+}
+const modes={
+  flat:'Der Boden liegt durchgehend waagerecht. Nur die Deckenlinie verändert die Raumhöhe.',
+  level:'Die abgelesene Bodenlinie läuft an beiden Enden waagerecht bis zur Wand weiter.',
+  extend:'Wir verlängern an beiden Enden das letzte abgelesene Stück mit seiner jeweiligen Steigung.'
+};
+let station=.5, activeMode='level';
+function compare(mode){
+  activeMode=mode;
+  $('midLabel').textContent=station===.5?'Mitte gegenüber West':'58 % gegenüber West';
+  $('center').setAttribute('aria-pressed',String(station===.5));
+  $('offset').setAttribute('aria-pressed',String(station!==.5));
+  for(const name of Object.keys(modes)) $(name).setAttribute('aria-pressed',String(mode===name));
+  const Y=v=>135-v*3.4, pt=t=>X(t)+' '+Y(change(t,mode));
+  const [west,middle,east]=data.smyth_in_W_mid_E.south;
+  const values=[0,(middle-west)*25.4,(east-west)*25.4];
+  $('assumption').textContent=modes[mode];
+  $('mid').textContent=sign(change(station,mode));
+  $('east').textContent=sign(change(1,mode));
+  $('edgeKey').hidden=mode==='flat';
+  const lines=mode==='flat'?`<path d="M${pt(0)}L${pt(1)}"/>`:
+    `<path d="M${positions.map(pt).join('L')}"/><path d="M${pt(0)}L${pt(positions[0])}M${pt(positions.at(-1))}L${pt(1)}" stroke-dasharray="3 3"/>`;
+  $('compare').innerHTML=axes([-30,-15,0,15,30],Y,0)+tags(295,270,'Mitte')+
+    `<g stroke="var(--gold)" stroke-width="2.7" fill="none" stroke-linejoin="round">${lines}</g>`+
+    values.map((v,i)=>dot(X(i===1?station:i/2),Y(v),6)).join('')+
+    tags(88,Y(0)-15,'0','label mint','start')+tags(X(station),Y(values[1])-15,'−10,16','label mint')+
+    tags(510,Y(values[2])-15,'+22,86','label mint','end');
+}
+$('center').onclick=()=>{station=.5;compare(activeMode)};
+$('offset').onclick=()=>{station=.58;compare(activeMode)};
+$('station').oninput=drawHeight;
+$('reset').onclick=()=>{$('station').value=50;drawHeight()};
+for(const id of ['south','north']) $(id).onclick=()=>selectWall(id);
+for(const id of Object.keys(modes)) $(id).onclick=()=>compare(id);
+$('points').textContent=data.plate_XIII.south.floor_xy.map(([x,y])=>'('+x+' | '+format(y)+')').join(' · ');
+$('riseN').textContent='≈ '+format(rise('north'))+' mm';
+$('riseS').textContent='≈ '+format(rise('south'))+' mm';
+$('download').onclick=()=>{
+  const results={
+    source:'https://alexanderr1991.github.io/GIZA/berichte/03.html',
+    status:'Grafische Gegenprobe an historischen Quellen. Keine 3D-Messpunkte.',
+    sources:Array.from(document.querySelectorAll('#quellen li a'),a=>a.href),
+    inputs:data, formulas:study.toString(), mm_per_px:k,
+    wall_rise_mm:{north:rise('north'),south:rise('south')},
+    line_minus_mid_mm:{north:deviation('north',.5),south:deviation('south',.5)},
+    south_relative_to_west_mm:Object.entries(modes).map(([id,assumption])=>({
+      id,assumption,mid:change(.5,id),east:change(1,id),at_58_percent:change(.58,id)
+    }))
+  };
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(results,null,2)+'\n'],{type:'application/json'}));
+  link.download='GIZA-03-Koenigskammer.json';
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+selectWall('south');compare('level');
+</script>
+</body>
+</html>
