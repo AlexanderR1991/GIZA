@@ -51,12 +51,6 @@ The Edfu plan is the scan from the 1893 book. The other three images are the 960
 - [P5, March 2025, figures 23 and 25](https://pyramiden-jelitto.de/p5-manual-03-2025.pdf#page=108) · The projection and triangle comparison in `sun-model.js` use the coordinates in Hans Jelitto’s model. [Rechenweg / Calculations](../research/silizium/README.md).
 - [Heit el-Ghurab, wall 7419](https://austriaca.at/0xc1aa5572%200x0023894d.pdf#page=36) · The two-door diagram in `human-computer.html` illustrates the account by Lehner and Tavares, pp. 203–206. It is schematic.
 
-## Von Gizeh zur Venus / From Giza to Venus
-
-- `media/globe.webp` uses the [Magellan C3-MDIR mosaic](https://astrogeology.usgs.gov/search/map/venus_magellan_global_c3_mdir_mosaic_2025m) with illustrative lighting, colour and a mask for gaps. [Rendering script](https://github.com/AlexanderR1991/Vera/blob/bd0b523febe7e534dd1c1f30cfd86ea595f6b7c7/scripts/venus-figures.mjs).
-- `media/a3.jpg` is the [Maxwell A3 measurement plate](https://github.com/AlexanderR1991/VENUS/blob/main/research/PIA00149-A3.jpg) shown in the expandable VENUS section. The red circle marks a user-selected region. The arrows refer to shifts across the full field.
-- `media/ocean.png` · NASA/JPL Magellan and USGS Astrogeology, [GTDR v2](https://astrogeology.usgs.gov/search/map/venus_magellan_global_topography_4641m). Hypothetical water level with illustrative colour and lighting. [Method](https://github.com/AlexanderR1991/VENUS/tree/main/research/water).
-
 ## Forschungsberichte / Research reports
 
 - `berichte/plateau.svg` · Eigene Darstellung der Pyramiden mit Höhenlinien aus dem [SRTM-Raster](../research/earth/README.md) und den GIZA-Modellmitten. Die Darstellung dient der Orientierung.

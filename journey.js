@@ -7,6 +7,7 @@ import {plateau} from './plateau.js'
 import {chapters,detail} from './stations.js'
 
 const $=id=>document.getElementById(id)
+const embedded=document.documentElement.classList.contains('embedded')
 const en=document.documentElement.lang==='en', t=(de,english)=>en?english:de
 const canvas=$('model'), stage=$('viewport'), scene=new T.Scene()
 const camera=new T.PerspectiveCamera(40,1,.1,10000)
@@ -96,7 +97,17 @@ function resize() {
 }
 function go(path) {
   if(location.hash==='#'+path) route()
+  else if(embedded) location.replace('#'+path)
   else location.hash=path
+}
+if(embedded) {
+  // Keep the dialog's chapter changes out of the parent page's back stack.
+  $('welt').addEventListener('click',e=>{
+    const anchor=e.target.closest('a[href^="#"]')
+    if(!anchor||e.button!==0||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey) return
+    e.preventDefault()
+    go(anchor.hash.slice(1))
+  })
 }
 function pinPath(p) {
   if(mode==='nil' && (p.id==='giza'||p.id==='zawyet')) return p.id==='giza'?'gizeh':'zawyet'
@@ -209,6 +220,10 @@ function copy() {
     a.textContent=title+' ›'
     $('sources').append(a)
   }
+  if(embedded) for(const a of $('welt').querySelectorAll('a:not([href^="#"])')){
+    a.target='_blank'
+    a.rel='noopener'
+  }
 }
 function route(){
   const [key,id]=location.hash.slice(1).split('/')
@@ -233,10 +248,11 @@ function route(){
     else a.removeAttribute('aria-current')
   }
   copy()
+  $('welt').querySelector('aside').scrollTop=0
   buildPins()
   resize()
   home()
-  if(key && Object.hasOwn(chapters,key) && !document.body.classList.contains('big') &&
+  if(!embedded && key && Object.hasOwn(chapters,key) && !document.body.classList.contains('big') &&
     ($('welt').getBoundingClientRect().top<0 || stage.getBoundingClientRect().bottom>innerHeight)) $('welt').scrollIntoView()
 }
 $('station').onchange=e=>go(e.target.value)
@@ -271,7 +287,12 @@ $('further').onclick=()=>zoom(4/3)
 $('reset').onclick=()=>go(mode)
 $('north').onclick=()=>home(true)
 $('expand').onclick=toggleSize
-addEventListener('keydown',e=>{if(e.key==='Escape' && document.body.classList.contains('big')) toggleSize()})
+addEventListener('keydown',e=>{
+  if(e.key!=='Escape') return
+  if(document.body.classList.contains('big')) toggleSize()
+  else if(embedded && window.parent!==window && location.origin!=='null')
+    window.parent.postMessage('giza:plateau:close',location.origin)
+})
 canvas.onkeydown=e=>{
   const action={ArrowLeft:()=>rotate(.13,0),ArrowRight:()=>rotate(-.13,0),ArrowUp:()=>rotate(0,.1),
     ArrowDown:()=>rotate(0,-.1),'+':()=>zoom(.8),'=':()=>zoom(.8),'-':()=>zoom(1.25),Home:()=>go(mode)}[e.key]
