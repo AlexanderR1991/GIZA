@@ -4,6 +4,14 @@
 
 Die Karte lädt das Ortsregister direkt. Die Sammlung, der Suchindex, die Marker und die Zähler ändern sich mit dem Register. Auf der Karte führt „Wissen ergänzen“ zu einem lokalen Entwurf pro Ort und Browser. Die JSON-Datei kann für eine Prüfung exportiert werden. Ein Entwurf ist kein freigegebener Fund. Bitte nur veröffentlichungsfähige Quellen, keine persönlichen Daten oder sensiblen Fundorte in öffentliche Beiträge übernehmen.
 
+## Forschungsberichte ergänzen
+
+Die [deutsche Liste](https://alexanderr1991.github.io/GIZA/berichte.html), die [englische Übersicht](https://alexanderr1991.github.io/GIZA/reports.html), die drei jüngsten Ausgaben in der Sammlung und die Kartensuche nutzen gemeinsam [berichte.json](berichte.json). Die Folgenummer bleibt dauerhaft erhalten. Sie bestimmt die Reihenfolge auch dann, wenn mehrere Berichte am selben Tag erscheinen.
+
+1. Die geprüfte Webfassung als eigenständig lesbare Datei ablegen, z. B. `berichte/03.html`. Eine Rückverknüpfung auf `../berichte.html#folge-03` einfügen. Vorläufige Ergebnisse kennzeichnen. Interne Unterlagen und Vorschläge für die Karte bleiben privat.
+2. Einen Eintrag mit eindeutiger positiver `number`, ISO-Datum `date`, Textsprache `language`, `title`, `summary` und `topics` ergänzen. Für Titel, Kurztext und jedes Thema ein Paar aus Deutsch und Englisch verwenden. `keywords` ergänzt Synonyme für die Suche. `cover` ist der Dateiname einer eigenen SVG im selben Ordner wie der Bericht, ohne Endung. Standard ist `plateau`.
+3. Mit `node tests/test_map.mjs` und `python3 tests/check_map.py` prüfen. Neue Messwerte durchlaufen weiterhin das gesonderte [Prüfverfahren](../AGENTS.md).
+
 ## Eintrag prüfen
 
 1. Im Objekt `sources` einen stabilen Schlüssel mit `name` und einer öffentlich prüfbaren HTTPS-Adresse `url` ergänzen. Autor, Abschnitt oder Messreihe nennen. Originalquelle und eigene Rechnung unterscheiden.

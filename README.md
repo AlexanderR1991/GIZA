@@ -1,6 +1,6 @@
 # GIZA · Gizeh erkunden
 
-[**Interaktive Karte**](https://alexanderr1991.github.io/GIZA/) · [English](https://alexanderr1991.github.io/GIZA/en.html) · [3D-Plateau](https://alexanderr1991.github.io/GIZA/plateau.html) · [Studien](research/README.md) · [Wissen ergänzen](site/README.md)
+[**Interaktive Karte**](https://alexanderr1991.github.io/GIZA/) · [Forschungsberichte](https://alexanderr1991.github.io/GIZA/berichte.html) · [English](https://alexanderr1991.github.io/GIZA/en.html) · [3D-Plateau](https://alexanderr1991.github.io/GIZA/plateau.html) · [Studien](research/README.md) · [Wissen ergänzen](site/README.md)
 
 Wähle einen Ort auf dem Satellitenbild oder folge dem Nil vom Delta bis nach Assuan. Vergleiche Grundseiten, Neigungen und Volumina. Ein Klick auf **Messen** zeigt, wie weit zwei Orte voneinander entfernt sind und in welcher Richtung der zweite liegt. Die Karte trennt historische Messberichte, abgeleitete Rechnungen und offene Hypothesen.
 

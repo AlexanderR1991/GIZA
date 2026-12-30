@@ -1,3 +1,4 @@
+import './test_giza_reports.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {local,measure,project,unproject,onPlateau,three} from '../site/giza-geo.js'

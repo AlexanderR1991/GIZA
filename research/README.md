@@ -1,6 +1,6 @@
 # Gizeh und das Niltal
 
-[Interaktive Karte](https://alexanderr1991.github.io/GIZA/) · [English map](https://alexanderr1991.github.io/GIZA/en.html) · [Dreidimensionales Plateau](https://alexanderr1991.github.io/GIZA/plateau.html) · [Orte und Quellen als JSON](../site/giza-knowledge.json)
+[Interaktive Karte](https://alexanderr1991.github.io/GIZA/) · [Forschungsberichte](https://alexanderr1991.github.io/GIZA/berichte.html) · [English map](https://alexanderr1991.github.io/GIZA/en.html) · [Dreidimensionales Plateau](https://alexanderr1991.github.io/GIZA/plateau.html) · [Orte und Quellen als JSON](../site/giza-knowledge.json)
 
 **Wie misst man einen Ort, wenn Teile des Bauwerks fehlen?** Die Messbücher halten fest, an welchen Stellen die Forscher tatsächlich gemessen haben. Die Modelle ergänzen Linien und Flächen. In den Gegenproben ändern wir eine Annahme und prüfen, wie stark sich das Ergebnis verschiebt.
 
