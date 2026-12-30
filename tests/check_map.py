@@ -11,6 +11,57 @@ from urllib.request import urlopen
 from playwright.sync_api import expect, sync_playwright
 
 
+def check_reports(page, en, width):
+    get = page.locator
+    reports = json.loads(Path("site/berichte.json").read_text())
+    numbers = sorted(r["number"] for r in reports)
+    archive = "reports.html" if en else "berichte.html"
+    get("#collection").click()
+    expect(get("#latest-reports a")).to_have_count(min(3, len(numbers)))
+    expect(get(".report-shelf > a")).to_have_attribute("href", archive)
+    get("#find").click()
+    get("#query").fill("Issue 02" if en else "Folge 02")
+    expect(get('#results a[href="berichte/02.html"]')).to_be_visible()
+    get("#finder .close").click()
+    get("header .reports").click()
+    expect(get("#list li")).to_have_count(len(numbers))
+    assert page.url.endswith(archive)
+    assert page.evaluate("document.documentElement.scrollWidth") <= width
+    expect(get("#list li").first).to_have_id(f"folge-{numbers[-1]:02d}")
+    get("#order").select_option("asc")
+    expect(get("#list li").first).to_have_id(f"folge-{numbers[0]:02d}")
+    get("#query").fill("02")
+    expect(get("#list li")).to_have_count(1)
+    get("#topic").select_option("Vermessung")
+    expect(get("#empty")).to_be_visible()
+    get("#topic").select_option("Nordfront")
+    expect(get("#folge-02")).to_be_visible()
+    page.reload()
+    expect(get("#query")).to_have_value("02")
+    expect(get("#topic")).to_have_value("Nordfront")
+    get("#clear").click()
+    expect(get("#list li")).to_have_count(len(numbers))
+    for n in ("02", "01"):
+        row = get("#folge-"+n)
+        assert row.locator("img").evaluate("async img=>{img.loading='eager';await img.decode();return img.naturalWidth>0}")
+        with page.expect_download() as downloaded:
+            row.locator(".save").click()
+        assert downloaded.value.path().read_bytes() == Path("site/berichte/"+n+".html").read_bytes()
+        row.locator("h2 a").click()
+        expect(get("h1")).to_have_text(next(r["title"][0] for r in reports if r["number"] == int(n)))
+        assert page.evaluate("document.documentElement.scrollWidth") <= width
+        if n == "02":
+            expect(get("#winner")).to_contain_text("liegt um")
+            get("#oldSky").click()
+            expect(get("#oldSky")).to_have_attribute("aria-pressed", "true")
+        else:
+            expect(get("#dist")).to_have_text("26,74 m")
+            get("#flip").click()
+            expect(get("#dist")).to_have_text("81,12 m")
+        get("header .archive").click()
+        expect(get("li[aria-current=location]")).to_have_id("folge-"+n)
+
+
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -105,6 +156,7 @@ with sync_playwright() as pw:
         get("#plateau").click()
         expect(get("#photo")).to_be_visible()
         expect(get("#place-name")).to_have_text("Khufu" if en else "Cheops")
+        check_reports(page, en, w)
         assert not errors, errors
         print("GIZA map OK", w, "EN" if en else "DE", flush=True)
         page.close()

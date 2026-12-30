@@ -174,3 +174,16 @@ dialog::backdrop{background:#02090cb3;backdrop-filter:blur(4px)}
 .brand small{display:block;color:var(--muted);font:11px/1.1 var(--serif);letter-spacing:.015em}
 .venus{font:12px var(--mono);letter-spacing:.1em;color:var(--gold)}
 @media(max-width:610px){.venus{font-size:10px;letter-spacing:0}.world{display:none}}
+.reports{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;flex-shrink:0}
+.reports svg{width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:1.55;stroke-linejoin:round}
+.report-shelf{border:1px solid var(--line);border-radius:8px;padding:0 14px;background:#14232c;margin:18px 0}
+.report-shelf>a{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:13px 0}
+.report-shelf>a strong{font:20px/1.1 var(--serif);color:var(--gold)}
+.report-shelf>a span{font-size:12px;color:var(--aqua)}
+#latest-reports .book{padding:10px 0}
+@media(max-width:1160px){header{gap:15px}#find{width:auto}#find kbd{display:none}}
+@media(max-width:1040px){#find span{display:none}#find{width:38px;height:38px;padding:9px}}
+@media(max-width:710px){header{gap:10px}.reports span{display:none}.reports{width:38px}}
+@media(min-width:440px) and (max-width:570px){.reports span{display:inline}.reports{width:auto}}
+@media(max-width:405px){header{gap:7px;padding-inline:8px}h1{font-size:18px}.reports{width:32px}.brand svg{width:26px}}
+@media(max-width:355px){header{gap:5px;padding-inline:5px}.brand svg{width:21px}h1{font-size:16px}}
