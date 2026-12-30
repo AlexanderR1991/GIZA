@@ -20,7 +20,7 @@ header nav{margin-left:auto;justify-content:flex-start;gap:8px 18px}
 </style></head>
 <body id="anfang"><header>
 <a class="mark" href="https://alexanderr1991.github.io/GIZA/" aria-label="Zur GIZA-Karte"><svg width="51" height="32" viewBox="0 0 51 32" fill="none" stroke="#ffcd89" stroke-width="1.25" aria-hidden="true"><path d="M1 28L21 3L40 28ZM21 3L15 28M30 15L35 9L50 28H40"/></svg> GIZA <sup>01</sup></a>
-<a class="archive" href="../berichte.html#folge-01">← Forschungsberichte</a>
+<a class="archive" href="../index.html#folge-01">← Forschungsberichte</a>
 <nav><a href="#orbit">Orion</a><a href="#feld">Plateau</a><a href="#kammer">Kammer</a><a href="#arbeit">Grabungen</a><a href="#messungen">Messungen</a><a href="#daten">Daten</a></nav>
 </header>
 <main><div class="hero"><div class="eyebrow">Vorläufiger Forschungsbericht 01 <span>30. Dezember 2026</span></div>
@@ -128,7 +128,7 @@ header nav{margin-left:auto;justify-content:flex-start;gap:8px 18px}
 <p class="note">Die Rechnungen dienen dem Vergleich. Die Messbücher und die Geometrie des 3D-Modells bleiben unverändert.</p>
 </section>
 </main>
-<footer><a class="archive" href="../berichte.html#folge-01">← Forschungsberichte</a>
+<footer><a class="archive" href="../index.html#folge-01">← Forschungsberichte</a>
 <a href="02.html">Folge 02 · Orion oder Stier? →</a>
 <a href="https://alexanderr1991.github.io/GIZA/">Zur GIZA-Karte</a>
 <a href="#anfang">Nach oben ↑</a>
@@ -137,7 +137,7 @@ header nav{margin-left:auto;justify-content:flex-start;gap:8px 18px}
 'use strict';
 if (location.protocol==='file:') {
   const online='https://alexanderr1991.github.io/GIZA/berichte/';
-  for (const a of document.querySelectorAll('a[href^="../berichte.html"],a[href^="01.html"],a[href^="02.html"]')) {
+  for (const a of document.querySelectorAll('a[href^="../index.html"],a[href^="01.html"],a[href^="02.html"]')) {
     a.href=new URL(a.getAttribute('href'),online).href;
   }
 }

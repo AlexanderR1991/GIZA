@@ -1,10 +1,12 @@
 # GIZA · Gizeh erkunden
 
-[**Interaktive Karte**](https://alexanderr1991.github.io/GIZA/) · [Forschungsberichte](https://alexanderr1991.github.io/GIZA/berichte.html) · [English](https://alexanderr1991.github.io/GIZA/en.html) · [3D-Plateau](https://alexanderr1991.github.io/GIZA/plateau.html) · [Studien](research/README.md) · [Wissen ergänzen](site/README.md)
+Auf der [GIZA-Karte](https://alexanderr1991.github.io/GIZA/) erkundest du das Plateau, folgst dem Nil und öffnest die 3D-Modelle. Wähle einen Ort für seine Maße, Befunde und offenen Fragen. Mit **Messen** vergleichst du Abstände und Richtungen. Unter **Sammlung** findest du die Studien, Messbücher und Quellen.
 
-Wähle einen Ort auf dem Satellitenbild oder folge dem Nil vom Delta bis nach Assuan. Vergleiche Grundseiten, Neigungen und Volumina. Ein Klick auf **Messen** zeigt, wie weit zwei Orte voneinander entfernt sind und in welcher Richtung der zweite liegt. Die Karte trennt historische Messberichte, abgeleitete Rechnungen und offene Hypothesen.
+Die [Forschungsberichte](https://alexanderr1991.github.io/GIZA/#berichte) stehen direkt unter der Karte. Du kannst sie nach Titel, Thema und Folge durchsuchen, nachrechnen und für unterwegs speichern.
 
-GIZA ist ein eigenständiges Projekt von [Vera](https://alexanderr1991.github.io/Vera/de/). Hier liegen die Ägyptenstudien, die interaktive Karte und die Bauwelt. [VENUS](https://alexanderr1991.github.io/VENUS/) führt den Radarvergleich und die planetare Suche weiter. Die Projekte sind in beiden Richtungen verlinkt.
+[English](https://alexanderr1991.github.io/GIZA/en.html) · [Studien](research/README.md) · [Wissen ergänzen](site/README.md)
+
+GIZA gehört zu [Vera](https://alexanderr1991.github.io/Vera/de/). Hier liegen die Ägyptenstudien, die interaktive Karte und die Bauwelt. [VENUS](https://alexanderr1991.github.io/VENUS/) pflegt die Radarsuche und ihre Vergleichsversuche.
 
 ## Vom Plateau zur Schwelle der Königskammer
 

@@ -1,4 +1,4 @@
-import {archiveURL,getReports,issue,matchesReport,reportFile} from './report-index.js'
+import {getReports,issue,matchesReport,reportFile} from './report-index.js'
 import {forms} from './plateau-data.js'
 import {mapView} from './giza-view.js'
 import {renderMath} from './giza-math.js'
@@ -18,33 +18,44 @@ const venus='https://alexanderr1991.github.io/VENUS/'+t('','en.html')
 const plateau=t('plateau.html','plateau-en.html')
 const studies=t('studien.html','studies.html')
 const kinds={record:t('Befund','Evidence'),math:t('Rechnung','Calculation'),idea:t('Hypothese','Hypothesis')}
-const links=[
-  [plateau+'#gizeh',t('Das Plateau in 3D','3D plateau'),'khufu khafre menkaure queens sphinx'],
-  [plateau+'#cheops/king',t('In die Königskammer','Inside the King’s Chamber'),'khufu'],
-  [plateau+'#form',t('Spitze abtragen · Restvolumen','Remove the apex · Remaining volume'),'khufu khafre menkaure queens red dahshur'],
-  [plateau+'#gizeh/spiegel',t('Die dritte Pyramide · Spiegelprobe','Third pyramid · Mirror test'),'khafre menkaure'],
-  [plateau+'#nil',t('Nildelta und frühere Wasserwege','Nile Delta and former waterways'),'rosetta damietta fork aswan tura heit'],
-  [plateau+'#zawyet/vessel',t('Zawyet · Die Granitwanne öffnen','Zawyet · Open the granite vat'),'zawyet cairo saqqara'],
-  [plateau+'#terra',t('Höhendaten aus TERRA','Elevation data from TERRA'),'sphinx dahshur'],
-  [t('jelitto.html','jelitto-en.html'),t('Hans Jelitto · Sternenkarte und Werk','Hans Jelitto · Sky map and works'),'khufu menkaure'],
-  [plateau+'#planeten',t('Erde, Venus und Merkur im Vergleich','Compare Earth, Venus and Mercury'),'khafre menkaure'],
-  [studies+'#human-computer',t('Tempel, Menschen und Mikrochips','Temples, people and microchips'),'edfu dendera heit'],
-  [t('human-computer.html','human-computer-en.html'),t('Was der Layoutvergleich belegt','Evidence from the layout comparison'),'edfu dendera abusir'],
-  [studies+'#silizium',t('Silizium · Form, Schlüssel und Probe','Silicon · Shape, key and test'),'khufu'],
-  [studies+'#versuche',t('Wo wäre die dritte Pyramide?','Where would the third pyramid be?'),'menkaure'],
-  [src+'plateau/wild-hypotheses.md',t('Zehn offene Thesen und ihre Gegenproben','Ten hypotheses and their tests'),'khufu khafre'],
-  [src+'plateau/knowledge-blocks-20261229.md',t('Merers Logbuch und die Organisation der Baustelle','Merer’s log and construction logistics'),'tura khent gem'],
-  [src+'earth-blind/SITES.md',t('Vergleichsorte · Dahschur bis Aguada Fénix','Control sites · Dahshur to Aguada Fénix'),'dahshur red'],
-  [repo+'/blob/main/docs/gang.md',t('Gänge und Fugen · 82 Messmarken','Passages and joints · 82 survey marks'),'khufu'],
-  [repo+'/blob/main/docs/oben.md',t('Die fünf Räume über der Königskammer','Five rooms above the King’s Chamber'),'khufu'],
-  [repo+'/blob/main/docs/steine.md',t('Stein für Stein · Messbuch','Stone by stone · Survey log'),'khufu aswan'],
-  [repo+'/tree/main/models',t('GIZA 01–07 · Blender-Modelle','GIZA 01–07 · Blender models'),'khufu khafre menkaure'],
-  [src+'README.md',t('Forschungsberichte und Kontrollversuche','Research reports and controls'),''],
-  [repo,t('GIZA · Projekt, Filme und Daten','GIZA · Project, videos and data'),''],
-  [venus+'#atlas',t('VENUS · Zum Radar-Atlas','VENUS · Radar atlas'),''],
-  ['https://alexanderr1991.github.io/Vera/'+t('de','en')+'/',t('Vera · Offene Forschung','Vera · Open research'),'']
+const groups=[
+  [t('3D · Gelände und Bauwerke','3D · Terrain and structures'),[
+    [plateau+'#gizeh',t('Das Plateau in 3D','3D plateau'),'khufu khafre menkaure queens sphinx'],
+    [plateau+'#cheops/king',t('In die Königskammer','Inside the King’s Chamber'),'khufu'],
+    [plateau+'#form',t('Spitze abtragen · Restvolumen','Remove the apex · Remaining volume'),'khufu khafre menkaure queens red dahshur'],
+    [plateau+'#gizeh/spiegel',t('Die dritte Pyramide · Spiegelprobe','Third pyramid · Mirror test'),'khafre menkaure'],
+    [plateau+'#nil',t('Nildelta und frühere Wasserwege','Nile Delta and former waterways'),'rosetta damietta fork aswan tura heit'],
+    [plateau+'#zawyet/vessel',t('Zawyet · Die Granitwanne öffnen','Zawyet · Open the granite vat'),'zawyet cairo saqqara'],
+    [plateau+'#terra',t('Höhendaten aus TERRA','Elevation data from TERRA'),'sphinx dahshur']
+  ]],
+  [t('Himmel, Form und Deutung','Sky, form and interpretation'),[
+    [t('jelitto.html','jelitto-en.html'),t('Hans Jelitto · Sternenkarte und Werk','Hans Jelitto · Sky map and works'),'khufu menkaure'],
+    [plateau+'#planeten',t('Erde, Venus und Merkur im Vergleich','Compare Earth, Venus and Mercury'),'khafre menkaure'],
+    [studies+'#massstab',t('Höhenraster · Vier Auflösungen','Elevation grid · Four resolutions'),'sphinx dahshur'],
+    [studies+'#human-computer',t('Tempel, Menschen und Mikrochips','Temples, people and microchips'),'edfu dendera heit'],
+    [t('human-computer.html','human-computer-en.html'),t('Was der Layoutvergleich belegt','Evidence from the layout comparison'),'edfu dendera abusir'],
+    [studies+'#silizium',t('Silizium · Form, Schlüssel und Probe','Silicon · Shape, key and test'),'khufu'],
+    [studies+'#versuche',t('Wo wäre die dritte Pyramide?','Where would the third pyramid be?'),'menkaure'],
+    [src+'plateau/wild-hypotheses.md',t('Zehn offene Thesen und ihre Gegenproben','Ten hypotheses and their tests'),'khufu khafre']
+  ]],
+  [t('Archiv und Messbücher','Archive and surveys'),[
+    [src+'giza.md',t('Die drei Basismitten und der Spiegelpunkt','Three centres and the mirror point'),'khufu khafre menkaure'],
+    [src+'plateau/knowledge-blocks-20261229.md',t('Merers Logbuch und die Organisation der Baustelle','Merer’s log and construction logistics'),'tura khent gem'],
+    ['https://github.com/AlexanderR1991/VENUS/blob/7c969e3cbf178f6ab3f00360432d95b8be454fbc/research/earth-blind/SITES.md',t('Dahschur bis Aguada Fénix · VENUS','Dahshur to Aguada Fénix · VENUS'),'dahshur red'],
+    [repo+'/blob/main/docs/gang.md',t('Gänge und Fugen · 82 Messmarken','Passages and joints · 82 survey marks'),'khufu'],
+    [repo+'/blob/main/docs/oben.md',t('Die fünf Räume über der Königskammer','Five rooms above the King’s Chamber'),'khufu'],
+    [repo+'/blob/main/docs/steine.md',t('Stein für Stein · Messbuch','Stone by stone · Survey log'),'khufu aswan'],
+    [repo+'/tree/main/models',t('GIZA 01–07 · Blender-Modelle','GIZA 01–07 · Blender models'),'khufu khafre menkaure'],
+    [src+'README.md',t('Studien und Kontrollversuche','Studies and controls'),'']
+  ]],
+  [t('Projekte','Projects'),[
+    [repo,t('GIZA · Projekt, Filme und Daten','GIZA · Project, videos and data'),''],
+    [venus+'#atlas',t('VENUS · Zum Radar-Atlas','VENUS · Radar atlas'),''],
+    ['https://alexanderr1991.github.io/Vera/'+t('de','en')+'/',t('Vera · Offene Forschung','Vera · Open research'),'']
+  ]]
 ]
-const book=([url,label])=>`<a class="book" href="${url}">${label}</a>`
+const links=groups.flatMap(([,items])=>items)
+const book=([url,label])=>`<a class="book" href="${esc(url)}">${label}</a>`
 const at=p=>links.filter(item=>item[2].split(' ').includes(p.id))
 
 
@@ -57,30 +68,27 @@ function init({places,sources}) {
   let active=index.get(location.hash.slice(1))||index.get('khufu')
   let mode='explore',pair=[],filter='',subset=places
   const map=mapView(places,en,clicked,group=>search(group))
-  const archive = [archiveURL(en),t('Forschungsberichte','Research reports')]
+  const archive = ['#berichte',t('Forschungsberichte','Research reports')]
   const reportLink = r=>book([reportFile(r),t('Folge ','Issue ')+issue(r.number)+' · '+esc(lang(r.title))+
     (en && r.language==='de'?' (DE)':'')])
   let reports=[]
-  function latestReports() {
-    const target=$('latest-reports')
-    if(target) target.innerHTML=reports.slice(0,3).map(reportLink).join('')
-  }
   // An unavailable archive must not prevent use of the map.
   getReports().then(entries=>{
     reports=entries
-    latestReports()
     if($('finder').open) results()
   }).catch(error=>console.warn(error))
   function clicked(p) {
     if(mode==='measure') {
       if(!p||pair.length===2) pair=[]
       if(p) pair.push(p)
+      if(pair.length===2) showPanel(true)
       render()
     } else if(p) select(p,false)
   }
   function select(p,center=true,number=-1) {
     active=p
     mode='explore'
+    showPanel(true)
     if(location.hash!=='#'+p.id) history.pushState(null,'','#'+p.id)
     map.activate(p,center)
     render()
@@ -94,7 +102,8 @@ function init({places,sources}) {
     closeIris?.()
     closeIris=undefined
     for(const tab of $('tabs').children) tab.setAttribute('aria-pressed',String(tab.id===mode))
-    $('language').hash=active.id
+    $('language').hash=location.hash
+    syncTools()
     map.survey(mode==='measure'?pair:null)
     if(mode==='explore') explore(active)
     if(mode==='measure') ruler()
@@ -200,22 +209,20 @@ function init({places,sources}) {
     }
   }
   function library() {
-    const headings={0:t('3D · Gelände und Bauwerke','3D · Terrain and structures'),7:t('Himmel, Form und Deutung','Sky, form and interpretation'),14:t('Archiv und Messbücher','Archive and surveys'),21:t('Projekte','Projects')}
+    const sections=groups.map(([label,items],i)=>
+      `<details class="group" ${i===0?'open':''}><summary>${label}</summary>${items.map(book).join('')}</details>`).join('')
     panel.innerHTML=`<div class="eyebrow">GIZA · ${places.length} ${t('Orte','places')}</div>
       <h2>${t('Sammlung','Collection')}</h2>
       <p>${total} ${t('Einträge','entries')} · ${Object.keys(sources).length} ${t('Quellen','sources')}</p>
       <div class="actions">${Object.entries(kinds).map(([k,v])=>`<button class="chip" data-kind="${k}">${v} · ${places.reduce((n,p)=>n+p.facts.filter(f=>f.kind===k).length,0)}</button>`).join('')}</div>
       <button class="action" id="browse">${t('Alle Orte anzeigen','Browse all places')} ↗</button>
-      <div class="report-shelf">
-        <a href="${archive[0]}"><strong>${archive[1]}</strong> <span>${t('Alle ansehen','View all')} →</span></a>
-        <div id="latest-reports"></div>
-      </div>
-      ${links.map((link,i)=>`${headings[i]?`<div class="sub">${headings[i]}</div>`:''}${book(link)}`).join('')}
+      <div class="sub">${t('Weiter erkunden','Explore more')}</div>
+      ${sections}
       <div class="sub">${t('Mitforschen','Contribute')}</div>
       <a class="book" href="giza-knowledge.json" download>${t('Orte und Quellen als JSON','Places and sources as JSON')}</a>
       ${book([repo+'/blob/main/site/README.md',t('Einen Ort ergänzen','Add a place')])}
+      ${book([t('en.html','index.html')+location.search+'#'+active.id,t('English','Deutsch')])}
       <button class="match" id="credits">${t('Kartengrundlagen und Bildrechte','Map data and image credits')}</button>`
-    latestReports()
     $('credits').onclick=()=>$('info').showModal()
     $('browse').onclick=()=>search()
     for(const button of panel.querySelectorAll('[data-kind]')) button.onclick=()=>search(places,button.dataset.kind)
@@ -295,7 +302,7 @@ function init({places,sources}) {
       if(matches(archive[1])||matches(t('Berichte','Reports'))) rows.push(book(archive))
       const found=reports.filter(r=>matchesReport(r,term))
       rows.push(...found.slice(0,5).map(reportLink))
-      if(found.length>5) rows.push(book([archive[0]+'?q='+encodeURIComponent(term),
+      if(found.length>5) rows.push(book(['?q='+encodeURIComponent(term)+'#berichte',
         t('Alle Berichte zur Suche','All matching reports')+' ('+found.length+')']))
       rows.push(...links.filter(([,label])=>matches(label)).map(book))
     }
@@ -308,6 +315,11 @@ function init({places,sources}) {
   $('find').onclick=()=>search()
   $('query').oninput=results
   for(const node of [$('results'),panel]) node.addEventListener('click',e=>{
+    if(e.target.closest('a')) {
+      if(node===$('results')) $('finder').close()
+      if(e.target.closest('a').hash==='#berichte') expand(false)
+      return
+    }
     const button=e.target.closest('[data-goto]')
     if(!button) return
     $('finder').close()
@@ -315,19 +327,51 @@ function init({places,sources}) {
     if(mode==='measure'&&subset!==places&&node===$('results')) clicked(p)
     else select(p,true,Number(button.dataset.no??-1))
   })
+  const atlas=$('atlas')
+  const compact=matchMedia('(max-width:850px)')
+  function syncTools() {
+    for(const tab of $('tabs').children) {
+      tab.setAttribute('aria-controls','inspector')
+      tab.setAttribute('aria-expanded',String(tab.id===mode && (!compact.matches || atlas.classList.contains('panel-open'))))
+    }
+  }
+  function showPanel(open) {
+    atlas.classList.toggle('panel-open',open)
+    syncTools()
+  }
+  compact.addEventListener('change',syncTools)
+  $('fold-panel').onclick=()=>{
+    showPanel(false)
+    $(mode).focus({preventScroll:true})
+  }
   for(const b of $('tabs').children) b.onclick=()=>{
+    if(b.id===mode && compact.matches && atlas.classList.contains('panel-open')) {
+      showPanel(false)
+      return
+    }
+    showPanel(true)
     if(b.id==='measure' && mode!=='measure') pair=[]
     mode=b.id
     if(mode==='explore') map.activate(active,true)
     render()
   }
-  for(const b of document.querySelectorAll('.close')) b.onclick=()=>b.closest('dialog').close()
   document.addEventListener('keydown',e=>{
     if(e.key==='/'&&!document.querySelector('dialog[open]')&&!e.target.matches('input,textarea,select')){
       e.preventDefault();search()
     }
   })
-  window.addEventListener('hashchange',()=>select(index.get(location.hash.slice(1))||index.get('khufu')))
+  window.addEventListener('hashchange',()=>{
+    const place=index.get(location.hash.slice(1))
+    if(place) select(place)
+    if(!location.hash) {
+      active=index.get('khufu')
+      mode='explore'
+      map.activate(active,true)
+      showPanel(false)
+      render()
+    }
+    if(location.hash==='#berichte' || location.hash.startsWith('#folge-')) expand(false)
+  })
   $('credit').onclick=()=>$('info').showModal()
   $('info-body').innerHTML=`<p>${t('Gold verbindet die drei Basismitten im historischen Modell. Türkise Punkte markieren weitere Orte. Die gestrichelten Verbindungen zeigen inhaltliche Bezüge, keine rekonstruierten Wege.','Gold connects the three base centres in the historical model. Turquoise points mark other places. Dashed connections are thematic links, not reconstructed routes.')}</p>
     <p>${t('Das Bild ist näherungsweise ausgerichtet. Verwende für Vergleiche der drei Pyramiden die markierten Mittelpunkte. Die Ägyptenkarte zeigt heutige Flussläufe stark vereinfacht.','Image registration is approximate. Use the marked centres to compare the three pyramids. The overview greatly simplifies modern waterways.')}</p>
@@ -335,14 +379,42 @@ function init({places,sources}) {
     <p>Natural Earth · <a href="${repo}/blob/main/data/coast.json">${t('Küsten und Nil','Coasts and Nile')}</a> · ${ref('nile')} · ${ref('giza')}</p>
     ${book([repo+'/blob/main/site/CREDITS.md',t('Alle Bildnachweise','All image credits')])}`
   map.activate(active,true)
+  showPanel(index.has(location.hash.slice(1)))
   render()
-
 }
+
+// The map can fill the viewport without stealing scroll from the reports.
+function expand(open) {
+  $('atlas').classList.toggle('expanded',open)
+  $('berichte').inert=open
+  document.querySelector('footer').inert=open
+  const label=open?t('Karte verkleinern','Reduce map'):t('Karte vergrößern','Enlarge map')
+  $('expand').setAttribute('aria-pressed',String(open))
+  $('expand').setAttribute('aria-label',label)
+  $('expand').title=label
+}
+$('expand').onclick=()=>expand(!$('atlas').classList.contains('expanded'))
+window.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && !event.defaultPrevented && !document.querySelector('dialog[open]')) expand(false)
+})
+
+const world=$('world'), frame=world.querySelector('iframe')
+$('three').onclick=()=>{
+  const delta=$('egypt').getAttribute('aria-pressed')==='true'
+  frame.src=plateau+'?embed=1#'+(delta?'nil':'gizeh')
+  world.showModal()
+}
+world.onclose=()=>frame.removeAttribute('src')
+window.addEventListener('message',e=>{
+  if(e.origin===location.origin && e.source===frame.contentWindow && e.data==='giza:plateau:close') world.close()
+})
+for(const b of document.querySelectorAll('.close')) b.onclick=()=>b.closest('dialog').close()
 
 fetch('giza-knowledge.json').then(res=>{
   if(!res.ok) throw new Error(String(res.status))
   return res.json()
 }).then(init).catch(error=>{
   console.error(error)
+  $('atlas').classList.add('panel-open')
   panel.innerHTML='<p>'+t('Die Karte konnte nicht geladen werden.','Map could not load.')+'</p>'+book([plateau,t('3D-Welt öffnen','Open 3D world')])+book([src+'README.md',t('Forschung öffnen','Open archive')])
 })

@@ -62,7 +62,7 @@ header nav{margin-left:auto;justify-content:flex-start;gap:8px 18px}
 <body id="top">
 <header>
 <a class="mark" href="https://alexanderr1991.github.io/GIZA/" aria-label="Zur GIZA-Karte"><svg width="48" height="32" viewBox="0 0 52 32" fill="none" stroke="#f9cb94" stroke-width="1.25" aria-hidden="true"><path d="M1 28L21 3L40 28ZM21 3L15 28M30 15L35 9L50 28H40"/></svg> GIZA <sup>02</sup></a>
-<a class="archive" href="../berichte.html#folge-02">← Forschungsberichte</a>
+<a class="archive" href="../index.html#folge-02">← Forschungsberichte</a>
 <nav><a href="#himmel">Himmel</a><a href="#katalog">Katalog</a><a href="#kammer">Königskammer</a><a href="#giebel">Nordfront</a><a href="#ost">Mykerinos</a><a href="#daten">Daten</a></nav>
 </header>
 <main><div class="hero">
@@ -182,7 +182,7 @@ header nav{margin-left:auto;justify-content:flex-start;gap:8px 18px}
 <p class="refs"><a href="https://heasarc.gsfc.nasa.gov/FTP/heasarc/dbase/tdat_files/heasarc_hipparcos.tdat.gz">NASA · Hipparcos 1997</a><a href="https://heasarc.gsfc.nasa.gov/FTP/heasarc/dbase/tdat_files/heasarc_hipnewcat.tdat.gz">NASA · Neuauswertung 2007</a></p>
 <pre class="code">python himmel.py heasarc_hipparcos.tdat.gz heasarc_hipnewcat.tdat.gz &gt; vergleich.json</pre>
 <p class="note">Die Berechnungen ergänzen den ersten Bericht. Die Archivvergleiche erfolgten in Kenntnis der bisherigen Lesart. Die Messbücher und die Geometrie des 3D-Modells bleiben unverändert.</p></section>
-</main><footer><a class="archive" href="../berichte.html#folge-02">← Forschungsberichte</a>
+</main><footer><a class="archive" href="../index.html#folge-02">← Forschungsberichte</a>
 <a href="01.html">← Folge 01 · Wo liegt der dritte Stern?</a>
 <a href="https://alexanderr1991.github.io/GIZA/">Zur GIZA-Karte</a>
 <a href="#top">Nach oben ↑</a>
@@ -191,7 +191,7 @@ header nav{margin-left:auto;justify-content:flex-start;gap:8px 18px}
 'use strict';
 if (location.protocol==='file:') {
   const online='https://alexanderr1991.github.io/GIZA/berichte/';
-  for (const a of document.querySelectorAll('a[href^="../berichte.html"],a[href^="01.html"],a[href^="02.html"]')) {
+  for (const a of document.querySelectorAll('a[href^="../index.html"],a[href^="01.html"],a[href^="02.html"]')) {
     a.href=new URL(a.getAttribute('href'),online).href;
   }
 }

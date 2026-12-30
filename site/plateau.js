@@ -3,6 +3,14 @@ import {forms, elevations} from './plateau-data.js'
 const radii = [6371,6051.8,2439.7]
 export const volume = p => p.side**2*p.height/3
 export const difference = i => 100*(volume(forms[0])/volume(forms[i])/(radii[0]/radii[i])**3-1)
+// Reflect the third centre across the Cheops–Chephren axis. The first is (0,0).
+export function mirrorPoint() {
+  const [,b,c]=forms, dx=c.x-b.x, dz=c.z-b.z
+  const dot=(b.x*dx+b.z*dz)/(b.x**2+b.z**2)
+  const x=b.x+2*dot*b.x-dx, z=b.z+2*dot*b.z-dz
+  return {x,z,separation:Math.hypot(x-c.x,z-c.z)}
+}
+
 const east = i => (i/3600+31.1-31.134204)*96506.43
 const south = j => (29.979180-30+j/3600)*110852.09
 const level = i => elevations[i]-2-59
@@ -129,10 +137,8 @@ export function plateau(T,en,mode,fraction) {
   }
   if(mode==='gizeh') {
     group.add(trace(T,forms.map(p=>[p.x,166,p.z])))
-    // Reflect only the third centre across the line G1–G2, as in the radar control.
     const [,b,c]=forms, dx=c.x-b.x, dz=c.z-b.z
-    const dot=(b.x*dx+b.z*dz)/(b.x**2+b.z**2)
-    const mx=b.x+2*dot*b.x-dx, mz=b.z+2*dot*b.z-dz, edge=c.side/2
+    const {x:mx,z:mz}=mirrorPoint(), edge=c.side/2
     mirror=new T.Group()
     mirror.visible=false
     const cyan=0x70edff
