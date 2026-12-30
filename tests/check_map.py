@@ -39,10 +39,13 @@ with sync_playwright() as pw:
         get = page.locator
         home = base + ("en.html" if en else "index.html")
         assert page.goto(home).ok
+        assert page.title().endswith(" · GIZA")
         expect(get("#place-name")).to_have_text("Khufu" if en else "Cheops")
         assert get("#photo").evaluate("async img=>{await img.decode();return img.naturalWidth===2048}")
         assert page.evaluate("document.documentElement.scrollWidth") <= w
         assert get("#panel").evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+        get("[data-place=heit]").click()
+        assert page.url.endswith("#heit")
         get("[data-place=khafre]").click()
         assert page.url.endswith("#khafre")
         get("#math summary").first.click()
@@ -101,6 +104,7 @@ with sync_playwright() as pw:
         expect(get("#egypt")).to_have_attribute("aria-pressed", "true")
         get("#plateau").click()
         expect(get("#photo")).to_be_visible()
+        expect(get("#place-name")).to_have_text("Khufu" if en else "Cheops")
         assert not errors, errors
         print("GIZA map OK", w, "EN" if en else "DE", flush=True)
         page.close()
