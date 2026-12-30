@@ -56,3 +56,8 @@ The Edfu plan is the scan from the 1893 book. The other three images are the 960
 - `media/globe.webp` uses the [Magellan C3-MDIR mosaic](https://astrogeology.usgs.gov/search/map/venus_magellan_global_c3_mdir_mosaic_2025m) with illustrative lighting, colour and a mask for gaps. [Rendering script](https://github.com/AlexanderR1991/Vera/blob/bd0b523febe7e534dd1c1f30cfd86ea595f6b7c7/scripts/venus-figures.mjs).
 - `media/a3.jpg` is the [Maxwell A3 measurement plate](https://github.com/AlexanderR1991/VENUS/blob/main/research/PIA00149-A3.jpg) shown in the expandable VENUS section. The red circle marks a user-selected region. The arrows refer to shifts across the full field.
 - `media/ocean.png` · NASA/JPL Magellan and USGS Astrogeology, [GTDR v2](https://astrogeology.usgs.gov/search/map/venus_magellan_global_topography_4641m). Hypothetical water level with illustrative colour and lighting. [Method](https://github.com/AlexanderR1991/VENUS/tree/main/research/water).
+
+## Forschungsberichte / Research reports
+
+- `berichte/plateau.svg` · Eigene Darstellung der Pyramiden mit Höhenlinien aus dem [SRTM-Raster](../research/earth/README.md) und den GIZA-Modellmitten. Die Darstellung dient der Orientierung.
+- `berichte/sterne.svg` · Eigene Projektion aus den J2000-Positionen von [Hipparcos, ESA 1997, über NASA HEASARC](https://heasarc.gsfc.nasa.gov/w3browse/all/hipparcos.html). Die Linien markieren die Vergleichsgruppen aus Folge 02. Sternradien und Leuchthöfe sind illustrativ.

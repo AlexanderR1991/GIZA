@@ -1,0 +1,28 @@
+[
+  {
+    "number": 2,
+    "date": "2026-12-30",
+    "language": "de",
+    "title": ["Orion oder Stier?", "Orion or Taurus?"],
+    "summary": [
+      "Welches Sternentrio passt besser zu den drei Pyramiden? Wechsle zwischen zwei Epochen und prüfe, was passiert, wenn zwei nahe Sterne als ein Lichtpunkt zählen.",
+      "Which three stars best match the pyramids? Switch between two epochs and see how the result changes when two nearby stars count as one point of light."
+    ],
+    "topics": [["Sternenhimmel","Stars"],["Nordfront","North face"],["Mykerinos","Menkaure"]],
+    "keywords": ["Hipparcos","Alnilam","Aldebaran","Tauri","Deckenfugen","Königskammer","King’s Chamber","Giebel","Radar","Ultraschall","ultrasound","Ostseite","east face"],
+    "cover": "sterne"
+  },
+  {
+    "number": 1,
+    "date": "2026-12-30",
+    "language": "de",
+    "title": ["Wo liegt der dritte Stern?", "Where is the third star?"],
+    "summary": [
+      "Lege zwei Sterne des Oriongürtels auf Cheops und Mykerinos. Wie nah kommt der dritte der Mitte von Chephren? Rechne mit Petries Messwerten nach.",
+      "Align two stars of Orion’s Belt with Khufu and Menkaure. How close does the third come to the centre of Khafre? Check the result using Petrie’s survey."
+    ],
+    "topics": [["Sternenhimmel","Stars"],["Vermessung","Surveying"],["Königskammer","King’s Chamber"]],
+    "keywords": ["Smyth","Sarkophag","sarcophagus","Truhe","Kupfer","copper","Hafen","harbour","Heit el-Ghurab","Alnitak","Alnilam","Mintaka","Myonen","muons"],
+    "cover": "plateau"
+  }
+]

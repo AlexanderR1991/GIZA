@@ -1,3 +1,4 @@
+import {archiveURL,getReports,issue,matchesReport,reportFile} from './report-index.js'
 import {forms} from './plateau-data.js'
 import {mapView} from './giza-view.js'
 import {renderMath} from './giza-math.js'
@@ -56,6 +57,20 @@ function init({places,sources}) {
   let active=index.get(location.hash.slice(1))||index.get('khufu')
   let mode='explore',pair=[],filter='',subset=places
   const map=mapView(places,en,clicked,group=>search(group))
+  const archive = [archiveURL(en),t('Forschungsberichte','Research reports')]
+  const reportLink = r=>book([reportFile(r),t('Folge ','Issue ')+issue(r.number)+' · '+esc(lang(r.title))+
+    (en && r.language==='de'?' (DE)':'')])
+  let reports=[]
+  function latestReports() {
+    const target=$('latest-reports')
+    if(target) target.innerHTML=reports.slice(0,3).map(reportLink).join('')
+  }
+  // An unavailable archive must not prevent use of the map.
+  getReports().then(entries=>{
+    reports=entries
+    latestReports()
+    if($('finder').open) results()
+  }).catch(error=>console.warn(error))
   function clicked(p) {
     if(mode==='measure') {
       if(!p||pair.length===2) pair=[]
@@ -163,11 +178,16 @@ function init({places,sources}) {
       <p>${total} ${t('Einträge','entries')} · ${Object.keys(sources).length} ${t('Quellen','sources')}</p>
       <div class="actions">${Object.entries(kinds).map(([k,v])=>`<button class="chip" data-kind="${k}">${v} · ${places.reduce((n,p)=>n+p.facts.filter(f=>f.kind===k).length,0)}</button>`).join('')}</div>
       <button class="action" id="browse">${t('Alle Orte anzeigen','Browse all places')} ↗</button>
+      <div class="report-shelf">
+        <a href="${archive[0]}"><strong>${archive[1]}</strong> <span>${t('Alle ansehen','View all')} →</span></a>
+        <div id="latest-reports"></div>
+      </div>
       ${links.map((link,i)=>`${headings[i]?`<div class="sub">${headings[i]}</div>`:''}${book(link)}`).join('')}
       <div class="sub">${t('Mitforschen','Contribute')}</div>
       <a class="book" href="giza-knowledge.json" download>${t('Orte und Quellen als JSON','Places and sources as JSON')}</a>
       ${book([repo+'/blob/main/site/README.md',t('Einen Ort ergänzen','Add a place')])}
       <button class="match" id="credits">${t('Kartengrundlagen und Bildrechte','Map data and image credits')}</button>`
+    latestReports()
     $('credits').onclick=()=>$('info').showModal()
     $('browse').onclick=()=>search()
     for(const button of panel.querySelectorAll('[data-kind]')) button.onclick=()=>search(places,button.dataset.kind)
@@ -232,7 +252,7 @@ function init({places,sources}) {
     $('query').focus()
   }
   function results() {
-    const query=norm($('query').value.trim())
+    const term=$('query').value.trim(),query=norm(term)
     const matches=s=>norm(s).includes(query)
     for(const b of $('filters').children) b.setAttribute('aria-pressed',String(filter===b.dataset.kind))
     const rows=[],facts=[]
@@ -243,7 +263,14 @@ function init({places,sources}) {
           facts.push(`<button class="match" data-goto="${p.id}" data-no="${i}">${esc(lang(f.title))}<small>${name(p)} · ${kinds[f.kind]}</small></button>`)
       })
     }
-    if(query&&!filter&&subset===places) rows.push(...links.filter(([,label])=>matches(label)).map(book))
+    if(query&&!filter&&subset===places) {
+      if(matches(archive[1])||matches(t('Berichte','Reports'))) rows.push(book(archive))
+      const found=reports.filter(r=>matchesReport(r,term))
+      rows.push(...found.slice(0,5).map(reportLink))
+      if(found.length>5) rows.push(book([archive[0]+'?q='+encodeURIComponent(term),
+        t('Alle Berichte zur Suche','All matching reports')+' ('+found.length+')']))
+      rows.push(...links.filter(([,label])=>matches(label)).map(book))
+    }
     $('results').innerHTML=rows.concat(facts).join('')||`<p>${t('Keine Treffer. Versuche ein anderes Wort.','No results. Try another word.')}</p>`
     $('results').scrollTop=0
   }
