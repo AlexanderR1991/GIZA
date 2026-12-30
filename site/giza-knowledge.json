@@ -1,0 +1,396 @@
+{
+  "sources": {
+    "giza": {"name":"GIZA 07 × SRTM","url":"https://github.com/AlexanderR1991/GIZA/blob/main/research/plateau/README.md"},
+    "form": {"name":"GIZA · π, φ, G 1a–c","url":"https://github.com/AlexanderR1991/GIZA/blob/main/research/plateau/form.md"},
+    "nfc": {"name":"Procureur et al. · 2023 · Tab. 1","url":"https://doi.org/10.1038/s41467-023-36351-0"},
+    "void": {"name":"Morishima et al. · Nature 552 · 2017","url":"https://doi.org/10.1038/nature24647"},
+    "king": {"name":"GIZA 07 · G1","url":"https://github.com/AlexanderR1991/GIZA/blob/main/research/plateau/cheops.md"},
+    "stars": {"name":"V. Trimble · 1964 · MIO 10","url":"https://gizamedia.rc.fas.harvard.edu/documents/trimble_mio_10_1964.pdf#page=2"},
+    "globe": {"name":"GIZA 07 · WGS84 / GPMP","url":"https://github.com/AlexanderR1991/GIZA/blob/ecc25fe55aafa3cad1526bc1f2bb54aa1efa0ba4/docs/globus.md"},
+    "base": {"name":"GIZA 07 · Dash & Paulson","url":"https://github.com/AlexanderR1991/GIZA/blob/ecc25fe55aafa3cad1526bc1f2bb54aa1efa0ba4/docs/baselines.md"},
+    "bowl": {"name":"J. Legon · DE 27 · 1993","url":"https://gizamedia.rc.fas.harvard.edu/documents/legon_de_27_1993.pdf#page=5"},
+    "p5": {"name":"Hans Jelitto · P5 · Abb. 23","url":"https://pyramiden-jelitto.de/p5-manual-08-2022.pdf#page=107"},
+    "hans": {"name":"GIZA · Hans Jelitto · P5","url":"https://github.com/AlexanderR1991/GIZA/blob/main/research/silizium/README.md"},
+    "wild": {"name":"GIZA · W01–W10","url":"https://github.com/AlexanderR1991/GIZA/blob/main/research/plateau/wild-hypotheses.md"},
+    "khafre": {"name":"Egypt · Khafre","url":"https://egymonuments.gov.eg/monuments/pyramid-complex-of-khafre-khefren/"},
+    "plateau": {"name":"GIZA 07 · Petrie 1883 §§25–93","url":"https://github.com/AlexanderR1991/GIZA/blob/ecc25fe55aafa3cad1526bc1f2bb54aa1efa0ba4/docs/massstaebe.md"},
+    "angles": {"name":"GIZA · G1 → G2 → G3","url":"https://github.com/AlexanderR1991/GIZA/blob/main/research/giza.md"},
+    "vol": {"name":"GIZA · Hans Jelitto · A/B/C","url":"https://github.com/AlexanderR1991/GIZA/blob/main/research/jelitto/rechnung.md"},
+    "data": {"name":"GIZA 07 · scales.v1.json","url":"https://github.com/AlexanderR1991/GIZA/blob/ecc25fe55aafa3cad1526bc1f2bb54aa1efa0ba4/data/scales.v1.json"},
+    "mfa1": {"name":"MFA Boston · 11.1738","url":"https://collections.mfa.org/objects/230/king-menkaura-mycerinus-and-queen"},
+    "mfa2": {"name":"MFA Boston · 09.200","url":"https://collections.mfa.org/objects/138424/king-menkaura-the-goddess-hathor-and-the-deified-hare-nome"},
+    "sphinx": {"name":"Egypt · Great Sphinx","url":"https://egymonuments.gov.eg/monuments/the-great-sphinx/"},
+    "bed": {"name":"AERA · Sphinx · Fig. 3, 8–11","url":"https://aeraweb.org/projects/who-built-the-sphinx/"},
+    "arce": {"name":"AERA · Sphinx Project","url":"https://aeraweb.org/projects/sphinx/"},
+    "statue": {"name":"Egyptian Museum Cairo · Khafre","url":"https://egyptianmuseumcairo.eg/artefacts/statue-of-khafre/"},
+    "town": {"name":"AERAgram 15 · 2014 · p. 3","url":"https://aeraweb.org/wp-content/uploads/2022/08/aeragram15_1-2.pdf#page=3"},
+    "wall": {"name":"AERA · Wall of the Crow","url":"https://aeraweb.org/wall-of-the-crow/"},
+    "doors": {"name":"Lehner & Tavares · pp. 203–206","url":"https://austriaca.at/0xc1aa5572%200x0023894d.pdf#page=36"},
+    "gem": {"name":"Egypt · Khufu I","url":"https://egymonuments.gov.eg/ar/news/the-grand-egyptian-museum-received-the-first-ship-of-king-khufu/"},
+    "boat": {"name":"Egypt · Khufu II","url":"https://egymonuments.gov.eg/news/the-grand-egyptian-museum-receives-35-large-wooden-pieces-of-the-second-khufu-boat-from-the-pyramid-and-118-pieces-from-the-egyptian-museum-in-tahrir/"},
+    "fleet": {"name":"Grand Egyptian Museum · Khufu","url":"https://gem.eg/en/collection/khufus-boats-museum/"},
+    "sabu": {"name":"Egypt Museum · JE 71295","url":"https://egypt-museum.com/sabu-disk/"},
+    "tura": {"name":"Harrell & Storemyr · 2009 · L6, L7","url":"https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Egypt-Libya/QuarriesEgypt-Harrell2009.pdf#page=46"},
+    "merer": {"name":"P. Tallet · 2017 · App. I · B I–II","url":"https://www.orient-mediterranee.com/wp-content/uploads/2022/04/1705_tallet.pdf#page=6"},
+    "notes": {"name":"GIZA · LOG-001 / LOG-002","url":"https://github.com/AlexanderR1991/GIZA/blob/main/research/plateau/knowledge-blocks-20261229.md"},
+    "wanne": {"name":"GIZA · Zawyet el-Aryan","url":"https://github.com/AlexanderR1991/GIZA/blob/main/research/plateau/wanne.md"},
+    "barsanti": {"name":"A. Barsanti · 1906 · pp. 283–286","url":"https://archive.org/details/annalesduservice07egypuoft/page/283/mode/2up"},
+    "abusir": {"name":"UCL · Abusir","url":"https://www.ucl.ac.uk/museums-static/digitalegypt/abughurab/abusir.html"},
+    "uc": {"name":"UCL · UC 32366 · D","url":"https://www.ucl.ac.uk/museums-static/digitalegypt/abughurab/abusirtranslation1.html"},
+    "saqqara": {"name":"Egypt · Saqqara","url":"https://egymonuments.gov.eg/archaeological-sites/saqqara/"},
+    "djoser": {"name":"Egypt · Djoser","url":"https://egymonuments.gov.eg/en/monuments/the-step-pyramid-complex-of-djoser"},
+    "shaft": {"name":"Egypt · Djoser · 360°","url":"https://egymonuments.gov.eg/en/news/a-virtual-tour-through-the-step-pyramid-complex-of-djoser/"},
+    "bent": {"name":"Egypt · Bent Pyramid","url":"https://egymonuments.gov.eg/en/monuments/the-bent-pyramid/"},
+    "dai": {"name":"DAI · Dahschur · Blatt 4","url":"https://www.dainst.org/fileadmin/Media/Projekte/2684/Dokumente/Mathematik%20im%20alten%20%C3%84gypten.pdf#page=23"},
+    "red": {"name":"Egypt · Red Pyramid","url":"https://egymonuments.gov.eg/monuments/the-red-pyramid"},
+    "nile": {"name":"GIZA · Natural Earth","url":"https://github.com/AlexanderR1991/GIZA/blob/main/research/plateau/nil.md"},
+    "hydro": {"name":"Sheisha et al. · PNAS · 2022","url":"https://doi.org/10.1073/pnas.2202530119"},
+    "ahr": {"name":"Ghoneim et al. · 2024","url":"https://doi.org/10.1038/s43247-024-01379-7"},
+    "rosetta": {"name":"British Museum · EA 24","url":"https://www.britishmuseum.org/sites/default/files/2022-10/Hieroglyphs_unlocking_ancient_Egypt_large_print_guide_The_British_Museum.pdf#page=22"},
+    "esa": {"name":"ESA · Nile Delta · 2005","url":"https://www.esa.int/sv/articles/about-us/directorates/earth-observation-programmes/the-nile-delta-and-the-sinai-peninsula"},
+    "dendera": {"name":"Egypt · Dendera","url":"https://egymonuments.gov.eg/monuments/temple-of-dendera/"},
+    "zodiac": {"name":"Louvre · E 13482","url":"https://collections.louvre.fr/en/ark%3A/53355/cl010028871"},
+    "edfu": {"name":"Egypt · Edfu","url":"https://egymonuments.gov.eg/en/monuments/temple-of-edfu/"},
+    "aswan": {"name":"Egypt · Unfinished Obelisk","url":"https://egymonuments.gov.eg/monuments/the-unfinished-obelisk"},
+    "old": {"name":"Egypt · Old Kingdom","url":"https://egymonuments.gov.eg/en/historical-periods/old-kingdom/"}
+  },
+  "places": [
+    {
+      "id": "khufu",
+      "name": ["Cheops","Khufu"],
+      "lat": 29.97918,
+      "lon": 31.134204,
+      "intro": ["Die Mitte der Grundfläche ist unser Bezugspunkt. Von hier aus lassen sich die Kammern verorten und die drei Pyramiden miteinander vergleichen.","The centre of the base anchors the map. Use it to locate the chambers and compare the three pyramids."],
+      "source": "giza",
+      "related": ["khafre","menkaure","queens","gem","tura","zawyet","fork","red","dahshur"],
+      "facts": [
+        {"kind":"math","title":["Eine Neigung, zwei Konstanten","One slope, two constants"],"text":["Umfang ÷ doppelte Höhe ergibt r ≈ 3,14017. Die Seitenhöhe geteilt durch die halbe Basis ergibt √(1 + (4/r)²) ≈ 1,61945. Die Nähe zu π und φ hat also dieselbe geometrische Ursache.","Perimeter ÷ twice the height gives r ≈ 3.14017. Slant height divided by half the base gives √(1 + (4/r)²) ≈ 1.61945. The near matches to π and φ follow from the same geometry."],"source":"form"},
+        {"kind":"record","title":["Hinter der Nordseite","Behind the north face"],"text":["Zwei Arbeitsgruppen vermessen denselben Korridor mit Myonen. Nagoya kommt auf 9,06 ± 0,07 m Länge, das CEA auf 9,23 ± 0,48 m. Ihre Unsicherheitsbereiche überlappen sich.","Two teams mapped the same corridor with muons. Nagoya estimated a length of 9.06 ± 0.07 m and CEA 9.23 ± 0.48 m. Their uncertainty ranges overlap."],"source":"nfc"},
+        {"kind":"record","title":["Ein weiterer Hohlraum von mindestens 30 m","A separate void at least 30 m long"],"text":["Drei Detektortechniken bestätigten den „Big Void“ über der Großen Galerie. Seine genaue Innenform und Nutzung bleiben offen.","Three detection techniques confirmed the Big Void above the Grand Gallery. Its exact internal shape and purpose remain open."],"source":"void"},
+        {"kind":"math","title":["Die Steigung der Großen Galerie","The rise of the Grand Gallery"],"text":["Zwischen zwei historischen Messpunkten liegen 42,89 m in der Waagerechten und 21,24 m in der Höhe. Der Neigungswinkel ist arctan(21,24 / 42,89) ≈ 26,35°. Die direkte Strecke ist rund 47,86 m lang.","Two historical survey points span 42.89 m horizontally and 21.24 m vertically. This gives arctan(21.24 / 42.89) ≈ 26.35° and a straight distance of about 47.86 m."],"source":"king"},
+        {"kind":"record","title":["42,99 m über dem Pflaster","42.99 m above the pavement"],"text":["Petrie verortet die Bodenmitte der Königskammer 2,51 m östlich und 11,02 m südlich der Mittelachse. Das 3D-Modell zeigt neun Deckenfelder und 42 ausgewählte Wandflächen.","Petrie places the floor centre of the King’s Chamber 2.51 m east and 11.02 m south of the central axis. The 3D model shows nine ceiling panels and 42 selected wall faces."],"source":"king"},
+        {"kind":"record","title":["Fünf Räume über der Königskammer","Five spaces above the King’s Chamber"],"text":["Über dem Kammerboden liegen die Decken bei etwa 8,7, 11,3, 14,1 und 17,0 m. Der innere First des fünften Raums liegt bei rund 21 m. Die Werte stammen aus einem Profilschnitt.","Ceiling levels above the chamber floor are about 8.7, 11.3, 14.1 and 17.0 m. The inner ridge of the fifth space is about 21 m up. These estimates come from a section drawing."],"source":"king"},
+        {"kind":"idea","title":["Wohin weisen die Schächte?","Where do the shafts point?"],"text":["Virginia Trimble prüfte 1964 eine symbolische Verbindung zu den polnahen Sternen und zu Orion. Für die Schächte der Königskammer verwendete sie mittlere Neigungen von etwa 31° nach Norden und 44,5° nach Süden. Die Absicht bleibt offen.","In 1964 Virginia Trimble explored a symbolic link to circumpolar stars and Orion. For the King’s Chamber shafts she used mean slopes of about 31° north and 44.5° south. The intended meaning remains open."],"source":"stars"},
+        {"kind":"math","title":["Wo genau ist die Mitte?","Where exactly is the centre?"],"text":["Die rekonstruierte Basismitte liegt 1,469 m nördlich und 2,070 m östlich der GPS-Marke E1 auf dem Gipfel. Das sind rund 2,54 m horizontaler Versatz. Die absolute Genauigkeit bleibt offen.","The reconstructed base centre lies 1.469 m north and 2.070 m east of summit GPS mark E1. That is a horizontal offset of about 2.54 m. Absolute accuracy remains unknown."],"source":"globe"},
+        {"kind":"record","title":["84 Spuren der Verkleidung","84 traces of casing"],"text":["Im Messbuch stehen 16 Punkte für die Nordseite, 25 für die Ostseite, 13 für die Südseite und 30 für die Westseite. Im Süden wurde die Fußlinie aus der Oberkante rekonstruiert.","The survey lists 16 points on the north side, 25 on the east, 13 on the south and 30 on the west. On the south, the base line was reconstructed from upper edges."],"source":"base"},
+        {"kind":"record","title":["Die ersten zwei Meter","The first two metres"],"text":["Der Südschacht der Königinnenkammer verläuft zunächst rund 2 m waagerecht und steigt dann an. Legon beschreibt seinen Querschnitt mit ungefähr 20 × 20 cm. Ein gerader Blick vom Raum zum Himmel wäre so versperrt.","The Queen’s Chamber south shaft starts with about 2 horizontal metres before rising. Legon gives a section of about 20 × 20 cm. This bend would obstruct a straight view from the room to the sky."],"source":"bowl"},
+        {"kind":"record","title":["Der Abstieg · Fuge 21","The descent · Joint 21"],"text":["Bei der 21. Bodenfuge liegen Smyths Messwerte an beiden Wänden entlang der Schräge fast 40 cm auseinander. Die direkte Verbindung im 3D-Modell ist eine Hilfslinie. Der Verlauf dazwischen bleibt offen.","For floor joint 21, Smyth’s measurements along the slope differ by almost 40 cm between the two walls. The straight line in the 3D model is a guide. The path in between remains unknown."],"source":"king"},
+        {"kind":"math","title":["Unter dem Pflaster","Below the pavement"],"text":["Petrie gibt für einen Deckenpunkt der Felskammer eine Tiefe von 1.056 Zoll an. 1.056 × 0,0254 = 26,82 m gerundet. Ein einzelner Punkt reicht für die Berechnung des Raumvolumens nicht aus.","Petrie gives a depth of 1,056 inches for a ceiling point in the subterranean chamber. 1,056 × 0.0254 gives 26.82 m after rounding. One point cannot determine the chamber volume."],"source":"king"},
+        {"kind":"math","title":["Wie viel bleibt ohne Spitze?","How much survives without the tip?"],"text":["Ein waagerechter Schnitt trennt eine ähnliche Pyramide ab. Fehlen oben 20 % der Höhe, beträgt das Restvolumen 1 − 0,2³ = 99,2 %. Seitliche Schäden wären gesondert zu rechnen.","A horizontal cut removes a similar pyramid. Losing the top 20% of the height leaves 1 − 0.2³ = 99.2% of the volume. Damage along the sides requires a separate calculation."],"source":"form"},
+        {"kind":"idea","title":["Hans Jelittos Himmelsmodell","Hans Jelitto’s sky model"],"text":["Jelitto legte berechnete Planetenbahnen für das Jahr 3088 über den Schnitt der Pyramide. Wie stark hängt die Übereinstimmung davon ab, wo in den Kammern man die Bezugspunkte setzt?","Jelitto overlaid calculated planetary paths for the year 3088 on a pyramid section. How sensitive is the match to the choice of reference points inside the chambers?"],"source":"p5"},
+        {"kind":"math","title":["6,3 cm im Schnitt, 11,44 m im Raum","6.3 cm in section, 11.44 m in space"],"text":["Wechselt man in Jelittos Modell von den Raummitten zu den Ostwandmitten, verschiebt sich der Sonnenpunkt im Nord-Süd-Schnitt um nur 6,3 cm. In der ausgeblendeten Ostrichtung bewegt er sich um 11,44 m.","Switching from room centres to east wall centres in Jelitto’s model shifts the Sun point by only 6.3 cm in the north–south section. It moves by 11.44 m in the hidden eastward direction."],"source":"hans"},
+        {"kind":"idea","title":["Akustik in der Kammer","Chamber acoustics"],"text":["Ein Raum hat natürliche Resonanzen. Für die Hypothese einer technischen Nutzung wären vorab vorhergesagte Frequenzen, Vergleichsräume und unabhängige Spuren der Nutzung nötig.","Rooms have natural resonances. Testing a proposed technical use would require predicted frequencies, comparison rooms and independent traces of that use."],"source":"wild"}
+      ]
+    },
+    {
+      "id": "khafre",
+      "name": ["Chephren","Khafre"],
+      "lat": 29.9759834,
+      "lon": 31.1307442,
+      "intro": ["Warum wirkt die zweite Pyramide höher als die erste? Der Vergleich beginnt unter den Füßen der Erbauer.","Why does the second pyramid seem taller than the first? The answer starts beneath the builders’ feet."],
+      "source": "khafre",
+      "related": ["khufu","menkaure","valley","sphinx","tura"],
+      "facts": [
+        {"kind":"math","title":["Die höhere Spitze","The higher apex"],"text":["Die Basis liegt im Modell 10,11 m über der von Cheops. Addiert man 143,87 m Bauhöhe, erreicht die Spitze 153,98 m über dem gemeinsamen Bezug. Sie überragt Cheops um rund 7,27 m.","The model places the base 10.11 m above Khufu’s. Add 143.87 m of height and the apex stands 153.98 m above the common datum, about 7.27 m above Khufu’s."],"source":"plateau"},
+        {"kind":"math","title":["Zwei fast gleiche Schritte","Two almost equal steps"],"text":["Cheops → Chephren misst 2,113665 Cheops-Seiten. Chephren → Mykerinos misst 2,108944 Chephren-Seiten. Bezogen auf ihren Mittelwert trennen die Quotienten 0,224 %. Ob das geplant war, bleibt offen.","Khufu → Khafre spans 2.113665 Khufu sides. Khafre → Menkaure spans 2.108944 Khafre sides. Relative to their mean, the ratios differ by 0.224%. Intent is unknown."],"source":"angles"},
+        {"kind":"record","title":["Weißer Kalkstein an der Spitze","White limestone near the summit"],"text":["Am oberen Teil ist ein Stück der polierten Verkleidung erhalten. Für den Kern verwendeten die Bauleute örtlichen Kalkstein. Das hellere Material der Außenhaut kam per Schiff aus Tura.","Polished casing survives near the top. Builders used local limestone for the core and shipped the paler outer stone from Tura."],"source":"khafre"},
+        {"kind":"math","title":["Erde und Venus im Maßvergleich","Earth and Venus across data sets"],"text":["Jelittos Beispielwerte ergeben bei den Volumenverhältnissen +0,092 % Abweichung. Mit NASA-Radien werden daraus +0,132 %. Mit anderen Baumaßen steigt der Wert auf +0,486 %.","Jelitto’s example gives a +0.092% difference between the volume ratios. Using NASA radii yields +0.132%. Changing the building dimensions raises this to +0.486%."],"source":"vol"},
+        {"kind":"idea","title":["Orion über Gizeh?","Orion over Giza?"],"text":["Drei Punkte können an den Gürtel des Orion erinnern. Für eine Gegenprobe müssen Epoche, Reihenfolge und zulässige Drehungen vorher feststehen. Wie oft passen andere Sterne oder zufällige Dreiergruppen ebenso gut?","Three points may recall Orion’s Belt. A test needs a fixed epoch, order and set of allowed rotations. How often do other stars or random triples fit equally well?"],"source":"wild"},
+        {"kind":"math","title":["Wo wäre der dritte Mittelpunkt?","Where would the third centre be?"],"text":["Von Cheops aus nach Chephren gehen. Dort 11,46° nach links drehen und 93,24 % der ersten Strecke zurücklegen. Die Gegenprobe dreht um denselben Winkel nach rechts.","Walk from Khufu to Khafre. Turn 11.46° left and cover 93.24% of the first distance. The control turns through the same angle to the right."],"source":"angles"},
+        {"kind":"math","title":["Die Abweichung von Nord","Departure from north"],"text":["Petries Achsenwerte lauten −223″ für Cheops und −326″ für Chephren. Die Differenz von 103 Bogensekunden entspricht 0,0286°. Die Bauachsen sind damit fast parallel.","Petrie’s axis bearings are −223″ for Khufu and −326″ for Khafre. The difference of 103 arcseconds equals 0.0286°. The building axes are nearly parallel."],"source":"data"},
+        {"kind":"math","title":["Drei mögliche Bezugspunkte","Three choices of reference point"],"text":["Für die Modellstellung am 31. Mai 3088 liegt Venus nach dem Anpassen der anderen beiden Punkte 0,45 m von Chephrens Volumenschwerpunkt entfernt. Bei Basismitten sind es 2,18 m, bei Spitzen 14,40 m.","For the model on 31 May 3088, fitting the other two points leaves Venus 0.45 m from Khafre’s volume centroid. Using base centres gives 2.18 m and apexes 14.40 m."],"source":"hans"}
+      ]
+    },
+    {
+      "id": "menkaure",
+      "name": ["Mykerinos","Menkaure"],
+      "lat": 29.9725042,
+      "lon": 31.1282627,
+      "intro": ["Die kleinste der drei Hauptpyramiden entscheidet, ob eine an den beiden großen gefundene Regel auch für den dritten Bau gilt.","The smallest of the three main pyramids tests whether a rule fitted to the larger pair holds for a third monument."],
+      "source": "plateau",
+      "related": ["khafre","khufu","khent","dendera","aswan","queens"],
+      "facts": [
+        {"kind":"record","title":["Zwei mögliche Spitzen","Two possible apex heights"],"text":["Petrie fehlten die Länge der Nordseite und die Ausrichtung der Westseite. Seine Rekonstruktionen ergeben 65,13 oder 65,55 m Höhe. Die zweite beruht auf den Granitlagen.","Petrie lacked the north side length and west side bearing. His reconstructions give heights of 65.13 or 65.55 m. The latter uses the granite courses."],"source":"plateau"},
+        {"kind":"math","title":["Wo fehlen 27,63 Millimeter?","What happened to 27.63 millimetres?"],"text":["Aus 29 102 und 22 616 Zoll Achsabstand folgt eine Diagonale von 36 856,612 Zoll. Petrie druckte 36 857,7. Die Differenz übersteigt den maximalen Rundungseffekt von 3,07 mm. Die Karte folgt den Achsen.","Axis spans of 29,102 and 22,616 inches give a diagonal of 36,856.612 inches. Petrie printed 36,857.7. The gap exceeds the maximum rounding effect of 3.07 mm. The map uses the axes."],"source":"plateau"},
+        {"kind":"math","title":["Merkur als Gegenprobe","Mercury as a cross-check"],"text":["Eine einheitliche Volumenregel liefert für Cheops / Mykerinos 10,74 und für Erde / Merkur 17,81. Die Abweichung beträgt −39,70 %. Jelitto selbst verglich hier Grundkanten mit den größten Sonnenabständen.","A uniform volume rule gives 10.74 for Khufu / Menkaure and 17.81 for Earth / Mercury, a −39.70% difference. Jelitto himself compared base lengths with maximum distances from the Sun here."],"source":"giza"},
+        {"kind":"record","title":["Das Königspaar in Boston","The royal pair in Boston"],"text":["Die Doppelstatue aus dem Taltempel des Mykerinos misst 142,2 × 57,1 × 55,2 cm und wiegt 676,8 kg. Die Ausgräber fanden das Paar aus Grauwacke im Januar 1910.","The pair statue from Menkaure’s valley temple measures 142.2 × 57.1 × 55.2 cm and weighs 676.8 kg. Excavators found the greywacke pair in January 1910."],"source":"mfa1"},
+        {"kind":"record","title":["Hathor, der König und ein Gau","Hathor, the king and a province"],"text":["Vom selben Fundort stammt eine 84,5 cm hohe Dreiergruppe aus Grauwacke mit einem Gewicht von 187,8 kg. Die dritte Figur verkörpert den Hasengau.","An 84.5 cm tall greywacke triad weighing 187.8 kg came from the same site. The third figure personifies the Hare province."],"source":"mfa2"},
+        {"kind":"math","title":["1.246 Paare von Merkurstellungen","1,246 pairs of Mercury positions"],"text":["Im gemeinsamen Vergleich der Kammern und Pyramiden bleiben 0,83 m und 26,27 m Abweichung. Optimiert man nur das Plateau, werden daraus 2,96 m und 20,97 m. Die Modelljahre datieren keine Bauarbeiten.","The joint fit leaves gaps of 0.83 m in the chambers and 26.27 m on the plateau. Optimising only the plateau gives 2.96 m and 20.97 m. The model years do not date construction."],"source":"hans"},
+        {"kind":"math","title":["Eine gemeinsame Drehung?","One shared rotation?"],"text":["In den P5-Beispielen für 3088 beträgt der Winkel zwischen zwei Merkur-Erde-Achsen 12,1°. Die entsprechenden Bauachsen liegen 92,9° auseinander. Eine gemeinsame Drehung oder Spiegelung müsste den Winkel erhalten.","In the P5 examples for 3088, two Mercury–Earth axes form an angle of 12.1°. The corresponding building axes differ by 92.9°. A shared rotation or reflection would preserve that angle."],"source":"hans"},
+        {"kind":"record","title":["Die Spiegelprobe auf der Venus","The mirror test on Venus"],"text":["Im ersten Radartest mit sieben Regionen erreichte keine Anordnung die Schwelle. In Alpha Regio betrug der Kantenwert am vorhergesagten dritten Ort 0,110 und am Spiegelort 0,297.","In the first radar test of seven regions, no arrangement reached the threshold. In Alpha Regio the edge score at the predicted third site was 0.110 versus 0.297 at the mirror site."],"source":"angles"}
+      ]
+    },
+    {
+      "id": "queens",
+      "name": ["Königinnenpyramiden","Queens’ pyramids"],
+      "lat": 29.97833,
+      "lon": 31.13611,
+      "intro": ["Östlich von Cheops stehen drei kleinere Pyramiden. Der Marker liegt bei der mittleren, G 1b.","Three smaller pyramids stand east of Khufu. The marker is at the middle one, G 1b."],
+      "source": "form",
+      "related": ["khufu","menkaure","khent"],
+      "facts": [
+        {"kind":"record","title":["Drei Seitenlängen","Three base lengths"],"text":["Von Norden nach Süden nennt Hawass 49,5 m für G 1a, 49 m für G 1b und 46,25 m für G 1c. Die Werte sind unterschiedlich stark gerundet.","From north to south Hawass reports 49.5 m for G 1a, 49 m for G 1b and 46.25 m for G 1c. The rounding varies."],"source":"form"},
+        {"kind":"math","title":["Wiederholt sich das große Trio?","Does the large trio repeat?"],"text":["G 1c / G 1a ≈ 0,9343 liegt nah an Chephren / Cheops ≈ 0,9345. Doch beim Vergleich in fester Reihenfolge müsste G 1c nur 22,67 m breit sein. Ein gemeinsamer Maßstab scheitert.","G 1c / G 1a ≈ 0.9343 is close to Khafre / Khufu ≈ 0.9345. In fixed order, however, G 1c would have to be only 22.67 m wide. A single scale factor fails."],"source":"form"},
+        {"kind":"math","title":["Kleiner als ein Radarpixel","Smaller than a radar pixel"],"text":["Im Magellan-Raster der Venus mit 75 m Abstand entspräche G 1a nur 0,66 Pixelabständen, Cheops rund 3,07. Die tatsächliche Radarauflösung ist gröber. Die Proportionen wären kaum prüfbar.","At 75 m spacing on the Magellan Venus grid, G 1a would span just 0.66 pixel intervals and Khufu about 3.07. Actual radar resolution is coarser. These proportions would be hard to verify."],"source":"form"}
+      ]
+    },
+    {
+      "id": "sphinx",
+      "name": ["Große Sphinx","Great Sphinx"],
+      "lat": 29.97526,
+      "lon": 31.13758,
+      "intro": ["Beim Abbau des Kalksteins blieb ein Felsblock stehen. Daraus formten die Bildhauer einen Löwen mit Menschenkopf. Die Figur blickt nach Osten.","Quarrying left a mass of bedrock standing. Sculptors shaped it into an east-facing lion with a human head."],
+      "source": "sphinx",
+      "related": ["valley","khafre","heit"],
+      "facts": [
+        {"kind":"record","title":["Eine Schicht durch drei Blöcke","One seam through three blocks"],"text":["Ein dünnes gelbes Mergelband zieht sich durch drei benachbarte Steinblöcke im Sphinxtempel. Durch solche Muster lassen sich Steine mit Schichten in der Felswand vergleichen.","A thin band of yellow marl runs through three neighbouring blocks in the Sphinx Temple. Patterns like this help match stones with layers in the rock face."],"source":"bed"},
+        {"kind":"record","title":["Woher kamen die Steine?","Where did the stones come from?"],"text":["AERA ordnet viele Tempelblöcke den Schichten 4b–c bis 5b an der unteren Brust der Sphinx zu. Die Blöcke der Gruppen B und D stammen laut Analyse aus anderer Quelle.","AERA matches many temple blocks to beds 4b–c through 5b at the lower chest of the Sphinx. Blocks in groups B and D came from elsewhere according to the analysis."],"source":"bed"},
+        {"kind":"record","title":["Über 5.000 Aufnahmen","Over 5,000 images"],"text":["Das ursprüngliche Sphinx-Projekt hinterließ 364 Karten und Zeichnungen, 3.857 Dias und 1.740 Schwarz-Weiß-Fotos. Über AERA gelangst du zum digitalen Archiv.","The original Sphinx project produced 364 maps and drawings, 3,857 slides and 1,740 black-and-white photographs. AERA links to the digital archive."],"source":"arce"},
+        {"kind":"idea","title":["Welche Baustelle kam zuerst?","Which site came first?"],"text":["Nach Einschätzung der ägyptischen Antikenverwaltung war der Taltempel schon fertig, als die Arbeiten an Sphinx und Sphinxtempel begannen. Das spricht für eine Entstehung unter Chephren.","Egypt’s antiquities authority places completion of the valley temple before work on the Sphinx and its temple began. This supports attribution to Khafre’s reign."],"source":"sphinx"}
+      ]
+    },
+    {
+      "id": "valley",
+      "name": ["Taltempel des Chephren","Khafre Valley Temple"],
+      "lat": 29.97479,
+      "lon": 31.13825,
+      "intro": ["Vom Taltempel führt ein Aufweg hinauf zum Totentempel an der Pyramide. Hier lässt sich der Weg einer Statue bis ins Museum verfolgen.","A causeway links the valley temple to the mortuary temple at the pyramid. From here one statue can be traced to the museum."],
+      "source": "khafre",
+      "related": ["sphinx","khafre","cairo","khent"],
+      "facts": [
+        {"kind":"record","title":["Drei Steine, drei Aufgaben","Three stones, three roles"],"text":["Der Kern besteht aus großen Kalksteinblöcken. Granit verkleidet die Wände und bildet die monolithischen Pfeiler. Auf dem Boden liegt Alabaster.","Large limestone blocks form the core. Granite covers the walls and forms the monolithic pillars. Alabaster lines the floor."],"source":"khafre"},
+        {"kind":"record","title":["Eine 168 cm hohe Sitzstatue","A seated statue 168 cm tall"],"text":["Auguste Mariette fand 1860 die Sitzstatue des Chephren. Das Ägyptische Museum in Kairo nennt rund 23 gleichartige Statuen für die ursprüngliche Gruppe.","Auguste Mariette found the seated statue of Khafre in 1860. The Egyptian Museum in Cairo estimates the original group at about 23 similar statues."],"source":"statue"},
+        {"kind":"idea","title":["Eine Spur zum Kopf der Sphinx","A clue to the Sphinx’s head"],"text":["Kamen Kernblöcke des Taltempels aus den Schichten auf Kopfhöhe der Sphinx? AERA kennzeichnet diese Zuordnung als Hypothese. Vergleichbare Schichtfolgen an anderen Abbaustellen wären eine Gegenprobe.","Did core blocks come from beds at the level of the Sphinx’s head? AERA treats this as a hypothesis. Similar sequences at other quarries would provide a cross-check."],"source":"bed"}
+      ]
+    },
+    {
+      "id": "khent",
+      "name": ["Chentkaus I.","Khentkawes I"],
+      "lat": 29.97331,
+      "lon": 31.13536,
+      "intro": ["Beim Grab der Königin lassen sich ein schmaler Aufweg, ein Becken und Spuren der Warenversorgung gemeinsam untersuchen.","Near the queen’s tomb, a narrow causeway, a basin and traces of supply routes can be studied together."],
+      "source": "town",
+      "related": ["menkaure","heit","valley","queens"],
+      "facts": [
+        {"kind":"record","title":["150 m bis zur Kapelle","150 m to the chapel"],"text":["Der Korridor führte rund 150 m den Hang hinauf zur Kapelle. Seine Breite betrug nur 1,6 m. Im Nordwesten und Nordosten des Beckens fanden sich Rampenspuren.","The corridor ran about 150 m uphill to the chapel. It was just 1.6 m wide. Traces of ramps survived at the basin’s northwest and northeast corners."],"source":"town"},
+        {"kind":"math","title":["Wie schmal war der Weg?","How narrow was the route?"],"text":["150 / 1,6 ≈ 94. Der Gang war also etwa 94-mal so lang wie breit. Das benachbarte 26,6 m breite Becken maß fast 17 Gangbreiten.","150 / 1.6 ≈ 94. The corridor was about 94 times as long as it was wide. The adjacent 26.6 m basin spanned nearly 17 corridor widths."],"source":"town"},
+        {"kind":"idea","title":["Platz für kleine Boote","Room for small boats"],"text":["AERA rekonstruiert für eine frühe Phase etwa 9 m lange Boote bei 2,5 m Wassertiefe. Das Modell zeigt, dass sie Platz gehabt hätten. Wasserstände und Lieferungen sind für jede Bauphase getrennt zu prüfen.","AERA models boats about 9 m long in 2.5 m of water for an early phase. This is a feasibility study. Water levels and deliveries need separate evidence for each phase."],"source":"town"}
+      ]
+    },
+    {
+      "id": "heit",
+      "name": ["Heit el-Ghurab","Heit el-Ghurab"],
+      "lat": 29.97111,
+      "lon": 31.14056,
+      "intro": ["Südlich der Sphinx liegt die Siedlung der Pyramidenzeit. Hier verändert eine zugemauerte Tür die möglichen Wege durch ein Gebäude.","South of the Sphinx lies a settlement of the pyramid age. A blocked doorway here changes the paths through a building."],
+      "source": "wall",
+      "related": ["khent","sphinx","abusir","edfu"],
+      "facts": [
+        {"kind":"record","title":["Die Mauer der Krähe","The Wall of the Crow"],"text":["AERA nennt rund 200 m Länge, 10 m Höhe und 10 m Stärke am Fuß. Wer durch das Tor ging, durchquerte einen kurzen Tunnel.","AERA reports a length of about 200 m, a height of 10 m and a base thickness of 10 m. Walking through the gate meant passing through a short tunnel."],"source":"wall"},
+        {"kind":"math","title":["Ein Tor mit rund 18 m²","An opening of about 18 m²"],"text":["Bei 2,5 bis 2,6 m Breite und etwa 7 m Höhe ergibt die rechteckige Näherung 17,5 bis 18,2 m² lichte Fläche.","At 2.5 to 2.6 m wide and roughly 7 m high, a rectangular approximation gives an opening of 17.5 to 18.2 m²."],"source":"wall"},
+        {"kind":"record","title":["Mauer 7419 · Von zwei auf null","Wall 7419 · From two to zero"],"text":["Zwei Türen verbanden die Südstraße direkt mit einem Gang zu den Speichern. Beide wurden später verschlossen. Ob ein Umweg offen blieb, lässt sich an diesen Türen allein nicht ablesen.","Two doors led directly from South Street to a corridor serving the stores. Both were later sealed. The doors alone cannot tell us whether another route stayed open."],"source":"doors"}
+      ]
+    },
+    {
+      "id": "gem",
+      "name": ["Großes Ägyptisches Museum","Grand Egyptian Museum"],
+      "lat": 29.995,
+      "lon": 31.1193,
+      "intro": ["Zwei Boote aus dem Umfeld der Cheopspyramide haben unterschiedliche Fund- und Restaurierungsgeschichten.","Two boats near Khufu’s pyramid have separate excavation and conservation histories."],
+      "source": "gem",
+      "related": ["khufu","cairo","tura"],
+      "facts": [
+        {"kind":"record","title":["Boot I · südlich von Cheops","Boat I · South of Khufu"],"text":["Das erste Boot wurde 1954 an der Südseite entdeckt. Für den Umzug ins Museum erprobte das Team den Transport mit einer Last gleicher Größe und Masse.","The first boat was discovered on the south side in 1954. To prepare for the museum move, the team tested the transport with a load of matching size and mass."],"source":"gem"},
+        {"kind":"record","title":["Boot II · 35 große Holzteile","Boat II · 35 large pieces of wood"],"text":["Das Ministerium dokumentiert eine Lieferung von 35 großen Holzteilen des zweiten Bootes. Diese Zahl bezieht sich allein auf die Lieferung.","The ministry records a shipment of 35 large wooden pieces from the second boat. The count covers that shipment alone."],"source":"boat"},
+        {"kind":"math","title":["60 Jahre zwischen zwei Schritten","60 years between two milestones"],"text":["1954 kamen beide versiegelten Gruben ans Licht. Erst 2014 begann das Team, die Holzteile aus der zweiten Grube zu bergen. Dazwischen liegen 60 Jahre.","Both sealed pits came to light in 1954. In 2014 the team began removing timber from the second pit. The two events are 60 years apart."],"source":"fleet"}
+      ]
+    },
+    {
+      "id": "cairo",
+      "name": ["Ägyptisches Museum Kairo","Egyptian Museum Cairo"],
+      "lat": 30.04778,
+      "lon": 31.23333,
+      "intro": ["Am Tahrir-Platz treffen Funde aus verschiedenen Zeiten zusammen. Sabus dreilappige Schale stammt aus Sakkara, die Sitzstatue Chephrens aus Gizeh.","Objects from distinct periods meet in Tahrir Square. Sabu’s three-lobed bowl came from Saqqara and the seated Khafre statue from Giza."],
+      "source": "sabu",
+      "related": ["saqqara","valley","gem","zawyet"],
+      "facts": [
+        {"kind":"record","title":["JE 71295 · Die Sabu-Schale","JE 71295 · The Sabu bowl"],"text":["Walter B. Emery fand das Gefäß 1936 in Sakkara. Der Durchmesser beträgt etwa 61 cm, die Höhe 10,6 cm und die zentrale Öffnung rund 8 cm.","Walter B. Emery found the vessel at Saqqara in 1936. It measures about 61 cm across and 10.6 cm high with a central opening of roughly 8 cm."],"source":"sabu"},
+        {"kind":"math","title":["Drei Lappen und 120°","Three lobes and 120°"],"text":["Eine exakt dreizählige Form wiederholt sich nach 360° / 3 = 120°. Der Lochdurchmesser beträgt rund 8 / 61 ≈ 13 % des Außendurchmessers. Wie gleichmäßig die Lappen tatsächlich sind, müsste ein Scan zeigen.","Perfect threefold symmetry repeats every 360° / 3 = 120°. The opening spans roughly 8 / 61 ≈ 13% of the outer diameter. A scan could test how evenly the lobes are spaced."],"source":"sabu"},
+        {"kind":"idea","title":["Standgefäß oder bewegliches Teil?","A mounted vessel or a moving part?"],"text":["Für eine drehende Lagerung wären charakteristische Abriebspuren an der Öffnung zu erwarten. Zuerst wären alte Kontaktspuren von Bruch- und Restaurierungsstellen zu trennen. Die Funktion ist offen.","A rotating mount might leave characteristic wear around the opening. Any ancient contact marks would first need to be distinguished from breaks or repairs. The function remains open."],"source":"sabu"},
+        {"kind":"record","title":["Ein Weg zurück nach Gizeh","A route back to Giza"],"text":["Die 168 cm hohe Chephren-Statue stammt aus dem Taltempel bei der Sphinx. Auf den Thronseiten verbindet das Motiv Sema-tawy Ober- und Unterägypten.","The 168 cm Khafre statue comes from the valley temple near the Sphinx. The sema-tawy motif on the throne sides unites Upper and Lower Egypt."],"source":"statue"}
+      ]
+    },
+    {
+      "id": "tura",
+      "name": ["Steinbrüche von Tura","Tura quarries"],
+      "lat": 29.93333,
+      "lon": 31.29867,
+      "intro": ["Am östlichen Nilufer wurde heller Kalkstein gebrochen. Ein Arbeitstagebuch nennt Tura im Zusammenhang mit der Baustelle des Cheops.","Pale limestone was quarried on the east bank of the Nile. A logbook links Tura to Khufu’s construction site."],
+      "source": "tura",
+      "related": ["khufu","khafre","red","fork","gem","aswan"],
+      "facts": [
+        {"kind":"record","title":["Merers Mannschaft","Merer’s crew"],"text":["Die Papyri beschreiben Kalksteintransporte von Tura nach Achet-Chufu. Eine gesonderte Fahrt nach Heliopolis diente der Versorgung. Die Einträge erlauben keine vollständige Bilanz der Baustelle.","The papyri describe limestone shipments from Tura to Akhet-Khufu. A separate trip to Heliopolis concerned supplies. The entries do not give a complete account of the building site."],"source":"merer"},
+        {"kind":"idea","title":["Wo übernachtete die Mannschaft?","Where did the crew stop overnight?"],"text":["Das Logbuch nennt Ro-Sche-Chufu. Um einen konkreten Hafen zu identifizieren, müssen Ortsnamen, datierte Sedimente und damalige Geländehöhen zueinander passen.","The log records Ro-She Khufu. Identifying a specific harbour requires agreement between place names, dated sediments and ancient ground levels."],"source":"notes"},
+        {"kind":"math","title":["16,6 km Luftlinie","16.6 km in a straight line"],"text":["Vom Katalogpunkt L6 in Tura bis zur Cheops-Mitte ergeben sich auf einer Kugel mit 6.371 km Radius rund 16,6 km. Der antike Transportweg folgte Wasserläufen und Anlegestellen.","From catalogue point L6 in Tura to Khufu’s centre, a sphere of radius 6,371 km gives about 16.6 km. The actual journey depended on channels and landing sites."],"source":"tura"}
+      ]
+    },
+    {
+      "id": "zawyet",
+      "name": ["Zawyet el-Aryan","Zawyet el-Aryan"],
+      "lat": 29.94012,
+      "lon": 31.15156,
+      "intro": ["Unter einem versiegelten Deckel fand Alessandro Barsanti eine leere Granitwanne. Der Marker zeigt ihre Fundstätte an der unvollendeten Nordpyramide.","Beneath a sealed lid Alessandro Barsanti found an empty granite basin. The marker locates the site at the unfinished Northern Pyramid."],
+      "source": "wanne",
+      "related": ["khufu","cairo","saqqara"],
+      "facts": [
+        {"kind":"record","title":["Ein dunkler Streifen","A dark band"],"text":["Am 12. März 1905 stieß Barsanti auf die in den Bodenstein geschnittene Wanne. Gips dichtete den Deckel ab. An der Innenwand sah er einen etwa 10 cm hohen Streifen.","On 12 March 1905 Barsanti uncovered the basin carved into a paving block. Plaster sealed its lid. He described a band about 10 cm high along the inner wall."],"source":"barsanti"},
+        {"kind":"record","title":["Vom Deckel zur Grube","From lid to pit"],"text":["Das Modell zeigt einen Deckel von 2,95 × 1,90 m mit 43 cm Stärke. Die Grubensohle misst 25 × 11,70 m und liegt rund 21 m unter der Felsoberfläche. Andere Berichte verwenden teils andere Bezugspunkte.","The model shows a 2.95 × 1.90 m lid, 43 cm thick. The pit floor measures 25 × 11.70 m and lies about 21 m below the rock surface. Some accounts use different reference points."],"source":"wanne"},
+        {"kind":"math","title":["Zwei Zentimeter bis zum Doppelten","Two centimetres short of double"],"text":["Die Innenachsen messen 2,10 × 1,06 m. Ihr Verhältnis ist 1,981. Für genau 2 : 1 müsste die Länge 2,12 m betragen. Die Unsicherheit der Randmessung ist offen.","The inner axes measure 2.10 × 1.06 m. Their ratio is 1.981. Exactly 2 to 1 would require a length of 2.12 m. The rim measurement uncertainty is unknown."],"source":"wanne"},
+        {"kind":"math","title":["Wie viel hätte hineingepasst?","How much could it hold?"],"text":["Bei senkrechten Wänden, elliptischem Rand und 1,05 m Tiefe liefert π × 1,05 × 0,53 × 1,05 ≈ 1,84 m³. Rundungen und wechselnde Wandneigung verändern das Ergebnis.","With vertical sides, an elliptical rim and a depth of 1.05 m, π × 1.05 × 0.53 × 1.05 ≈ 1.84 m³. Rounded edges and variable wall slopes would change the result."],"source":"wanne"},
+        {"kind":"idea","title":["Was hinterließ den Streifen?","What left the band?"],"text":["Barsanti vermutete eine flüssige Opfergabe. Valloggia deutete die Wanne als Sarkophag. Ein Vergleich der Rückstände mit dem Gestein oberhalb des Streifens könnte die erste Idee prüfen.","Barsanti suggested a liquid offering. Valloggia interpreted the basin as a sarcophagus. Comparing residue with stone above the band could test the first idea."],"source":"wanne"}
+      ]
+    },
+    {
+      "id": "abusir",
+      "name": ["Abusir","Abusir"],
+      "lat": 29.895,
+      "lon": 31.2023,
+      "intro": ["Die Papyri der Tempelverwaltung machen Arbeitsteilung sichtbar. Der Marker verweist auf das Gebiet der Pyramide des Neferirkare.","Temple records reveal how duties were shared. The marker indicates the area of Neferirkare’s pyramid."],
+      "source": "abusir",
+      "related": ["heit","saqqara","edfu","dendera"],
+      "facts": [
+        {"kind":"record","title":["Tag acht · Ein roter Strich","Day eight · A red stroke"],"text":["Auf Fragment D steht am achten Tag ein roter Strich an Izys Stelle. UCL deutet das Zeichen als Hinweis, dass Izy seinen Dienst nicht verrichtete. Ob jemand einsprang, bleibt offen.","On day eight of fragment D a red stroke replaces Izy’s name. UCL reads this as a duty left unfulfilled by Izy. Whether a substitute stepped in is unknown."],"source":"uc"},
+        {"kind":"math","title":["Wie liest man das Raster?","How do we read the grid?"],"text":["Eine Zeile entspricht einem Tag, eine Spaltengruppe einer Aufgabe. Für d Tage und a Aufgaben hat ein vollständiges Raster d × a Felder. Fehlende Fragmente lassen sich deshalb nicht als freie Tage zählen.","One row represents a day and one group of columns a duty. For d days and a duties a complete grid has d × a cells. Missing fragments cannot be counted as days off."],"source":"uc"},
+        {"kind":"idea","title":["Menschen als Rechner?","People as computers?"],"text":["Ein Dienstplan speichert Informationen. Um ihn mit Türwegen in Gizeh zu verknüpfen, bräuchte man zusammengehörige Pläne, Namen und Datierungen. Die heutige Analogie liefert dafür eine Forschungsfrage.","A roster stores information. Connecting it to doorways in Giza would require matching plans, names and dates. The modern analogy offers a research question."],"source":"notes"}
+      ]
+    },
+    {
+      "id": "saqqara",
+      "name": ["Sakkara","Saqqara"],
+      "lat": 29.8711,
+      "lon": 31.2164,
+      "intro": ["Der Marker liegt bei Djosers Stufenpyramide. Sabus Grab und die Textkammer von Unas liegen an anderen Stellen der Nekropole.","The marker locates Djoser’s Step Pyramid. Sabu’s tomb and the inscribed chamber of Unas occupy other parts of the necropolis."],
+      "source": "saqqara",
+      "related": ["dahshur","abusir","cairo","zawyet","rosetta"],
+      "facts": [
+        {"kind":"record","title":["Sechs Stufen","Six steps"],"text":["Die Stufenform besteht aus sechs übereinandergesetzten Mastabas. Der Begriff bezeichnet einen meist rechteckigen Oberbau über einem unterirdischen Grab.","Six stacked mastabas form the stepped profile. A mastaba is a usually rectangular superstructure over an underground burial."],"source":"djoser"},
+        {"kind":"record","title":["28 m in die Tiefe","28 m down"],"text":["Am Grund des zentralen Schachts liegt die Grabkammer 28 m unter der Oberfläche. Das Ministerium bietet dazu einen virtuellen Rundgang an.","The burial chamber sits 28 m down at the bottom of the central shaft. The ministry links to a virtual tour."],"source":"shaft"},
+        {"kind":"record","title":["Pyramidentexte bei Unas","Pyramid Texts at Unas"],"text":["Die Pyramide des Unas bewahrt die älteste bekannte mit Texten geschmückte Pyramiden-Grabkammer. Die Sprüche sollten den König auf seiner Reise ins Jenseits schützen.","The pyramid of Unas preserves the earliest known pyramid burial chamber decorated with texts. The spells were meant to protect the king on his journey into the afterlife."],"source":"saqqara"},
+        {"kind":"record","title":["Der Weg der Sabu-Schale","Tracing the Sabu bowl"],"text":["Das dreilappige Gefäß aus Sabus Grab wird der 1. Dynastie zugerechnet. Djosers Pyramide entstand erst in der 3. Dynastie. Das Objekt lässt sich im Kairoer Museum unter JE 71295 verfolgen.","The three-lobed vessel from Sabu’s tomb is attributed to Dynasty 1. Djoser’s pyramid came later in Dynasty 3. The Cairo museum reference is JE 71295."],"source":"sabu"}
+      ]
+    },
+    {
+      "id": "dahshur",
+      "name": ["Knickpyramide","Bent Pyramid"],
+      "lat": 29.7904,
+      "lon": 31.2093,
+      "intro": ["In Dahschur wechselt die Neigung mitten in der Flanke. Eine einzige Gerade von der Basis zur Spitze würde den Knick verbergen.","In Dahshur the slope changes partway up the face. One straight line from base to apex would hide the bend."],
+      "source": "bent",
+      "related": ["red","saqqara","khufu"],
+      "facts": [
+        {"kind":"record","title":["Zwei Eingänge","Two entrances"],"text":["Ein Gang beginnt an der Nordseite, ein zweiter weiter oben im Westen. Beide führen zu Räumen mit Kraggewölben.","One passage starts in the north face and another higher up in the west. Both lead to chambers with corbelled roofs."],"source":"bent"},
+        {"kind":"math","title":["Zwei Anstiege auf 10 m","Two rises over 10 m"],"text":["Das Ministerium rundet die beiden Winkel auf 55° und 43°. Über 10 m horizontalen Abstand steigt die untere Flanke damit um 10 × tan(55°) ≈ 14,3 m, die obere um 9,3 m.","The ministry rounds the two angles to 55° and 43°. Across 10 horizontal metres, the lower face rises by 10 × tan(55°) ≈ 14.3 m and the upper by 9.3 m."],"source":"bent"},
+        {"kind":"math","title":["Ein Modell in Ellen","A model in cubits"],"text":["Das DAI rechnet im Arbeitsblatt mit 189 m Basis und 105 m Höhe. Bei einer Modell-Elle von 52,5 cm sind das 360 und 200 Ellen. Diese Rundwerte beschreiben die Gesamtmaße.","The DAI worksheet uses a base of 189 m and a height of 105 m. With a model cubit of 52.5 cm these convert to 360 and 200 cubits. The rounded inputs describe overall dimensions."],"source":"dai"}
+      ]
+    },
+    {
+      "id": "red",
+      "name": ["Rote Pyramide","Red Pyramid"],
+      "lat": 29.80833,
+      "lon": 31.20583,
+      "intro": ["Snofrus zweite große Pyramide in Dahschur hat eine durchgehende Flankenneigung. Ihr heutiges Rot stammt vom freiliegenden Kern.","Sneferu’s other large pyramid at Dahshur has a continuous slope. Its red colour comes from the exposed core."],
+      "source": "red",
+      "related": ["dahshur","tura","khufu"],
+      "facts": [
+        {"kind":"record","title":["Eine weiße Außenhaut","A white outer skin"],"text":["Früher verkleidete heller Kalkstein aus Tura den Bau. Hinter dem Eingang im Norden liegen drei Kammern. Die südliche wird als mögliche Grabkammer gedeutet.","White limestone from Tura once encased the structure. Three chambers lie beyond the northern entrance. The southern one may have served as a burial chamber."],"source":"red"},
+        {"kind":"math","title":["43,4° aus zwei Längen","43.4° from two lengths"],"text":["Mit 220 m Basis und 104 m Höhe aus dem DAI-Lehrmodell folgt arctan(104 / 110) ≈ 43,4°. Das liegt nahe am gerundeten oberen Winkel der Knickpyramide.","Using a 220 m base and 104 m height from the DAI teaching model gives arctan(104 / 110) ≈ 43.4°. This is close to the rounded upper slope of the Bent Pyramid."],"source":"dai"},
+        {"kind":"math","title":["1,68 Millionen Kubikmeter","1.68 million cubic metres"],"text":["Das geometrische Volumen beträgt 220² × 104 / 3 ≈ 1,68 Mio. m³. Der Rechenwert schließt Gänge und Kammern ein. Für die transportierte Steinmenge fehlen weitere Angaben.","The geometric volume is 220² × 104 / 3 ≈ 1.68 million m³. It includes passages and chambers. Estimating stone deliveries requires additional data."],"source":"dai"}
+      ]
+    },
+    {
+      "id": "fork",
+      "name": ["Spitze des Nildeltas","Nile Delta apex"],
+      "lat": 30.17532,
+      "lon": 31.14522,
+      "intro": ["Nördlich von Kairo teilt sich der heutige Nil in die beiden großen Arme von Rosetta und Damietta. Zur Bauzeit der Pyramiden verliefen Teile des Flusssystems anders.","North of Cairo the modern Nile splits into the Rosetta and Damietta branches. Parts of the river system followed different routes in the pyramid age."],
+      "source": "nile",
+      "related": ["rosetta","damietta","khufu","tura"],
+      "facts": [
+        {"kind":"record","title":["Pollen im Sediment","Pollen in sediment"],"text":["Sheisha und ihr Team untersuchten in Gizeh Pollen aus Bohrkernen. Daraus rekonstruierten sie die Wasserverfügbarkeit am ehemaligen Cheops-Arm zur Zeit der großen Pyramiden.","Sheisha and colleagues analysed pollen in sediment cores at Giza. They reconstructed water availability along the former Khufu branch during the age of the great pyramids."],"source":"hydro"},
+        {"kind":"record","title":["Ein alter Arm von rund 64 km","A former branch about 64 km long"],"text":["Ghoneim und ihr Team kombinierten Radar, geophysikalische Messungen und Bohrkerne. Die Spuren am westlichen Talrand zwischen Lischt und Gizeh bezeichnen sie als Ahramat-Arm.","Ghoneim and colleagues combined radar, geophysical measurements and sediment cores. They call the traces on the western valley margin between Lisht and Giza the Ahramat branch."],"source":"ahr"},
+        {"kind":"idea","title":["Wann konnte ein Boot passieren?","When could boats pass?"],"text":["Die Studien betreffen unterschiedliche Abschnitte. Ob Schiffe eine bestimmte Route durchgehend nutzen konnten, hängt von den gleichzeitigen Wasserständen und den damaligen Ufern ab.","The studies concern different sections. Navigating an entire route would depend on contemporary water levels and shorelines along its length."],"source":"nile"}
+      ]
+    },
+    {
+      "id": "rosetta",
+      "name": ["Rosetta-Mündung","Rosetta mouth"],
+      "lat": 31.44341,
+      "lon": 30.39851,
+      "intro": ["Der westliche Hauptarm erreicht hier im Modell das Mittelmeer. Flussaufwärts liegt Raschid, der Fundort des Steins von Rosetta.","The western branch reaches the Mediterranean here in the model. Upstream is Rashid, where the Rosetta Stone was found."],
+      "source": "nile",
+      "related": ["damietta","fork","saqqara"],
+      "facts": [
+        {"kind":"math","title":["139 km von Mündung zu Mündung","139 km between river mouths"],"text":["Im ebenen 3D-Deltamodell liegen die Mündungen 138,69 km in Ost-West-Richtung und 9,08 km in Nord-Süd-Richtung auseinander. √(138,69² + 9,08²) ≈ 139 km.","On the 3D delta model’s flat grid the mouths are 138.69 km apart east to west and 9.08 km north to south. √(138.69² + 9.08²) ≈ 139 km."],"source":"nile"},
+        {"kind":"record","title":["Ein Dekret, drei Schriften","One decree, three scripts"],"text":["Der Stein von Rosetta trägt einen Erlass in Hieroglyphen, demotischer Schrift und Griechisch. Der gleiche Inhalt in mehreren Schriften gab Forschern eine Grundlage für die Entzifferung.","The Rosetta Stone bears a decree in hieroglyphic, Demotic and Greek scripts. Comparing the same content in different scripts gave scholars a basis for decipherment."],"source":"rosetta"},
+        {"kind":"math","title":["Warum zwei Entfernungen?","Why two distances?"],"text":["Das 3D-Deltamodell nutzt einen festen Maßstab für Längengrade. Das Kartenwerkzeug rechnet mit einem Erdradius von 6.371 km und erhält rund 137,4 km. Die Abweichung entsteht durch die Projektion.","The 3D delta model uses a fixed east–west scale. The map tool uses an Earth radius of 6,371 km and gives about 137.4 km. The projection accounts for the difference."],"source":"nile"}
+      ]
+    },
+    {
+      "id": "damietta",
+      "name": ["Damietta-Mündung","Damietta mouth"],
+      "lat": 31.52531,
+      "lon": 31.8447,
+      "intro": ["Die östliche Mündung bildet mit der westlichen und der Deltaspitze ein Dreieck. Seine Seiten sind Luftlinien.","The eastern mouth, the western mouth and the apex form a triangle. Its sides are straight lines."],
+      "source": "nile",
+      "related": ["fork","rosetta"],
+      "facts": [
+        {"kind":"math","title":["Zwei Wege zum Meer","Two ways to the sea"],"text":["Vom Verzweigungspunkt sind es im ebenen Modell rund 164 km Luftlinie bis Damietta und 158 km bis Rosetta. Wer dem Flusslauf folgt, legt eine längere Strecke zurück.","From the fork the planar model gives about 164 km straight to the Damietta mouth and 158 km to Rosetta. Following either winding channel makes the trip longer."],"source":"nile"},
+        {"kind":"record","title":["Maßstab aus dem All","Scale from orbit"],"text":["Die ESA nennt etwa 140 km Abstand zwischen den Mündungen. Der Vergleich mit den 139 km der Karte prüft den regionalen Maßstab. Die antike Uferlinie bleibt offen.","ESA puts the separation of the mouths at about 140 km. Comparing this with the map’s 139 km checks the regional scale. The ancient shoreline remains uncertain."],"source":"esa"},
+        {"kind":"math","title":["Ein Dreieck im Delta","A triangle in the delta"],"text":["Im ebenen Modell verlaufen die beiden Geraden von der Gabelung zu den Mündungen fast symmetrisch. Ihr Winkel beträgt etwa 51°. Für eine Aussage über frühere Flussarme fehlen die damaligen Koordinaten.","In the planar model the lines from the fork to the two mouths are almost symmetric. They enclose about 51°. Comparing ancient branches would require coordinates for that period."],"source":"nile"}
+      ]
+    },
+    {
+      "id": "dendera",
+      "name": ["Dendera","Dendera"],
+      "lat": 26.14167,
+      "lon": 32.67028,
+      "intro": ["Im Tempel der Hathor lässt sich ein Himmelsbild mit einem Museumsobjekt in Paris verbinden.","At the Temple of Hathor a depiction of the sky leads to a museum object in Paris."],
+      "source": "dendera",
+      "related": ["edfu","menkaure","abusir"],
+      "facts": [
+        {"kind":"record","title":["Sechs Säulen am Eingang","Six columns at the entrance"],"text":["Sechs mächtige Säulen mit Hathorköpfen prägen den Eingang. Der erhaltene Tempel geht auf die Ptolemäerzeit zurück. Hinweise auf ältere Bauten reichen bis zu Pepi I.","Six massive columns with Hathor heads mark the entrance. The surviving temple dates to the Ptolemaic period. Traces of earlier buildings go back to Pepi I."],"source":"dendera"},
+        {"kind":"record","title":["Der Tierkreis im Louvre","The zodiac in the Louvre"],"text":["Der Louvre datiert das Deckenrelief E 13482 auf 50 v. Chr. Acht falkenköpfige Götter und vier Frauen stützen den dargestellten Himmel. Auf dem Sandstein stehen Hieroglyphen.","The Louvre dates ceiling relief E 13482 to 50 BCE. Eight falcon-headed gods and four women support the depicted sky. Hieroglyphs appear on the sandstone."],"source":"zodiac"},
+        {"kind":"math","title":["Wie quadratisch ist der Stein?","How square is the stone?"],"text":["Der Louvre nennt 255 × 253 cm. Das Verhältnis der Seiten beträgt 1,0079. Der umschließende Rechteckrahmen hat rund 6,45 m² Fläche.","The Louvre gives 255 × 253 cm. The side ratio is 1.0079. The bounding rectangle covers about 6.45 m²."],"source":"zodiac"},
+        {"kind":"idea","title":["Tempel und Mikrochips","Temples and microchips"],"text":["Wie viel der Ähnlichkeit bleibt, wenn man nur die Verbindungen zwischen Räumen betrachtet? Als Kontrollgruppe eignen sich andere Gebäude mit gleich vielen Räumen. Ein ähnliches Bild belegt keine elektrische Funktion.","How much resemblance survives when only connections between rooms are compared? Other buildings with the same room count offer controls. Visual similarity alone cannot establish electrical function."],"source":"wild"}
+      ]
+    },
+    {
+      "id": "edfu",
+      "name": ["Edfu","Edfu"],
+      "lat": 24.9778,
+      "lon": 32.8733,
+      "intro": ["Der Horustempel steht am Westufer des Nils. Durch das Tor führt der Weg über einen Säulenhof in zwei Säulenhallen.","The Temple of Horus stands on the Nile’s west bank. The gate leads through a colonnaded court into two hypostyle halls."],
+      "source": "edfu",
+      "related": ["dendera","heit","abusir","aswan"],
+      "facts": [
+        {"kind":"math","title":["180 Jahre zwischen Beginn und Abschluss","180 years from start to completion"],"text":["Die Bauarbeiten begannen 237 v. Chr. unter Ptolemaios III. und endeten 57 v. Chr. unter Ptolemaios XII. Zwischen den Daten liegen 237 − 57 = 180 Jahre.","Work began in 237 BCE under Ptolemy III and ended in 57 BCE under Ptolemy XII. The dates are 237 − 57 = 180 years apart."],"source":"edfu"},
+        {"kind":"record","title":["Hathor auf der Barke","Hathor aboard the barque"],"text":["Die erste Säulenhalle zeigt Szenen der Tempelgründung. In der zweiten reist Horus auf einer heiligen Barke in Begleitung der Göttin Hathor. Ihr Hauptheiligtum liegt in Dendera.","The first hall shows the founding of the temple. In the second, Horus travels on a sacred barque accompanied by Hathor. Her main sanctuary is at Dendera."],"source":"edfu"},
+        {"kind":"idea","title":["Kann der Grundriss einen Weg vorhersagen?","Can the plan predict a route?"],"text":["Ein Test für den Chipvergleich wäre, zuerst aus den Türen eine Prozessionsroute vorherzusagen. Anschließend könnten unabhängige Inschriften und alternative Wege die Vorhersage prüfen.","To test the circuit analogy, first predict a procession route from the doorways. Then compare the prediction with independent inscriptions and alternative paths."],"source":"wild"}
+      ]
+    },
+    {
+      "id": "aswan",
+      "name": ["Assuan","Aswan"],
+      "lat": 24.077,
+      "lon": 32.895,
+      "intro": ["Im Steinbruch liegt ein unvollendeter Obelisk. In Gizeh begegnet uns Granit aus der Region an der Pyramide des Mykerinos.","An unfinished obelisk lies in the quarry. At Giza, granite from the region appears on Menkaure’s pyramid."],
+      "source": "aswan",
+      "related": ["menkaure","edfu","tura"],
+      "facts": [
+        {"kind":"record","title":["Risse im Stein","Cracks in the stone"],"text":["Mehrere Risse im Stein führten zum Abbruch. Das Ministerium schätzt, dass der fertige Obelisk etwa 42 m hoch und 1.168 Tonnen schwer gewesen wäre.","Several fissures led to abandonment. The ministry estimates that the finished obelisk would have stood about 42 m high and weighed 1,168 tonnes."],"source":"aswan"},
+        {"kind":"math","title":["Masse pro Meter","Mass per metre"],"text":["1.168 t / 42 m ≈ 27,8 t pro Meter im Mittel. Weil der Schaft nach oben schmaler wird, wiegen gleich lange Abschnitte unterschiedlich viel.","1,168 t / 42 m ≈ 27.8 t per metre on average. As the shaft tapers towards the top, sections of the same length would have different masses."],"source":"aswan"},
+        {"kind":"record","title":["Granit bis nach Gizeh","Granite all the way to Giza"],"text":["Granit aus Assuan verkleidete mindestens das untere Viertel der Mykerinospyramide. Welcher Steinbruch einzelne Blöcke lieferte, lässt sich aus dieser regionalen Herkunft allein nicht ableiten.","Granite from Aswan covered at least the lower quarter of Menkaure’s pyramid. Regional provenance alone cannot identify the particular quarry behind each block."],"source":"old"}
+      ]
+    }
+  ]
+}

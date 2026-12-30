@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gizeh · Vier Studien zu Form und Funktion</title>
+<meta name="description" content="Rekonstruiere die Lage von Mykerinos, ändere die Rasterweite des Höhenmodells und vergleiche ägyptische Tempel mit Mikrochips.">
+<meta name="theme-color" content="#0a1116">
+<link rel="alternate" hreflang="en" href="studies.html">
+<link rel="stylesheet" href="studies.css">
+<link rel="stylesheet" href="giza-scale.css">
+<script type="module" src="studies.js"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Studien">
+    <a class="brand" href="index.html">← GIZA<span> · Karte</span></a>
+    <a href="#versuche">Lage</a>
+    <a href="#massstab">Relief</a>
+    <a href="#human-computer">Tempel</a>
+    <a href="#silizium">Silizium</a>
+    <a class="lang" href="studies.html" hreflang="en" lang="en" aria-label="Read in English">EN</a>
+  </nav>
+</header>
+<main>
+  <section id="versuche" class="chapter spread">
+    <div class="copy">
+      <div class="folio">01 &nbsp; / &nbsp; Die drei Mittelpunkte</div>
+      <h1>Wo wäre die dritte Pyramide?</h1>
+      <p>Stell dir vor, die Pyramide des Mykerinos wäre verschwunden. Geh von der Mitte der Cheops-Pyramide zur Mitte der Chephren-Pyramide. Wie weit musst du nach links abbiegen, damit das gestrichelte Quadrat auf Mykerinos landet?</p>
+      <dl>
+        <div><dt>Cheops → Chephren</dt><dd id="ab"></dd></div>
+        <div><dt>Chephren → Mykerinos</dt><dd id="bc"></dd></div>
+      </dl>
+      <p>Teile jede Strecke durch die Grundseite der Pyramide, von der du losgehst. Die beiden Quotienten unterscheiden sich um rund 0,224 % ihres Mittelwerts.</p>
+      <p>Die Rechnung nutzt ungerundete Abstände im Grundriss. Winkel und Strecken kennen wir aus der Vermessung. Ob die Baumeister dieses Verhältnis planten, bleibt offen.</p>
+      <div class="routes"><a href="plateau.html#gizeh">Plateau in 3D →</a>
+        <a href="https://github.com/AlexanderR1991/GIZA/blob/ecc25fe55aafa3cad1526bc1f2bb54aa1efa0ba4/data/scales.v1.json">GIZA 07</a>
+        <a href="https://pdfs.petrieproject.com/cu31924012038927.pdf#page=164">Petrie · 1883</a>
+        <a href="https://github.com/AlexanderR1991/GIZA/blob/main/research/giza.md">Rechenweg</a>
+      </div>
+    </div>
+    <figure class="turn">
+      <svg viewBox="-950 -185 1180 1080" role="img" aria-labelledby="turn-title">
+        <title id="turn-title">Die drei Grundrisse von oben. Der gestrichelte Umriss zeigt deinen Zielpunkt.</title>
+        <defs>
+          <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2"/></pattern>
+        </defs>
+        <rect x="-950" y="-185" width="1180" height="1080" fill="url(#grid)"/>
+        <g id="footprints"></g>
+        <path id="walk" stroke="currentColor" fill="none" stroke-width="5"/>
+        <path id="gap" stroke="var(--aqua)" fill="none" stroke-width="4" stroke-dasharray="9 10"/>
+        <g id="guess" stroke="currentColor" stroke-width="6"><rect fill="none" stroke-dasharray="13 8"/><circle r="8" fill="currentColor"/></g>
+        <g fill="#f3ede1" font-size="46">
+          <text x="-160" y="12" text-anchor="end">Cheops</text>
+          <text x="-185" y="365">Chephren</text>
+          <text x="-350" y="777">Mykerinos</text>
+          <text x="-874" y="-58">↑ N</text>
+          <path d="M-864 30v20h100v-20" fill="none" stroke="#f3ede1" stroke-width="4"/>
+          <text x="-864" y="120">100 m</text>
+        </g>
+      </svg>
+      <label for="turn">Richtungswechsel <output id="angle" for="turn"></output></label>
+      <input id="turn" type="range" min="-20" max="20" value="0" step="0.01">
+      <div class="presets">
+        <button id="mirror">Spiegelpunkt</button>
+        <button id="straight">Geradeaus</button>
+        <button id="actual">Mykerinos</button>
+      </div>
+      <figcaption>Abstand zum Mittelpunkt <output id="miss" for="turn"></output></figcaption>
+    </figure>
+  </section>
+    <section id="massstab" class="chapter spread">
+    <div class="copy">
+      <div class="folio">02 &nbsp; / &nbsp; Relief</div>
+      <h2>Wann verschwindet eine Pyramide?</h2>
+      <p>Beginne dort, wo wir die Antwort kennen. Blende die drei Markierungen aus und vergrößere die Rasterweite von 30 auf 300 Meter. Wo würdest du jetzt Chephren suchen?</p>
+      <p>Die weiße Raute markiert die Zelle mit der größten mittleren Höhe. Sie springt nach Westen, obwohl sich kein Stein bewegt hat. Über jeder Zelle mitteln wir die heutigen Geländehöhen von Gizeh.</p>
+      <div class="routes"><a href="plateau.html#terra">Das Relief in 3D öffnen →</a></div>
+    </div>
+    <giza-scale></giza-scale>
+  </section>
+  <section id="human-computer" class="chapter" aria-labelledby="human-title">
+    <div class="human-question">
+      <div class="folio">03 &nbsp; / &nbsp; The Human Computer</div>
+      <h2 id="human-title">Was, wenn die Menschen der Rechner waren?</h2>
+      <p>Im Tempel von Edfu liegen Tor, Hof und Kammern auf einer Achse. Auf dem Chip verlaufen Leiterbahnen in zwei fast spiegelgleichen Hälften. Was lässt sich über die Wege von Menschen und Signalen aus den Bildern ablesen?</p>
+      <p>Die Ähnlichkeit ist eine Analogie. Wie Menschen ihre Arbeit tatsächlich organisierten, zeigen ein Dienstplan aus Abusir und zwei zugemauerte Türen in Gizeh.</p>
+    </div>
+    <div class="comparisons" role="group" aria-label="Tempel und Mikrochips im Bildvergleich">
+      <div>
+        <a data-plate="edfu" href="media/edfu.jpg">
+          <img loading="lazy" decoding="async" src="media/edfu.jpg" width="1644" height="2460" alt="Grundriss mit einem Tor, einem offenen Hof und Kammern entlang der Mittelachse">
+          <span>Edfu · Grundriss</span>
+        </a>
+        <a data-plate="tl072" href="media/tl072.jpg">
+          <img loading="lazy" decoding="async" src="media/tl072.jpg" width="960" height="799" alt="Türkisfarbener Chip mit beinahe spiegelgleichen Leiterbahnen links und rechts">
+          <span>Mikrochip · TL072</span>
+        </a>
+      </div>
+      <div>
+        <a data-plate="dendera" href="media/dendera.jpg">
+          <img loading="lazy" decoding="async" src="media/dendera.jpg" width="960" height="606" alt="Beleuchtete Säulen vor einem dunklen Innenraum im Tempelbezirk">
+          <span>Säulen · Dendera</span>
+        </a>
+        <a data-plate="uln2003" href="media/uln2003.jpg">
+          <img loading="lazy" decoding="async" src="media/uln2003.jpg" width="960" height="662" alt="Sieben goldfarbene Schaltstufen in einer Reihe">
+          <span>Mikrochip · ULN2003</span>
+        </a>
+      </div>
+    </div>
+    <a class="evidence-link" href="human-computer.html">Was ist belegt?<span aria-hidden="true">→</span></a>
+  </section>
+  <section id="silizium" class="chapter">
+    <div class="folio">04 &nbsp; / &nbsp; Silizium</div>
+    <h2>Woran erkennen wir, dass wir richtig lesen?</h2>
+    <div class="readings">
+      <article>
+        <h3>Die Form</h3>
+        <p>Auf einer Solarzelle fangen winzige Pyramiden im Silizium mehr Licht ein. Dieselbe Geometrie kann also ganz verschiedene Aufgaben erfüllen. Welche davon gemeint ist, verrät der Umriss allein nicht.</p>
+        <a href="https://www.ise.fraunhofer.de/de/presse-und-medien/news/2024/skalierbare-perowskit-silizium-solarzelle-mit-31-komma-6-prozent-wirkungsgrad-entwickelt.html">Fraunhofer ISE</a>
+      </article>
+      <article>
+        <h3>Der Schlüssel</h3>
+        <p>Auf dem Stein von Rosette steht ein Erlass in drei Schriften. Wer Griechisch lesen konnte, hatte einen Ansatzpunkt für die anderen beiden. Wo wäre das Gegenstück zu einer Karte aus Stein?</p>
+        <a href="https://www.britishmuseum.org/collection/object/Y_EA24">British Museum · EA24</a>
+      </article>
+      <article>
+        <h3>Die Probe</h3>
+        <p>Das erste Bild auf der Voyager-Platte soll einen Kreis ergeben. Stell die Breite ein, bis er rund ist. Jetzt kennst du das Seitenverhältnis für die weiteren Bilder.</p>
+        <div class="decoder">
+          <svg viewBox="0 0 116 84" aria-hidden="true"><ellipse id="receive" cx="58" cy="42" rx="20.4" ry="34"/></svg>
+          <label>Bildbreite<input type="range" min="50" max="150" value="60" id="ratio"><output for="ratio" id="decoded"></output></label>
+        </div>
+        <a href="https://science.nasa.gov/mission/voyager/golden-record-cover/">NASA · Golden Record</a>
+      </article>
+    </div>
+  </section>
+    <details class="source-note" id="speicher"><summary>Warum eine Pyramide?</summary>
+      <p>Stell dir vor, die Empfänger kennen keine unserer Sprachen. Was könnten sie an der Form ablesen?</p>
+      <ul>
+        <li><b>Größe</b> macht das Bauwerk aus der Ferne sichtbar.</li>
+        <li><b>Masse</b> hilft, die Form trotz Materialverlust zu bewahren.</li>
+        <li><b>Symmetrie</b> kann auf Planung hindeuten.</li>
+        <li><b>Geometrie</b> erlaubt es, die fehlende Spitze zu berechnen.</li>
+        <li><b>Wiederholung</b> schafft Redundanz. Geht eine Pyramide verloren, bleiben andere als Vergleich.</li>
+      </ul>
+      <p>Die abgeschnittene Spitze ist selbst eine Pyramide. Bei halber Höhe ist auch jede Seite ihrer Grundfläche halb so lang. Deshalb enthält die Spitze nur ein Achtel des Volumens. Die übrigen sieben Achtel bleiben im Pyramidenstumpf.</p>
+      <a href="plateau.html#form">Die Spitze in 3D abtragen →</a>
+    </details>
+    <details class="source-note" id="inschrift"><summary>Eine Botschaft aus Gizeh</summary>
+      <p>In seiner Grabinschrift in Gizeh bat Nechebu die Priester, ihren Kindern eine Opferformel weiterzugeben. Seine Worte können wir heute noch lesen. Ob die Pyramiden selbst eine Botschaft übermitteln sollten, wissen wir nicht.</p>
+      <a href="https://www.gizapyramids.org/pdf_library/dunham_jea_24_1938.pdf#page=6">Zur Übersetzung · Dunham 1938, 5–6</a>
+    </details>
+  <details id="register">
+    <summary>Bildquellen und Lizenzen</summary>
+      <p><a href="https://commons.wikimedia.org/wiki/File:The_Nile._Notes_for_travellers_in_Egypt_(1893)_(14576716448).jpg">Horustempel · Edfu</a> · E. A. Wallis Budge · <i>The Nile</i> (1893) · Internet Archive Book Images · Keine bekannten Urheberrechtsbeschränkungen</p>
+      <p><a href="https://commons.wikimedia.org/wiki/File:ST-TL072CDT-HD.jpg">Mikrochip · TL072</a> · ZeptoBars · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+      <p><a href="https://commons.wikimedia.org/wiki/File:Dendera_1999_02.jpg">Säulen · Dendera</a> · LBM1948 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+      <p><a href="https://commons.wikimedia.org/wiki/File:ULN2003_Darlington_Transistor_Array_Micrograph.jpg">Mikrochip · ULN2003</a> · Zeptobars.ru · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+  </details>
+</main>
+<footer><a href="index.html">← Zur Karte von Gizeh</a><a href="https://github.com/AlexanderR1991/GIZA">Zum Projekt</a></footer>
+<dialog id="lightbox" aria-labelledby="picture-title">
+  <form method="dialog"><h2 id="picture-title"></h2><button autofocus aria-label="Schließen">×</button></form>
+  <div id="picture"></div>
+  <div class="caption"><p id="picture-note"></p>
+    <button type="button" id="reframe"></button><a id="original">Bilddatei</a>
+  </div>
+</dialog>
+</body>
+</html>

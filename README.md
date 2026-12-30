@@ -1,4 +1,12 @@
-# GIZA · Vom Plateau zur Schwelle der Königskammer
+# GIZA · Gizeh erkunden
+
+[**Interaktive Karte**](https://alexanderr1991.github.io/GIZA/) · [English](https://alexanderr1991.github.io/GIZA/en.html) · [3D-Plateau](https://alexanderr1991.github.io/GIZA/plateau.html) · [Studien](research/README.md) · [Wissen ergänzen](site/README.md)
+
+Wähle einen Ort auf dem Satellitenbild oder folge dem Nil vom Delta bis nach Assuan. Vergleiche Grundseiten, Neigungen und Volumina. Ein Klick auf **Messen** zeigt, wie weit zwei Orte voneinander entfernt sind und in welcher Richtung der zweite liegt. Die Karte trennt historische Messberichte, abgeleitete Rechnungen und offene Hypothesen.
+
+GIZA ist ein eigenständiges Projekt von [Vera](https://alexanderr1991.github.io/Vera/de/). Hier liegen die Ägyptenstudien, die interaktive Karte und die Bauwelt. [VENUS](https://alexanderr1991.github.io/VENUS/) führt den Radarvergleich und die planetare Suche weiter. Die Projekte sind in beiden Richtungen verlinkt.
+
+## Vom Plateau zur Schwelle der Königskammer
 
 **Warum reicht die Spitze der kleineren Chephren-Pyramide höher als die von Cheops?** In der Rekonstruktion steht sie auf gut zehn Metern höherem Grund. Das reicht für rund sieben Meter Vorsprung.
 

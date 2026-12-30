@@ -1,0 +1,75 @@
+.gmath {
+  color: var(--ink);
+  line-height: 1.45;
+  margin-block: 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.gmath .gmath-cut {
+  display: grid;
+  grid-template-columns: minmax(0,1.65fr) minmax(97px,1fr);
+  align-items: center;
+  gap: 12px;
+}
+.gmath svg {display: block; width: 100%; max-width: 207px; height: auto; margin: auto; color: var(--gold)}
+.gmath dl, .gmath dt, .gmath dd {margin: 0; padding: 0}
+.gmath dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  padding: 5px 0;
+}
+.gmath dt {color: var(--muted); font-weight: 400; font-size: 13px}
+.gmath dt small {font: inherit; color: var(--gold); margin-inline-start: .25em; white-space: nowrap}
+.gmath dd {white-space: nowrap; margin-left: auto}
+.gmath .gmath-cut dl > div {display: block; padding: 2px 0}
+.gmath .gmath-cut dt {font-size: 12px}
+.gmath .gmath-cut dd {font-size: 16px; line-height: 1.2}
+.gmath .gmath-vol dd {color: var(--gold); font-size: 18px}
+.gmath .gmath-vol > div {border-bottom: 0; padding: 6px 0 0}
+.gmath p {color: var(--muted); font-size: 13px; line-height: 1.45; margin: .7em 0; text-align: left}
+.gmath p.gmath-caption {margin: 1px 0 8px; font-size: 12px}
+.gmath a {color: var(--aqua); text-decoration: underline; text-underline-offset: .2em}
+.gmath b {font-weight: 550; color: var(--ink)}
+.gmath details {padding: 0; margin: 0; border: 0; border-top: 1px solid var(--line); background: transparent}
+.gmath details:last-child {border-bottom: 1px solid var(--line)}
+.gmath summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  gap: 10px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  min-height: 40px;
+  box-sizing: border-box;
+}
+.gmath summary::-webkit-details-marker {display: none}
+.gmath summary::after {content: '+'; color: var(--aqua); font-size: 19px; line-height: 1}
+.gmath details[open] > summary::after {content: '−'}
+.gmath summary:hover, .gmath details[open] > summary {color: var(--aqua)}
+.gmath :focus-visible {outline: 2px solid var(--aqua); outline-offset: 2px}
+.gmath details dl > div {border-bottom: 1px solid var(--line)}
+.gmath label {display: block; margin: 8px 0; color: var(--muted); font-size: 13px}
+.gmath input {display: block; width: 100%; height: 28px; margin: 0; accent-color: var(--aqua); cursor: pointer}
+.gmath .gmath-height {font-size: 15px; color: var(--aqua)}
+.gmath select {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--aqua);
+  border: 1px solid var(--line);
+  padding: 6px 4px;
+  border-radius: 6px;
+  font: inherit;
+  background: #0f191f;
+}
+.gmath p.gmath-key {text-align: center; margin: 0}
+.gmath .gmath-key b {color: var(--gold); margin-right: 1em}
+.gmath .gmath-key span, .gmath .gmath-result dd {color: var(--aqua)}
+.gmath .gmath-key > *::before {content: ""; display: inline-block; vertical-align: middle; width: 20px; margin-right: 5px; border-top: 2px solid currentColor}
+.gmath .gmath-key span::before {border-top-style: dashed}

@@ -17,7 +17,8 @@
     "14 historische Setzlinien und Fugen auf vier getrennten Maßreihen. Drehung und zwei Prüfansichten.",
     "Lokale Passpunktprobe mit zurückgehaltenen Kontrollpunkten und synthetischer 10-mm-Gegenprobe. Kein Vermessungsanschluss.",
     "28 Szenen. Drei Idealformen in einem horizontalen Netz, acht Nutflächen, drei Deckenfelder und zwei getrennte Bodenreihen.",
-    "Kontrolle der drei Direktstrecken und Gegenprobe am Gangende. B03 bleibt offen."
+    "Kontrolle der drei Direktstrecken und Gegenprobe am Gangende. B03 bleibt offen.",
+    "GIZA-Karte mit Ortsregister, mathematischen Vergleichen und getrennten Hypothesen. Keine neuen Vermessungspunkte."
   ],
   "model": "models/GIZA-07.blend",
   "sha256": "03062dd6b31162d005ed9aee9bc1869914052bed4f93c9f995d4e3f2fa110a7e",
